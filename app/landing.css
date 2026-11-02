@@ -176,14 +176,12 @@ html[data-theme="light"] .pp-eyebrow:not(.pp-eyebrow--light) {
   animation: pp-word-rise 950ms var(--ease-out) both;
   animation-delay: calc(100ms + var(--w, 0) * 70ms);
 }
+/* Mots mis en valeur : les deux violets du logo (#A529FF → #8C00FF). */
 .pp-word--hl {
-  background: linear-gradient(100deg, #b64dff 0%, #d9a6ff 55%, var(--accent) 140%);
+  background: linear-gradient(100deg, #a529ff 0%, #8c00ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-html[data-theme="light"] .pp-word--hl {
-  background-image: linear-gradient(100deg, #8c00ff 0%, #a529ff 60%, #0b8f70 140%);
 }
 
 /* Statement : les mots s'allument en cascade (Reveal mode="words"). */
