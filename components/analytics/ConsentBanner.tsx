@@ -105,7 +105,7 @@ export function ConsentBanner({ locale }: ConsentBannerProps) {
       {!isOpen && canClose ? (
         <button
           type="button"
-          className="fixed bottom-4 right-4 z-[89] rounded-[3px] border border-border-strong bg-surface-strong px-4 py-2 text-sm text-text transition-colors hover:border-brand/60"
+          className="fixed bottom-3 left-3 z-[89] rounded-[3px] border border-border bg-bg-soft px-3 py-1.5 text-xs text-text-muted opacity-80 transition-[color,opacity,border-color] hover:border-brand/60 hover:text-text hover:opacity-100"
           onClick={() => setIsSettingsOpen(true)}
         >
           {copy.manage}

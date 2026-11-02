@@ -1,5 +1,6 @@
 import type { ClientLogo } from "@/types/content";
 import { LogoMarquee } from "@/components/sections/LogoMarquee";
+import { PixelLaurel } from "@/components/ui/PixelLaurel";
 
 type LogosStripProps = {
   title: string;
@@ -12,10 +13,12 @@ export function LogosStrip({ title, logos }: LogosStripProps) {
   }
 
   return (
-    <section className="section-space border-t border-border-soft" aria-label={title}>
+    <section className="pp-logos" aria-label={title}>
       <div className="space-y-8">
-        <p className="pixel-label container-default text-center text-[0.7rem] tracking-[0.16em] text-text-muted">
-          {title}
+        <p className="container-default flex items-center justify-center gap-3 text-brand">
+          <PixelLaurel className="h-7 w-4" />
+          <span className="pixel-label text-[0.68rem] tracking-[0.14em] text-text-muted">{title}</span>
+          <PixelLaurel flip className="h-7 w-4" />
         </p>
 
         <LogoMarquee logos={logos} />

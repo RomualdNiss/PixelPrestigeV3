@@ -1,16 +1,18 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { getLocaleContent } from "@/content/site-content";
 import { getLocaleStaticParams } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { resolveLocale } from "@/lib/resolve-locale";
-import { HeroSection } from "@/components/sections/HeroSection";
+import { HomeHero } from "@/components/sections/home/HomeHero";
 import { LogosStrip } from "@/components/sections/LogosStrip";
-import { ServicesPreviewSection } from "@/components/sections/ServicesPreviewSection";
-import { DifferentiatorsSection } from "@/components/sections/DifferentiatorsSection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
-import { WhenToCallSection } from "@/components/sections/WhenToCallSection";
+import { StatementSection } from "@/components/sections/home/StatementSection";
+import { ServicePillars } from "@/components/sections/home/ServicePillars";
+import { ProcessStory } from "@/components/sections/home/ProcessStory";
+import { WhyBand } from "@/components/sections/home/WhyBand";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { FinalCta } from "@/components/sections/home/FinalCta";
+import { StickyCta } from "@/components/layout/StickyCta";
+import { localizedPath } from "@/lib/i18n";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -44,28 +46,31 @@ export default async function LocaleHomePage({ params }: PageProps) {
   const locale = await resolveLocale(params);
   const localeContent = getLocaleContent(locale);
 
+  const { dictionary, services, process, fitItems, testimonials, clientLogos } = localeContent;
+  const { home } = dictionary;
+
   return (
     <>
-      <HeroSection locale={locale} dictionary={localeContent.dictionary} />
-      <LogosStrip title={localeContent.dictionary.home.logosTitle} logos={localeContent.clientLogos} />
-      <ServicesPreviewSection locale={locale} dictionary={localeContent.dictionary} services={localeContent.services} />
-      <DifferentiatorsSection dictionary={localeContent.dictionary} />
-      {/* <CasesPreviewSection locale={locale} dictionary={localeContent.dictionary} cases={localeContent.cases} /> */}
-      <ProcessSection
-        dictionary={localeContent.dictionary}
-        steps={localeContent.process}
-        stepLabel={locale === "fr" ? "Étape" : "Step"}
+      <HomeHero locale={locale} dictionary={dictionary} />
+      <LogosStrip title={home.logosTitle} logos={clientLogos} />
+      <StatementSection statement={home.statement} />
+      <ServicePillars locale={locale} dictionary={dictionary} services={services} />
+      <ProcessStory title={home.processTitle} lead={home.processLead} steps={process} monitor={home.processMonitor} />
+      <WhyBand dictionary={dictionary} fitItems={fitItems} />
+      <TestimonialsSection title={home.testimonialsTitle} lead={home.testimonialsLead} testimonials={testimonials} />
+      <FinalCta
+        locale={locale}
+        dictionary={dictionary}
+        review={testimonials.find((item) => item.author === "Wirton")}
+        logo={clientLogos.find((item) => item.name === "Wirton")}
       />
-      <WhenToCallSection dictionary={localeContent.dictionary} items={localeContent.fitItems} />
-      <div className="container-default">
-        <hr className="pixel-divider" />
-      </div>
-      <TestimonialsSection
-        title={localeContent.dictionary.home.testimonialsTitle}
-        lead={localeContent.dictionary.home.testimonialsLead}
-        testimonials={localeContent.testimonials}
+      <StickyCta
+        href={localizedPath(locale, "/contact")}
+        title={home.stickyCta.title}
+        body={dictionary.contactPage.responseInfo}
+        cta={home.stickyCta.cta}
+        close={home.stickyCta.close}
       />
-      <FinalCtaSection locale={locale} dictionary={localeContent.dictionary} />
     </>
   );
 }

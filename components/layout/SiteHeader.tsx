@@ -51,9 +51,6 @@ export function SiteHeader({ locale, nav, labels: siteLabels }: SiteHeaderProps)
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const labels = headerLabels[locale];
   const isCondensed = isCompact || isMenuOpen;
-  const headerVars = {
-    "--active-header-height": isCondensed ? "var(--header-height-compact)" : "var(--header-height)",
-  } as CSSProperties;
 
   // État « compact » : une sentinelle en haut de page sort du viewport dès qu'on
   // a défilé de 24 px. Pas d'écouteur scroll.
@@ -113,21 +110,15 @@ export function SiteHeader({ locale, nav, labels: siteLabels }: SiteHeaderProps)
   return (
     <>
       <div ref={sentinelRef} aria-hidden className="pointer-events-none absolute left-0 top-0 h-6 w-px" />
+      {/* Barre flottante : capsule collante à 12 px du haut, hauteur fixe (aucun
+          décalage de mise en page au scroll). Seul élément flouté de la page. */}
       <header
-        style={headerVars}
         className={cn(
-          "sticky top-0 z-[95] border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200",
-          isCondensed
-            ? "border-border bg-bg/85 shadow-[0_18px_50px_rgba(0,0,0,0.32)]"
-            : "border-border-soft bg-bg/68",
+          "pp-header sticky top-3 z-[95] mx-auto mt-3 w-[min(1320px,calc(100%-1.5rem))] rounded-[5px] border backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200",
+          isCondensed ? "is-compact border-border bg-bg/85" : "border-border-soft bg-bg/55",
         )}
       >
-        <div
-          className={cn(
-            "container-default flex h-[var(--active-header-height)] items-center justify-between gap-4 transition-[height,padding] duration-200",
-            isCondensed ? "py-3" : "py-4",
-          )}
-        >
+        <div className="flex h-[var(--header-height)] items-center justify-between gap-4 px-4 sm:px-6">
           <Link href={localizedPath(locale, "/")} className="flex shrink-0 items-center">
             <Image
               src="/assets/img/logo_complet.svg"
@@ -136,8 +127,8 @@ export function SiteHeader({ locale, nav, labels: siteLabels }: SiteHeaderProps)
               height={161}
               priority
               className={cn(
-                "h-auto transition-[width] duration-200",
-                isCondensed ? "w-[124px] sm:w-[140px]" : "w-[132px] sm:w-[148px]",
+                "h-auto w-[124px] origin-left transition-transform duration-200 sm:w-[140px]",
+                isCondensed && "scale-[0.94]",
               )}
             />
           </Link>
@@ -151,10 +142,8 @@ export function SiteHeader({ locale, nav, labels: siteLabels }: SiteHeaderProps)
                 <Link
                   key={item.href}
                   href={href}
-                  className={cn(
-                    "text-sm transition-colors hover:text-text",
-                    isActive ? "text-text" : "text-text-muted",
-                  )}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn("pp-nav-link text-sm transition-colors hover:text-text", isActive ? "text-text" : "text-text-muted")}
                 >
                   {item.label}
                 </Link>

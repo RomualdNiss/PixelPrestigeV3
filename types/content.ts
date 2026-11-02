@@ -1,11 +1,15 @@
-﻿export type NavItem = {
+export type NavItem = {
   href: string;
   label: string;
 };
 
+export type ServiceId = "site" | "webapp" | "growth" | "support";
+
 export type HeroContent = {
   kicker: string;
   title: string;
+  /** Portion du titre mise en valeur (dégradé). */
+  titleHighlight?: string;
   subtitle: string;
   primaryCta: string;
   secondaryCta: string;
@@ -23,7 +27,9 @@ export type SeoContent = {
 };
 
 export type ServiceItem = {
-  id: string;
+  id: ServiceId;
+  /** Libellé court affiché en eyebrow (ex. "Site web"). */
+  label: string;
   title: string;
   summary: string;
   bullets: string[];
@@ -183,6 +189,25 @@ export type Dictionary = {
     finalCtaTitle: string;
     finalCtaLead: string;
     finalCtaButton: string;
+    /** Puces services du hero (survol = le groupe de cubes correspondant s'allume). */
+    heroChips: Array<{ id: ServiceId; label: string }>;
+    heroStatus: { location: string; scroll: string };
+    /** Libellés affichés à côté des cubes du P voxel. */
+    voxelLabels: Record<ServiceId, string>;
+    statement: { laurels: [string, string]; title: string; highlight?: string };
+    /** Libellés des illustrations d'interface (génériques, jamais un cas client). */
+    mockups: Record<ServiceId, { title: string; lines: string[] }>;
+    processMonitor: { title: string; live: string; stepLabel: string };
+    whyLabels: { why: string; when: string };
+    finalWidgets: { deploy: string; status: string; review: string };
+    stickyCta: { title: string; cta: string; close: string };
+  };
+  footer: {
+    navTitle: string;
+    legalTitle: string;
+    contactTitle: string;
+    location: string;
+    rights: string;
   };
   servicesPage: {
     title: string;

@@ -5,7 +5,7 @@ export const THEME_CHANGE_EVENT = "pp-theme-change";
 export const THEME_META_ID = "pp-theme-color";
 
 const DARK_THEME_COLOR = "#0e0f15";
-const LIGHT_THEME_COLOR = "#ffffff";
+const LIGHT_THEME_COLOR = "#f7f6fc";
 
 function isTheme(value: string | null): value is Theme {
   return value === "light" || value === "dark";

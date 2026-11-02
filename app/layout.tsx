@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk, Silkscreen } from "next/font/google";
 import "./globals.css";
+import "./landing.css";
 import { isLocale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import { THEME_META_ID, themeInitScript } from "@/lib/theme";

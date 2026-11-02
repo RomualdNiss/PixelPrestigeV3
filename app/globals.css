@@ -35,21 +35,40 @@ html[data-theme="dark"] {
   --eyebrow-text: #f3ddff;
   --btn-secondary-bg: rgba(7, 7, 11, 0.35);
   --btn-secondary-hover: rgba(245, 247, 250, 0.08);
-  --spotlight-a: rgba(165, 41, 255, 0.72);
-  --spotlight-b: rgba(140, 0, 255, 0.58);
-  --hero-glow-core: rgba(165, 41, 255, 0.34);
-  --hero-glow-mid: rgba(140, 0, 255, 0.18);
   --cursor-border: rgba(245, 247, 250, 0.5);
   --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 25px 80px rgba(0, 0, 0, 0.35);
   --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.32);
   --radius: 1rem;
-  --header-height: 4.5rem;
-  --header-height-compact: 4rem;
+  --header-height: 4rem;
+
+  /* ===== Couche « Pixel Prestige » (cf. app/landing.css) ===== */
+  --accent: #6ff3d0;
+  --accent-soft: rgba(111, 243, 208, 0.16);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-px: 4px 4px 0 0 color-mix(in srgb, var(--brand) 38%, transparent);
+  --shadow-px-strong: 6px 6px 0 0 var(--brand);
+  --shadow-px-neutral: 4px 4px 0 0 var(--border);
+  --shadow-ambient: 0 30px 70px -36px rgba(0, 0, 0, 0.75);
+  --field-bg: linear-gradient(180deg, #16122a 0%, #110f1c 48%, #0e0f15 100%);
+  --field-border: rgba(196, 140, 255, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --halo-a: rgba(165, 41, 255, 0.26);
+  --halo-b: rgba(111, 243, 208, 0.07);
+  --card-bg: linear-gradient(160deg, rgba(165, 41, 255, 0.1), rgba(140, 0, 255, 0.02) 46%), #15151f;
+  --card-border: rgba(245, 247, 250, 0.1);
+  --ghost: rgba(245, 247, 250, 0.05);
+  --voxel-top: #d9b3ff;
+  --voxel-front: #a529ff;
+  --voxel-right: #7d10e6;
+  --voxel-left: #6a00c9;
+  --voxel-dark: #3e0a78;
+  --voxel-edge: rgba(255, 255, 255, 0.16);
+  --voxel-shadow: rgba(140, 0, 255, 0.45);
 }
 
 html[data-theme="light"] {
-  --bg: #ffffff;
-  --bg-soft: #f3f5fa;
+  --bg: #f7f6fc;
+  --bg-soft: #efedf7;
   --surface: rgba(255, 255, 255, 0.76);
   --surface-strong: rgba(255, 255, 255, 0.92);
   --surface-subtle: rgba(15, 18, 24, 0.04);
@@ -78,13 +97,30 @@ html[data-theme="light"] {
   --eyebrow-text: #6d1fd0;
   --btn-secondary-bg: rgba(255, 255, 255, 0.76);
   --btn-secondary-hover: rgba(15, 18, 24, 0.06);
-  --spotlight-a: rgba(165, 41, 255, 0.4);
-  --spotlight-b: rgba(140, 0, 255, 0.3);
-  --hero-glow-core: rgba(165, 41, 255, 0.2);
-  --hero-glow-mid: rgba(140, 0, 255, 0.1);
   --cursor-border: rgba(15, 18, 24, 0.24);
   --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 18px 52px rgba(15, 18, 24, 0.1);
   --shadow-soft: 0 18px 42px rgba(15, 18, 24, 0.12);
+
+  --accent: #0b8f70;
+  --accent-soft: rgba(13, 155, 122, 0.12);
+  --shadow-px: 4px 4px 0 0 color-mix(in srgb, var(--brand) 26%, transparent);
+  --shadow-px-neutral: 4px 4px 0 0 rgba(40, 20, 80, 0.12);
+  --shadow-ambient: 0 30px 70px -36px rgba(60, 20, 120, 0.32);
+  --field-bg: linear-gradient(180deg, #efe6ff 0%, #f4effd 50%, #f7f6fc 100%);
+  --field-border: rgba(140, 0, 255, 0.14);
+  --grid-line: rgba(80, 30, 160, 0.07);
+  --halo-a: rgba(165, 41, 255, 0.16);
+  --halo-b: rgba(13, 155, 122, 0.06);
+  --card-bg: linear-gradient(160deg, rgba(165, 41, 255, 0.07), rgba(140, 0, 255, 0) 46%), #ffffff;
+  --card-border: rgba(40, 20, 80, 0.1);
+  --ghost: rgba(60, 20, 120, 0.06);
+  --voxel-top: #ecdcff;
+  --voxel-front: #a529ff;
+  --voxel-right: #8c00ff;
+  --voxel-left: #7400d6;
+  --voxel-dark: #5a1aa8;
+  --voxel-edge: rgba(255, 255, 255, 0.3);
+  --voxel-shadow: rgba(140, 0, 255, 0.28);
 }
 
 @theme inline {
@@ -264,37 +300,6 @@ a {
   box-shadow: 0 0 0 0 var(--border);
 }
 
-.glow-dot {
-  position: absolute;
-  width: 32rem;
-  aspect-ratio: 1;
-  border-radius: 999px;
-  opacity: 0.32;
-  pointer-events: none;
-}
-
-.glow-a {
-  background: radial-gradient(closest-side, var(--spotlight-a), transparent);
-}
-
-.glow-b {
-  background: radial-gradient(closest-side, var(--spotlight-b), transparent);
-}
-
-/* Visuel provisoire du hero : halo en gradient + icône voxel qui flotte. */
-.hero-placeholder {
-  background: radial-gradient(closest-side, var(--hero-glow-core), var(--hero-glow-mid) 55%, transparent);
-}
-.hero-placeholder__icon {
-  filter: drop-shadow(10px 10px 0 color-mix(in srgb, var(--brand-2) 35%, transparent));
-  animation: hero-float 7s ease-in-out infinite;
-}
-@keyframes hero-float {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
 .theme-link {
   color: var(--text);
   text-decoration: underline;
@@ -463,28 +468,6 @@ a {
   .contact-form-section {
     padding-bottom: 0.5rem !important;
   }
-}
-
-/* Bandeau déroulant "ils nous font confiance" : tapis roulant de logos en boucle. */
-.logo-marquee {
-  position: relative;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-/* Piste pilotée en JS (drag + inertie + reprise auto) — cf. LogoMarquee.tsx. */
-.logo-marquee__track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  cursor: grab;
-}
-
-.logo-marquee__group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
 }
 
 /* ===== Univers "Pixel Prestige Arcade" ===== */

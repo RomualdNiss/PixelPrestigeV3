@@ -1,0 +1,95 @@
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import type { Locale } from "@/lib/i18n";
+import { localizedPath } from "@/lib/i18n";
+import type { Dictionary } from "@/types/content";
+import { PauseOffscreen } from "@/components/animations/PauseOffscreen";
+import { WordReveal } from "@/components/animations/WordReveal";
+import { ScrambleText } from "@/components/effects/ScrambleText";
+import { VoxelP } from "@/components/effects/VoxelP";
+import { VoxelStage } from "@/components/effects/VoxelStage";
+import { PixelCta } from "@/components/ui/PixelCta";
+
+type HomeHeroProps = {
+  locale: Locale;
+  dictionary: Dictionary;
+};
+
+// Hero de la home : champ inséré plein écran (grille, halos, trame), titre révélé
+// mot à mot (translation seule : le h1 est peint dès le premier rendu) et, à droite,
+// l'objet signature — le P voxel en CSS 3D. Survoler une puce service allume le
+// groupe de cubes correspondant (CSS :has, sans JS).
+export function HomeHero({ locale, dictionary }: HomeHeroProps) {
+  const { hero, heroChips, heroStatus, voxelLabels } = dictionary.home;
+
+  return (
+    <section className="pp-hero">
+      <PauseOffscreen className="pp-field pp-hero__field container-wide">
+        <span aria-hidden className="pp-grid" />
+        <span aria-hidden className="pp-halo pp-halo--a" />
+        <span aria-hidden className="pp-halo pp-halo--b" />
+        <span aria-hidden className="pp-hero__dither" />
+
+        <div className="pp-hero__inner">
+          <div className="pp-hero__copy">
+            <p className="pp-kicker eyebrow-badge">
+              <span aria-hidden className="pp-live-dot" />
+              <ScrambleText text={hero.kicker} />
+            </p>
+
+            <WordReveal
+              as="h1"
+              variant="hero"
+              text={hero.title}
+              highlight={hero.titleHighlight}
+              className="display-1 mt-6 max-w-[13ch]"
+            />
+
+            <p className="lead pp-rise-soft mt-6 max-w-xl text-text-muted" style={{ "--enter-delay": "320ms" } as CSSProperties}>
+              {hero.subtitle}
+            </p>
+
+            <div className="pp-rise mt-9 flex flex-wrap gap-3" style={{ "--enter-delay": "420ms" } as CSSProperties}>
+              <PixelCta href={localizedPath(locale, "/contact")} location="home_hero_cta" size="lg">
+                {hero.primaryCta}
+              </PixelCta>
+              <Link href={localizedPath(locale, "/#services")} className="btn-secondary pp-btn-lg">
+                {hero.secondaryCta}
+              </Link>
+            </div>
+
+            <ul className="pp-chips pp-rise mt-9" style={{ "--enter-delay": "520ms" } as CSSProperties}>
+              {heroChips.map((chip) => (
+                <li key={chip.id}>
+                  <Link href={localizedPath(locale, "/services")} data-chip={chip.id} className="pp-chip">
+                    <i aria-hidden />
+                    {chip.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pp-hero__visual">
+            <VoxelStage className="pp-hero__stage">
+              <VoxelP labels={voxelLabels} />
+            </VoxelStage>
+          </div>
+        </div>
+
+        <div className="pp-hero__status pixel-label">
+          <span>{heroStatus.location}</span>
+          <span aria-hidden className="pp-hero__status-sep" />
+          <span className="hidden items-center gap-2 sm:inline-flex">
+            <i aria-hidden className="pp-live-dot" />
+            {dictionary.contactPage.responseInfo}
+          </span>
+          <a href="#services" className="pp-scroll-cue">
+            {heroStatus.scroll}
+            <i aria-hidden />
+          </a>
+        </div>
+      </PauseOffscreen>
+    </section>
+  );
+}

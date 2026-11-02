@@ -1,4 +1,4 @@
-﻿import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import type {
   AboutPageContent,
   CaseStudy,
@@ -86,10 +86,18 @@ const frDictionary: Dictionary = {
     { href: "/blog", label: "Blog" },
   ],
   footerText: "Pixel Prestige - Développement web, applications web et présence digitale.",
+  footer: {
+    navTitle: "Navigation",
+    legalTitle: "Informations",
+    contactTitle: "Contact",
+    location: "Rouen, Normandie",
+    rights: "Tous droits réservés.",
+  },
   home: {
     hero: {
       kicker: "Agence de développement de solutions et de stratégie digitale",
       title: "Solutions digitales sur mesure",
+      titleHighlight: "sur mesure",
       subtitle:
         "Nous concevons des solutions web claires, performantes et utiles pour renforcer votre présence en ligne et faire avancer votre activité.",
       primaryCta: "Parler de mon projet",
@@ -120,7 +128,7 @@ const frDictionary: Dictionary = {
           "Chaque page, composant et automatisation sert un objectif concret : clarifier l'offre, convertir ou faire gagner du temps.",
       },
       {
-        title: "Des fondations propres pour evoluer",
+        title: "Des fondations propres pour évoluer",
         detail:
           "Performance, SEO technique, mesure d'audience, maintenabilité et évolutions futures sont prises en compte dès le départ.",
       },
@@ -133,6 +141,29 @@ const frDictionary: Dictionary = {
     finalCtaTitle: "Besoin d'un site, d'une application web ou d'une stratégie digitale plus claire ?",
     finalCtaLead: "Expliquez votre contexte, vos objectifs et vos priorités. Nous revenons avec une recommandation concrète, un périmètre et une feuille de route.",
     finalCtaButton: "Parler de votre projet",
+    heroChips: [
+      { id: "site", label: "Sites web" },
+      { id: "webapp", label: "Applications" },
+      { id: "growth", label: "Stratégie" },
+      { id: "support", label: "Suivi" },
+    ],
+    heroStatus: { location: "Rouen · Normandie", scroll: "Défiler" },
+    voxelLabels: { site: "Site web", webapp: "Web-app", growth: "Stratégie", support: "Suivi" },
+    statement: {
+      laurels: ["Basée à Rouen", "Sites & applications web"],
+      title: "Moins d'effets gratuits. Plus de résultats utiles.",
+      highlight: "Plus de résultats utiles.",
+    },
+    mockups: {
+      site: { title: "votre-site.fr", lines: ["Accueil", "Services", "Contact"] },
+      webapp: { title: "Tableau de bord", lines: ["Demandes", "Clients", "Suivi"] },
+      growth: { title: "Visibilité", lines: ["S1", "S2", "S3", "S4"] },
+      support: { title: "suivi.log", lines: ["Sauvegarde", "Mises à jour", "Performance", "Sécurité"] },
+    },
+    processMonitor: { title: "suivi-projet", live: "En ligne", stepLabel: "Étape" },
+    whyLabels: { why: "Pourquoi nous", when: "Quand nous appeler" },
+    finalWidgets: { deploy: "Mise en ligne", status: "ok", review: "Avis Google" },
+    stickyCta: { title: "Un projet en tête ?", cta: "Nous écrire", close: "Masquer" },
   },
   servicesPage: {
     title: "Développement web, applications web et stratégie digitale",
@@ -219,10 +250,18 @@ const enDictionary: Dictionary = {
     { href: "/blog", label: "Blog" },
   ],
   footerText: "Pixel Prestige - Web development, web apps and digital presence.",
+  footer: {
+    navTitle: "Navigation",
+    legalTitle: "Information",
+    contactTitle: "Contact",
+    location: "Rouen, France",
+    rights: "All rights reserved.",
+  },
   home: {
     hero: {
       kicker: "Digital solutions & strategy agency",
       title: "Custom digital solutions",
+      titleHighlight: "digital solutions",
       subtitle:
         "We design clear, high-performing, and useful web solutions to strengthen your online presence and help your business move forward.",
       primaryCta: "Discuss my project",
@@ -265,6 +304,29 @@ const enDictionary: Dictionary = {
     finalCtaTitle: "Need a website, a web app or a clearer digital presence?",
     finalCtaLead: "Share your context, goals and constraints. We will come back with a concrete recommendation, scope and roadmap.",
     finalCtaButton: "Discuss your project",
+    heroChips: [
+      { id: "site", label: "Websites" },
+      { id: "webapp", label: "Web apps" },
+      { id: "growth", label: "Strategy" },
+      { id: "support", label: "Support" },
+    ],
+    heroStatus: { location: "Rouen · France", scroll: "Scroll" },
+    voxelLabels: { site: "Website", webapp: "Web app", growth: "Strategy", support: "Support" },
+    statement: {
+      laurels: ["Based in Rouen", "Websites & web apps"],
+      title: "Less empty flair. More useful results.",
+      highlight: "More useful results.",
+    },
+    mockups: {
+      site: { title: "your-site.com", lines: ["Home", "Services", "Contact"] },
+      webapp: { title: "Dashboard", lines: ["Requests", "Clients", "Tracking"] },
+      growth: { title: "Visibility", lines: ["W1", "W2", "W3", "W4"] },
+      support: { title: "support.log", lines: ["Backup", "Updates", "Performance", "Security"] },
+    },
+    processMonitor: { title: "project-monitor", live: "Live", stepLabel: "Step" },
+    whyLabels: { why: "Why us", when: "When to call us" },
+    finalWidgets: { deploy: "Go-live", status: "ok", review: "Google review" },
+    stickyCta: { title: "Got a project in mind?", cta: "Write to us", close: "Hide" },
   },
   servicesPage: {
     title: "Web development, web apps & digital strategy",
@@ -344,24 +406,28 @@ const enDictionary: Dictionary = {
 const frServices: ServiceItem[] = [
   {
     id: "site",
+    label: "Site web",
     title: "Sites web sur mesure",
     summary: "Sites vitrines, institutionnels et pages d'atterrissage pensés pour la crédibilité, la performance et la conversion.",
     bullets: ["Conception d'interface", "Développement sur mesure", "SEO technique"],
   },
   {
     id: "webapp",
+    label: "Web-app",
     title: "Applications web et applications métier",
     summary: "Applications web, extranets, tableaux de bord et outils internes conçus pour vos usages quotidiens.",
     bullets: ["Espace client", "Tableaux de bord", "Architecture évolutive"],
   },
   {
     id: "growth",
+    label: "Stratégie",
     title: "Présence en ligne et stratégie digitale",
     summary: "Structuration de votre présence digitale pour gagner en lisibilité, acquisition et cohérence globale.",
     bullets: ["Positionnement", "Parcours et contenu", "Stratégie digitale"],
   },
   {
     id: "support",
+    label: "Suivi",
     title: "Maintenance et optimisation",
     summary: "Suivi technique, corrections, évolutions et optimisation continue après la mise en ligne.",
     bullets: ["Maintenance", "Performance", "Accompagnement continu"],
@@ -371,24 +437,28 @@ const frServices: ServiceItem[] = [
 const enServices: ServiceItem[] = [
   {
     id: "site",
+    label: "Website",
     title: "Custom websites",
     summary: "Showcase sites, corporate platforms and landing pages built for credibility, speed and conversion.",
     bullets: ["UX/UI design", "Custom development", "Technical SEO"],
   },
   {
     id: "webapp",
+    label: "Web app",
     title: "Web apps & business applications",
     summary: "Business web apps, client portals, dashboards and internal tools shaped around real workflows.",
     bullets: ["Client portals", "Dashboards", "Scalable architecture"],
   },
   {
     id: "growth",
+    label: "Strategy",
     title: "Digital presence & strategy",
     summary: "A clearer online presence designed to support visibility, acquisition and overall consistency.",
     bullets: ["Positioning", "Content & journeys", "Digital strategy"],
   },
   {
     id: "support",
+    label: "Support",
     title: "Maintenance & optimization",
     summary: "Technical follow-up, fixes, product iterations and ongoing optimization after launch.",
     bullets: ["Maintenance", "Performance", "Ongoing support"],
