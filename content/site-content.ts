@@ -525,6 +525,7 @@ const clientLogos: ClientLogo[] = [
   { name: "Ostéo Mille-Pattes", src: "/assets/img/clients/osteo_mille_patte.webp" },
   { name: "BR VTC", src: "/assets/img/clients/br_vtc.svg" },
   { name: "Resoi", src: "/assets/img/clients/logo_resoi.svg" },
+  { name: "Recherches Immo", src: "/assets/img/clients/recherches_immo.svg" },
 ];
 
 // Témoignages réels (avis Google). Partagés entre les locales : on n'affiche que de

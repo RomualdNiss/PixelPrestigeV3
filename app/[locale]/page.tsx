@@ -62,7 +62,6 @@ export default async function LocaleHomePage({ params }: PageProps) {
         locale={locale}
         dictionary={dictionary}
         review={testimonials.find((item) => item.author === "Wirton")}
-        logo={clientLogos.find((item) => item.name === "Wirton")}
       />
       <StickyCta
         href={localizedPath(locale, "/contact")}

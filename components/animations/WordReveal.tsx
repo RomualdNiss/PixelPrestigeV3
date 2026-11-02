@@ -12,6 +12,8 @@ type WordRevealProps = {
    * (à placer dans <Reveal mode="words">).
    */
   variant?: "hero" | "statement";
+  /** Passe à la ligne avant la partie mise en valeur (une ligne = une couleur). */
+  breakBeforeHighlight?: boolean;
   className?: string;
 };
 
@@ -38,13 +40,21 @@ function splitWords(text: string, highlight?: string): Word[] {
   );
 }
 
-export function WordReveal({ text, highlight, as: Tag = "h2", variant = "statement", className }: WordRevealProps) {
+export function WordReveal({
+  text,
+  highlight,
+  as: Tag = "h2",
+  variant = "statement",
+  breakBeforeHighlight = false,
+  className,
+}: WordRevealProps) {
   const words = splitWords(text, highlight);
 
   return (
     <Tag className={cn("pp-words", `pp-words--${variant}`, className)}>
       {words.map((word, index) => (
         <span key={`${word.text}-${index}`}>
+          {breakBeforeHighlight && word.highlighted && index > 0 && !words[index - 1].highlighted ? <br /> : null}
           <span
             className={cn("pp-word", word.highlighted && "pp-word--hl")}
             style={{ "--w": index } as CSSProperties}

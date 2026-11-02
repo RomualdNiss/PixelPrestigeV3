@@ -20,7 +20,12 @@ export function StatementSection({ statement }: { statement: Dictionary["home"][
         </div>
 
         <Reveal mode="words" className="mt-12">
-          <WordReveal text={statement.title} highlight={statement.highlight} className="display-2 mx-auto max-w-[17ch]" />
+          <WordReveal
+            text={statement.title}
+            highlight={statement.highlight}
+            breakBeforeHighlight
+            className="display-2 mx-auto max-w-[28ch]"
+          />
         </Reveal>
       </div>
     </section>

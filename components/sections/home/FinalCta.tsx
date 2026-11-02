@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
-import type { ClientLogo, Dictionary, Testimonial } from "@/types/content";
+import type { Dictionary, Testimonial } from "@/types/content";
 import { PauseOffscreen } from "@/components/animations/PauseOffscreen";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { PixelCta } from "@/components/ui/PixelCta";
@@ -11,8 +11,6 @@ type FinalCtaProps = {
   dictionary: Dictionary;
   /** Avis réel dont on cite un extrait dans un widget (texte exact). */
   review?: Testimonial;
-  /** Logo client réel affiché dans un widget. */
-  logo?: ClientLogo;
 };
 
 // Extrait fidèle d'un avis : l'avis entier s'il est court, sinon sa dernière phrase
@@ -32,10 +30,10 @@ function reviewExcerpt(quote: string): string {
   return `${last.slice(0, last.lastIndexOf(" ", 137)).trimEnd()}…`;
 }
 
-// Clôture de la home : grand appel à l'action centré, petit P voxel en serre-livre
-// et, sur grand écran, quatre widgets qui flottent autour (console, délai de réponse,
-// extrait d'un avis réel, logo client réel).
-export function FinalCta({ locale, dictionary, review, logo }: FinalCtaProps) {
+// Clôture de la home : grand appel à l'action centré, icône du logo en serre-livre
+// et, sur grand écran, trois widgets qui flottent autour (console, délai de réponse,
+// extrait d'un avis réel).
+export function FinalCta({ locale, dictionary, review }: FinalCtaProps) {
   const { home, contactPage } = dictionary;
 
   return (
@@ -66,12 +64,6 @@ export function FinalCta({ locale, dictionary, review, logo }: FinalCtaProps) {
               <p className="pixel-label mt-2 text-[0.58rem] text-text-muted">
                 {review.author} · {home.finalWidgets.review}
               </p>
-            </div>
-          ) : null}
-          {logo ? (
-            <div className="pp-widget pp-widget--logo pp-float" style={{ "--float-delay": "-4s" } as CSSProperties}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
-              <img src={logo.src} alt="" width={120} height={36} loading="lazy" decoding="async" className="h-8 w-auto" />
             </div>
           ) : null}
         </div>
