@@ -15,22 +15,22 @@ type HomeHeroProps = {
   dictionary: Dictionary;
 };
 
-// Hero de la home : champ inséré plein écran (grille, halos, trame), titre révélé
-// mot à mot (translation seule : le h1 est peint dès le premier rendu) et, à droite,
-// l'objet signature — le P voxel en CSS 3D. Survoler une puce service allume le
-// groupe de cubes correspondant (CSS :has, sans JS).
+// Hero de la home : fond pleine largeur (grille, halos, trame) qui remonte sous le
+// header flottant, titre révélé mot à mot (translation seule : le h1 est peint dès
+// le premier rendu) et, à droite, l'objet signature — le P voxel en CSS 3D.
+// Survoler une puce service allume le groupe de cubes correspondant (CSS :has).
 export function HomeHero({ locale, dictionary }: HomeHeroProps) {
   const { hero, heroChips, heroStatus, voxelLabels } = dictionary.home;
 
   return (
     <section className="pp-hero">
-      <PauseOffscreen className="pp-field pp-hero__field container-wide">
+      <PauseOffscreen className="pp-hero__field">
         <span aria-hidden className="pp-grid" />
         <span aria-hidden className="pp-halo pp-halo--a" />
         <span aria-hidden className="pp-halo pp-halo--b" />
         <span aria-hidden className="pp-hero__dither" />
 
-        <div className="pp-hero__inner">
+        <div className="pp-hero__inner container-wide">
           <div className="pp-hero__copy">
             <p className="pp-kicker eyebrow-badge">
               <span aria-hidden className="pp-live-dot" />
@@ -77,7 +77,7 @@ export function HomeHero({ locale, dictionary }: HomeHeroProps) {
           </div>
         </div>
 
-        <div className="pp-hero__status pixel-label">
+        <div className="pp-hero__status container-wide pixel-label">
           <span>{heroStatus.location}</span>
           <span aria-hidden className="pp-hero__status-sep" />
           <span className="hidden items-center gap-2 sm:inline-flex">

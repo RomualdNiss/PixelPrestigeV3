@@ -27,6 +27,7 @@ export function VoxelP({ variant = "hero", labels, className }: VoxelPProps) {
                 key={voxel.key}
                 className="voxel-cube"
                 data-group={voxel.group}
+                data-tone={voxel.tone}
                 style={
                   {
                     "--x": voxel.x,

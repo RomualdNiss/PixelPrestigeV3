@@ -194,7 +194,7 @@ export type Dictionary = {
     heroStatus: { location: string; scroll: string };
     /** Libellés affichés à côté des cubes du P voxel. */
     voxelLabels: Record<ServiceId, string>;
-    statement: { laurels: [string, string]; title: string; highlight?: string };
+    statement: { laurels: string[]; title: string; highlight?: string };
     /** Libellés des illustrations d'interface (génériques, jamais un cas client). */
     mockups: Record<ServiceId, { title: string; lines: string[] }>;
     processMonitor: { title: string; live: string; stepLabel: string };

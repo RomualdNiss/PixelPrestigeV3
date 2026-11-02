@@ -10,6 +10,10 @@
 
 export type VoxelGroup = "site" | "webapp" | "growth" | "support";
 
+/** Deux tons « origami » du logo : barre haute + petit carré en clair (#A529FF),
+ *  tige + côté droit du bol en profond (#8C00FF). */
+export type VoxelTone = "light" | "deep";
+
 export type VoxelFace = "front" | "back" | "left" | "right" | "top" | "bottom";
 
 export type Voxel = {
@@ -18,6 +22,7 @@ export type Voxel = {
   x: number;
   y: number;
   group: VoxelGroup;
+  tone: VoxelTone;
   /** Direction d'explosion normalisée (x, y) + profondeur. */
   nx: number;
   ny: number;
@@ -45,6 +50,10 @@ const GROUPS: Record<string, VoxelGroup> = {
   "0,3": "support",
   "0,4": "support",
 };
+
+// Lecture de public/assets/img/icone.svg (cellules de 40 px) : les formes #A529FF
+// couvrent (1,0) (2,0) et (1,2) ; tout le reste est #8C00FF.
+const LIGHT_CELLS = new Set(["1,0", "2,0", "1,2"]);
 
 const CENTER_COL = 1;
 const CENTER_ROW = 2;
@@ -83,6 +92,7 @@ function buildVoxels(): Voxel[] {
       x: dx,
       y: dy,
       group: GROUPS[`${col},${row}`] ?? "support",
+      tone: LIGHT_CELLS.has(`${col},${row}`) ? "light" : "deep",
       nx: Number((dx / length).toFixed(3)),
       ny: Number((dy / length).toFixed(3)),
       nz: Number(((noise - 0.5) * 2).toFixed(3)),

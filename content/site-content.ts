@@ -148,9 +148,9 @@ const frDictionary: Dictionary = {
     heroStatus: { location: "Rouen · Normandie", scroll: "Défiler" },
     voxelLabels: { site: "Site web", webapp: "Web-app", growth: "Stratégie", support: "Suivi" },
     statement: {
-      laurels: ["Basée à Rouen", "Sites & applications web"],
-      title: "Moins d'effets gratuits. Plus de résultats utiles.",
-      highlight: "Plus de résultats utiles.",
+      laurels: ["Sites & applications web"],
+      title: "Un site qui vous ressemble. Et qui vous rapporte.",
+      highlight: "Et qui vous rapporte.",
     },
     mockups: {
       site: { title: "votre-site.fr", lines: ["Accueil", "Services", "Contact"] },
@@ -311,9 +311,9 @@ const enDictionary: Dictionary = {
     heroStatus: { location: "Rouen · France", scroll: "Scroll" },
     voxelLabels: { site: "Website", webapp: "Web app", growth: "Strategy", support: "Support" },
     statement: {
-      laurels: ["Based in Rouen", "Websites & web apps"],
-      title: "Less empty flair. More useful results.",
-      highlight: "More useful results.",
+      laurels: ["Websites & web apps"],
+      title: "A site that looks like you. And works for you.",
+      highlight: "And works for you.",
     },
     mockups: {
       site: { title: "your-site.com", lines: ["Home", "Services", "Contact"] },

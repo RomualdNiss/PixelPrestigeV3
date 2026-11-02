@@ -6,14 +6,32 @@
    ===================================================================== */
 
 :root {
-  /* Palette figée des illustrations d'interface (identique dans les 2 thèmes). */
+  /* Palette des illustrations d'interface (mockups) : sombre par défaut, claire
+     en thème clair (contraste AA conservé sur le texte et les lignes). */
   --mock-bg: #0d0c16;
   --mock-surface: #17152a;
   --mock-raise: #211e38;
+  --mock-frame: rgba(233, 228, 255, 0.14);
   --mock-line: rgba(233, 228, 255, 0.1);
+  --mock-line-strong: rgba(233, 228, 255, 0.22);
+  --mock-ink: rgba(236, 232, 255, 0.85);
   --mock-text: #ece8ff;
   --mock-muted: #8f88ad;
   --mock-accent: #6ff3d0;
+  --mock-accent-soft: rgba(111, 243, 208, 0.07);
+}
+html[data-theme="light"] {
+  --mock-bg: #ffffff;
+  --mock-surface: #f4f1fb;
+  --mock-raise: #ebe5f8;
+  --mock-frame: rgba(50, 20, 100, 0.16);
+  --mock-line: rgba(50, 20, 100, 0.12);
+  --mock-line-strong: rgba(50, 20, 100, 0.28);
+  --mock-ink: rgba(60, 30, 120, 0.55);
+  --mock-text: #1c1433;
+  --mock-muted: #6f6790;
+  --mock-accent: #0b8f70;
+  --mock-accent-soft: rgba(11, 143, 112, 0.08);
 }
 
 /* ---------- Mise en page & typographie ---------- */
@@ -287,17 +305,24 @@ html[data-theme="light"] .pp-word--hl {
 
 /* ---------- Hero ---------- */
 
+/* Le hero remonte sous le header flottant (sticky, z-95) : son dégradé occupe
+   toute la largeur et toute la hauteur de l'écran, header compris. */
 .pp-hero {
-  padding-top: 0.75rem;
+  margin-top: calc(-1 * (var(--header-height) + 0.75rem));
 }
 
 .pp-hero__field {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  border-bottom: 1px solid var(--field-border);
+  background: var(--field-bg);
 }
 @media (min-width: 1024px) {
   .pp-hero__field {
-    min-height: calc(100svh - var(--header-height) - 2.25rem);
+    min-height: 100svh;
   }
 }
 
@@ -318,7 +343,8 @@ html[data-theme="light"] .pp-word--hl {
   display: grid;
   align-items: center;
   gap: 2.75rem;
-  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 4.5vw, 4.5rem) 2rem;
+  padding-top: calc(var(--header-height) + 0.75rem + clamp(2.5rem, 6vw, 5rem));
+  padding-bottom: 2rem;
 }
 @media (min-width: 1024px) {
   .pp-hero__inner {
@@ -399,7 +425,7 @@ html[data-theme="light"] .pp-word--hl {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.9rem 1.1rem;
-  padding: 1rem clamp(1.25rem, 4.5vw, 4.5rem) 1.25rem;
+  padding: 1rem 0 1.25rem;
   border-top: 1px dashed var(--field-border);
   font-size: 0.6rem;
   letter-spacing: 0.06em;
@@ -563,6 +589,26 @@ html[data-theme="light"] .pp-word--hl {
   background: var(--voxel-dark);
 }
 
+/* Deux tons « origami » du logo : les cubes profonds (tige, côté droit du bol)
+   reprennent le #8C00FF des faces repliées de l'icône. */
+.voxel-cube {
+  /* Couleurs de mise en avant (survol) : explicites par ton, car une variable ne
+     peut pas se référencer elle-même dans color-mix. */
+  --voxel-front-hi: #c46bff;
+  --voxel-top-hi: #f3e6ff;
+}
+.voxel-cube[data-tone="deep"] {
+  --voxel-front: #8c00ff;
+  --voxel-top: #bf8cff;
+  --voxel-right: #6a00c9;
+  --voxel-left: #5600a8;
+  --voxel-front-hi: #ad3dff;
+  --voxel-top-hi: #e2cbff;
+}
+html[data-theme="light"] .voxel-cube[data-tone="deep"] {
+  --voxel-top: #d6b8ff;
+}
+
 /* Balayage lumineux qui parcourt les cubes (une face avant à la fois). */
 .voxel-face--front::after {
   content: "";
@@ -656,8 +702,8 @@ html[data-theme="light"] .pp-word--hl {
 .pp-hero:has([data-chip="support"]:is(:hover, :focus-visible)) .voxel-cube[data-group="support"],
 .voxel:has(.voxel-cube[data-group="support"]:hover) .voxel-cube[data-group="support"] {
   --lift: 1;
-  --voxel-front: #c065ff;
-  --voxel-top: #f3e6ff;
+  --voxel-front: var(--voxel-front-hi);
+  --voxel-top: var(--voxel-top-hi);
 }
 .pp-hero:has([data-chip="site"]:is(:hover, :focus-visible)) .voxel-hud[data-group="site"],
 .voxel:has(.voxel-cube[data-group="site"]:hover) .voxel-hud[data-group="site"],
@@ -923,7 +969,7 @@ html[data-theme="light"] .pp-word--hl {
 
 .pp-screen {
   overflow: hidden;
-  border: 1px solid rgba(233, 228, 255, 0.14);
+  border: 1px solid var(--mock-frame);
   border-radius: 5px;
   background: var(--mock-bg);
   color: var(--mock-text);
@@ -1001,7 +1047,7 @@ html[data-theme="light"] .pp-word--hl {
   display: block;
   height: 8px;
   border-radius: 1px;
-  background: rgba(236, 232, 255, 0.85);
+  background: var(--mock-ink);
 }
 .pp-mock-line--xl {
   width: 72%;
@@ -1176,7 +1222,7 @@ html[data-theme="light"] .pp-word--hl {
   overflow: visible;
 }
 .pp-mock-chart__area {
-  fill: rgba(111, 243, 208, 0.07);
+  fill: var(--mock-accent-soft);
 }
 .pp-mock-chart__line {
   fill: none;
@@ -1255,11 +1301,11 @@ html[data-theme="light"] .pp-word--hl {
 .pp-mock-console__dots {
   flex: 1;
   height: 1px;
-  border-bottom: 1px dotted rgba(233, 228, 255, 0.22);
+  border-bottom: 1px dotted var(--mock-line-strong);
 }
 .pp-mock-console__ok {
   padding: 0.05rem 0.35rem;
-  border: 1px solid rgba(111, 243, 208, 0.35);
+  border: 1px solid color-mix(in srgb, var(--mock-accent) 40%, transparent);
   color: var(--mock-accent);
   animation: pp-ok 5.4s step-end infinite;
   animation-delay: calc(var(--i, 0) * 0.55s);
@@ -1469,7 +1515,7 @@ html[data-theme="light"] .pp-word--hl {
   align-items: center;
   gap: 0.55rem;
   padding: 0.42rem 0.65rem;
-  border: 1px solid rgba(111, 243, 208, 0.4);
+  border: 1px solid color-mix(in srgb, var(--mock-accent) 45%, transparent);
   font-size: 0.68rem;
   color: var(--mock-accent);
 }
@@ -1818,7 +1864,7 @@ html[data-theme="light"] .pp-word--hl {
 .pp-widget--console {
   top: 15%;
   left: 5%;
-  border-color: rgba(233, 228, 255, 0.14);
+  border-color: var(--mock-frame);
   background: var(--mock-bg);
 }
 .pp-widget--chip {
