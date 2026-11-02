@@ -1,31 +1,23 @@
-﻿"use client";
+"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { observeReveal } from "@/lib/reveal-observer";
 
 type RevealProps = {
   children: ReactNode;
+  /** Délai en secondes avant l'apparition. */
   delay?: number;
   className?: string;
 };
 
+// Apparition au scroll en CSS (cf. `[data-reveal]` dans globals.css). Le HTML
+// serveur reste visible ; seul un bloc hors écran est masqué puis révélé.
 export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const reduced = useReducedMotion();
-
-  if (reduced) {
-    return <div className={className}>{children}</div>;
-  }
+  const style = delay ? ({ "--reveal-delay": `${Math.round(delay * 1000)}ms` } as CSSProperties) : undefined;
 
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.2, 0.65, 0.2, 1] }}
-    >
+    <div ref={observeReveal} data-reveal="self" className={className} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }
-

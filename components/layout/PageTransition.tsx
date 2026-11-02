@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
@@ -10,10 +9,10 @@ import { useEffect, type ReactNode } from "react";
 // lire de ref ni appeler setState pendant le rendu.
 let hasMounted = false;
 
-// Transition d'entrée subtile à chaque navigation client (fondu + léger glissement).
-// Désactivée si l'utilisateur préfère réduire les animations.
+// Transition d'entrée à chaque navigation client, 100 % CSS : balayage pixelisé
+// (`.arcade-wipe`) + fondu/glissement (`.page-enter`). Sous prefers-reduced-motion,
+// la règle globale ramène les durées à ~0.
 export function PageTransition({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion();
   const pathname = usePathname();
   const animateOnMount = hasMounted;
 
@@ -21,22 +20,12 @@ export function PageTransition({ children }: { children: ReactNode }) {
     hasMounted = true;
   }, []);
 
-  if (reduced) {
-    return <>{children}</>;
-  }
-
   return (
     <>
-      {/* Balayage pixelisé rejoué à chaque navigation (pas au 1er chargement). */}
       {animateOnMount ? <span key={`wipe-${pathname}`} className="arcade-wipe" aria-hidden /> : null}
-      <motion.div
-        key={`page-${pathname}`}
-        initial={animateOnMount ? { opacity: 0, y: 8 } : false}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 0.61, 0.36, 1] }}
-      >
+      <div key={`page-${pathname}`} className={animateOnMount ? "page-enter" : undefined}>
         {children}
-      </motion.div>
+      </div>
     </>
   );
 }

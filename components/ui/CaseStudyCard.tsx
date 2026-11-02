@@ -1,6 +1,3 @@
-﻿"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import type { CaseStudy } from "@/types/content";
 
 type CaseStudyCardProps = {
@@ -8,20 +5,8 @@ type CaseStudyCardProps = {
 };
 
 export function CaseStudyCard({ item }: CaseStudyCardProps) {
-  const reduced = useReducedMotion();
-
   return (
-    <motion.article
-      whileHover={
-        reduced
-          ? undefined
-          : {
-              y: -6,
-            }
-      }
-      transition={{ type: "spring", stiffness: 260, damping: 24 }}
-      className="group pixel-frame rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-brand/60"
-    >
+    <article className="group pixel-frame rounded-3xl border border-border bg-surface p-6 transition-[transform,border-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1.5 hover:border-brand/60 motion-reduce:transform-none">
       <p className="pixel-label text-[0.7rem] text-text-muted">{item.domain}</p>
       <h3 className="mt-2 font-display text-2xl font-semibold text-text">{item.title}</h3>
       <p className="mt-3 text-sm text-text-muted">{item.challenge}</p>
@@ -33,7 +18,7 @@ export function CaseStudyCard({ item }: CaseStudyCardProps) {
           </span>
         ))}
       </div>
-    </motion.article>
+    </article>
   );
 }
 

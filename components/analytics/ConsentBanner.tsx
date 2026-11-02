@@ -105,7 +105,7 @@ export function ConsentBanner({ locale }: ConsentBannerProps) {
       {!isOpen && canClose ? (
         <button
           type="button"
-          className="fixed bottom-4 right-4 z-[89] rounded-[3px] border border-border-strong bg-surface-strong px-4 py-2 text-sm text-text backdrop-blur-xl transition-colors hover:border-brand/60"
+          className="fixed bottom-4 right-4 z-[89] rounded-[3px] border border-border-strong bg-surface-strong px-4 py-2 text-sm text-text transition-colors hover:border-brand/60"
           onClick={() => setIsSettingsOpen(true)}
         >
           {copy.manage}
@@ -113,7 +113,7 @@ export function ConsentBanner({ locale }: ConsentBannerProps) {
       ) : null}
 
       {isOpen ? (
-        <aside className="fixed bottom-4 left-4 right-4 z-[90] mx-auto max-w-3xl rounded-2xl border border-border-strong bg-surface-strong p-4 backdrop-blur-xl">
+        <aside className="fixed bottom-4 left-4 right-4 z-[90] mx-auto max-w-3xl rounded-2xl border border-border-strong bg-bg-soft p-4 shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
           <div className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2">

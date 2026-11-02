@@ -1,6 +1,3 @@
-﻿"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import type { ServiceItem } from "@/types/content";
 
 type ServiceCardProps = {
@@ -8,21 +5,8 @@ type ServiceCardProps = {
 };
 
 export function ServiceCard({ item }: ServiceCardProps) {
-  const reduced = useReducedMotion();
-
   return (
-    <motion.article
-      whileHover={
-        reduced
-          ? undefined
-          : {
-              y: -6,
-              rotateX: 1,
-            }
-      }
-      transition={{ type: "spring", stiffness: 260, damping: 20 }}
-      className="glass-panel pixel-frame h-full rounded-3xl p-6"
-    >
+    <article className="glass-panel pixel-frame h-full rounded-3xl p-6 transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1.5 motion-reduce:transform-none">
       <p className="eyebrow-badge pixel-label text-[0.7rem]">{item.id}</p>
       <h3 className="mt-3 font-display text-2xl font-semibold text-text">{item.title}</h3>
       <p className="mt-3 text-sm text-text-muted">{item.summary}</p>
@@ -34,7 +18,7 @@ export function ServiceCard({ item }: ServiceCardProps) {
           </li>
         ))}
       </ul>
-    </motion.article>
+    </article>
   );
 }
 

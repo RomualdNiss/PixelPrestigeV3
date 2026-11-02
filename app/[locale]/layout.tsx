@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { PageTransition } from "@/components/layout/PageTransition";
-import { ConsentBanner } from "@/components/analytics/ConsentBanner";
 import { LocaleDocumentSync } from "@/components/layout/LocaleDocumentSync";
-import { PixelCursor } from "@/components/effects/PixelCursor";
+import { DeferredExtras } from "@/components/layout/DeferredExtras";
 import { AmbientBackdrop } from "@/components/effects/AmbientBackdrop";
 import { getLocaleContent } from "@/content/site-content";
 import { getLocaleStaticParams } from "@/lib/i18n";
@@ -44,13 +43,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     <div className="relative isolate flex min-h-dvh flex-col">
       <AmbientBackdrop />
       <LocaleDocumentSync locale={locale} />
-      <SiteHeader locale={locale} dictionary={dictionary} />
+      <SiteHeader
+        locale={locale}
+        nav={dictionary.nav}
+        labels={{ ctaContact: dictionary.common.ctaContact, localeSwitch: dictionary.common.localeSwitch }}
+      />
       <main className="relative z-10 flex-1">
         <PageTransition>{children}</PageTransition>
       </main>
       <SiteFooter locale={locale} dictionary={dictionary} />
-      <PixelCursor />
-      <ConsentBanner locale={locale} />
+      <DeferredExtras locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }} />
     </div>
   );

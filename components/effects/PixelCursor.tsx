@@ -1,94 +1,70 @@
-﻿"use client";
+"use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef } from "react";
 
+// Curseur pixel qui suit la souris avec un léger retard (interpolation rAF).
+// Monté uniquement sur pointeur fin, écran ≥ 768 px et sans reduced motion (cf.
+// DeferredExtras). Aucune mise à jour d'état React : on écrit le transform
+// directement sur le nœud, et la boucle s'arrête dès que le curseur est rattrapé.
 export function PixelCursor() {
-  const reducedMotion = useReducedMotion();
-  const [enabled, setEnabled] = useState(false);
-
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-
-  const springX = useSpring(x, { stiffness: 280, damping: 28, mass: 0.28 });
-  const springY = useSpring(y, { stiffness: 280, damping: 28, mass: 0.28 });
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (reducedMotion) {
+    const node = ref.current;
+
+    if (!node) {
       return;
     }
 
-    const finePointerMedia = window.matchMedia("(pointer: fine)");
-    const desktopMedia = window.matchMedia("(min-width: 768px)");
-    let listening = false;
+    const target = { x: -100, y: -100 };
+    const current = { x: -100, y: -100 };
+    let frame = 0;
 
-    const update = (event: PointerEvent) => {
-      x.set(event.clientX - 14);
-      y.set(event.clientY - 14);
-    };
+    const tick = () => {
+      current.x += (target.x - current.x) * 0.32;
+      current.y += (target.y - current.y) * 0.32;
+      node.style.transform = `translate3d(${current.x}px, ${current.y}px, 0)`;
 
-    const enableCursor = () => {
-      if (!listening) {
-        window.addEventListener("pointermove", update, { passive: true });
-        listening = true;
+      if (Math.abs(target.x - current.x) > 0.2 || Math.abs(target.y - current.y) > 0.2) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        frame = 0;
       }
-
-      setEnabled(true);
     };
 
-    const disableCursor = () => {
-      if (listening) {
-        window.removeEventListener("pointermove", update);
-        listening = false;
-      }
-
-      setEnabled(false);
-    };
-
-    const syncCursorState = () => {
-      if (finePointerMedia.matches && desktopMedia.matches) {
-        enableCursor();
+    const handleMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") {
         return;
       }
 
-      disableCursor();
+      target.x = event.clientX - 14;
+      target.y = event.clientY - 14;
+      node.style.opacity = "1";
+
+      if (!frame) {
+        frame = requestAnimationFrame(tick);
+      }
     };
 
-    const timeoutId = window.setTimeout(syncCursorState, 0);
-    finePointerMedia.addEventListener("change", syncCursorState);
-    desktopMedia.addEventListener("change", syncCursorState);
+    const handleLeave = () => {
+      node.style.opacity = "0";
+    };
+
+    window.addEventListener("pointermove", handleMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", handleLeave);
 
     return () => {
-      window.clearTimeout(timeoutId);
-      finePointerMedia.removeEventListener("change", syncCursorState);
-      desktopMedia.removeEventListener("change", syncCursorState);
-      if (listening) {
-        window.removeEventListener("pointermove", update);
-      }
-      window.setTimeout(() => {
-        setEnabled(false);
-      }, 0);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", handleMove);
+      document.documentElement.removeEventListener("pointerleave", handleLeave);
     };
-  }, [reducedMotion, x, y]);
-
-  const style = useMemo(
-    () => ({
-      x: springX,
-      y: springY,
-    }),
-    [springX, springY],
-  );
-
-  if (!enabled || reducedMotion) {
-    return null;
-  }
+  }, []);
 
   return (
-    <motion.div
+    <div
+      ref={ref}
       aria-hidden
-      className="pixel-cursor pointer-events-none fixed left-0 top-0 z-[70] h-7 w-7 rounded-md border"
-      style={style}
+      className="pixel-cursor pointer-events-none fixed left-0 top-0 z-[70] h-7 w-7 rounded-[3px] border opacity-0 transition-opacity duration-200"
     />
   );
 }
-
