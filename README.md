@@ -1,15 +1,23 @@
 # Pixel Prestige Website
 
-Premium showcase website for Pixel Prestige (FR/EN), built with Next.js App Router, Tailwind CSS, Framer Motion, GSAP, and React Three Fiber.
+Premium showcase website for Pixel Prestige (FR/EN), built with Next.js App Router and Tailwind CSS. All visuals and motion are plain CSS/SVG: no WebGL and no animation library.
 
 ## Stack
 
 - Next.js 16 (App Router, static export)
 - TypeScript
-- Tailwind CSS v4
-- Framer Motion + GSAP ScrollTrigger
-- React Three Fiber + drei
-- React Hook Form + Zod
+- Tailwind CSS v4 (`app/globals.css` for tokens, `app/landing.css` for the home visual layer)
+- CSS 3D voxel "P" in the hero (`lib/voxel-p.ts`, `components/effects/VoxelP.tsx`)
+- Scroll reveals and offscreen animation pausing via shared IntersectionObservers (`lib/reveal-observer.ts`, `lib/offscreen-observer.ts`)
+- React Hook Form with a small hand-written validation (`lib/contact-validation.ts`)
+
+## Performance rules
+
+- Animate only `transform` / `opacity`; no `filter: blur()` and a single `backdrop-filter` (the header).
+- Never hide the hero `<h1>` at first paint; server HTML is fully visible without JS.
+- Every looping animation pauses offscreen and every effect respects `prefers-reduced-motion`.
+- Raster sources live in `assets/img-src/` and are converted to WebP into `public/` by `scripts/optimize-images.mjs` at build time.
+- `public/.htaccess` sets compression, cache headers and MIME types on Hostinger.
 
 ## Local setup
 

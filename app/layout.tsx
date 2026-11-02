@@ -6,7 +6,7 @@ import { isLocale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import { THEME_META_ID, themeInitScript } from "@/lib/theme";
 
-const defaultSocialImage = "/assets/img/logo_complet.png";
+const defaultSocialImage = "/assets/img/og-default.png";
 const defaultKeywords = [
   "agence digitale Rouen",
   "site internet",

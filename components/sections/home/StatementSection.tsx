@@ -7,7 +7,7 @@ import type { Dictionary } from "@/types/content";
 // deux « lauriers » pixel portant des faits vérifiables (aucune récompense inventée).
 export function StatementSection({ statement }: { statement: Dictionary["home"]["statement"] }) {
   return (
-    <section className="pp-statement pp-section">
+    <section className="pp-statement pp-section pp-cv">
       <div className="container-default flex flex-col items-center text-center">
         <div className="pp-laurels">
           {statement.laurels.map((laurel) => (

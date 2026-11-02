@@ -1,0 +1,43 @@
+# Pixel Prestige — export statique Next.js sur Hostinger (Apache / LiteSpeed).
+# Copié tel quel dans out/ au build. Toutes les directives sont protégées par
+# IfModule : sans le module, la règle est simplement ignorée.
+
+# Types MIME corrects pour les formats récents.
+AddType image/webp .webp
+AddType image/avif .avif
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+# Compression gzip (LiteSpeed sert aussi le brotli quand il est activé côté serveur).
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # HTML : toujours revalidé, pour qu'une mise en ligne soit visible tout de suite.
+  <FilesMatch "\.(html|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # JS / CSS / polices de Next : noms hachés par contenu, donc cache d'un an.
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images de /assets (noms non hachés) : une semaine.
+  <FilesMatch "\.(webp|avif|png|jpg|jpeg|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# La racine redirige vers la version française (app/page.tsx reste en secours).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ /fr/ [R=301,L]
+</IfModule>
+
+ErrorDocument 404 /404.html

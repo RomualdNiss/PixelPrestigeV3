@@ -50,7 +50,6 @@ const frHomeSeo: SeoContent = {
   twitterTitle: "Pixel Prestige - Agence de développement web",
   twitterDescription:
     "Sites web, applications web, applications métier et stratégie digitale pour les entreprises qui veulent une présence en ligne solide.",
-  image: "/assets/img/logo_complet.png",
 };
 
 const enHomeSeo: SeoContent = {
@@ -73,7 +72,6 @@ const enHomeSeo: SeoContent = {
   twitterTitle: "Pixel Prestige - Web development agency",
   twitterDescription:
     "A technical partner for custom websites, web apps and stronger digital presence.",
-  image: "/assets/img/logo_complet.png",
 };
 
 const frDictionary: Dictionary = {
@@ -1151,7 +1149,6 @@ const frServicesPageContent: ServicesPageContent = {
     twitterTitle: "Services Pixel Prestige",
     twitterDescription:
       "Sites web sur mesure, applications web, SEO technique et accompagnement durable depuis Rouen vers la Normandie et au-delà.",
-    image: "/assets/img/logo_complet.png",
   },
   catalogTitle: "Les interventions principales",
   catalogLead:
@@ -1195,7 +1192,6 @@ const enServicesPageContent: ServicesPageContent = {
     twitterTitle: "Pixel Prestige services",
     twitterDescription:
       "Custom websites, web apps, technical SEO and long-term support from Rouen to Normandy and beyond.",
-    image: "/assets/img/logo_complet.png",
   },
   catalogTitle: "Core interventions",
   catalogLead:
@@ -1237,7 +1233,6 @@ const frProcessPageContent: ProcessPageContent = {
     twitterTitle: "La méthode Pixel Prestige",
     twitterDescription:
       "Cadrage, conception, développement et lancement avec une méthode claire, depuis Rouen vers des projets en Normandie et partout en France.",
-    image: "/assets/img/logo_complet.png",
   },
   timelineTitle: "La méthode en 4 temps",
   timelineLead:
@@ -1283,7 +1278,6 @@ const enProcessPageContent: ProcessPageContent = {
     twitterTitle: "The Pixel Prestige process",
     twitterDescription:
       "Scope, design, build and launch with a clear method from Rouen to Normandy and broader French projects.",
-    image: "/assets/img/logo_complet.png",
   },
   timelineTitle: "The process in 4 stages",
   timelineLead:
@@ -1329,7 +1323,6 @@ const frAboutPageContent: AboutPageContent = {
     twitterTitle: "À propos de Pixel Prestige",
     twitterDescription:
       "Agence web et applications web basée à Rouen, avec un positionnement exigeant sur le cadrage, le développement et l'accompagnement durable.",
-    image: "/assets/img/logo_complet.png",
   },
   positioningTitle: "Le type de partenaire que Pixel Prestige veut être",
   positioningLead:
@@ -1372,7 +1365,6 @@ const enAboutPageContent: AboutPageContent = {
     twitterTitle: "About Pixel Prestige",
     twitterDescription:
       "A Rouen-based web and web app agency with high standards on scoping, build quality and long-term support.",
-    image: "/assets/img/logo_complet.png",
   },
   positioningTitle: "The kind of partner Pixel Prestige aims to be",
   positioningLead:

@@ -4,7 +4,6 @@ import { siteConfig } from "@/lib/site";
 import type { ClientLogo, Dictionary, Testimonial } from "@/types/content";
 import { PauseOffscreen } from "@/components/animations/PauseOffscreen";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
-import { VoxelP } from "@/components/effects/VoxelP";
 import { PixelCta } from "@/components/ui/PixelCta";
 
 type FinalCtaProps = {
@@ -40,7 +39,7 @@ export function FinalCta({ locale, dictionary, review, logo }: FinalCtaProps) {
   const { home, contactPage } = dictionary;
 
   return (
-    <section className="pp-final pp-section">
+    <section className="pp-final pp-section pp-cv">
       <PauseOffscreen className="pp-final__card container-wide">
         <span aria-hidden className="pp-grid" />
         <span aria-hidden className="pp-halo pp-halo--a" />
@@ -78,7 +77,8 @@ export function FinalCta({ locale, dictionary, review, logo }: FinalCtaProps) {
         </div>
 
         <div className="pp-final__inner">
-          <VoxelP variant="mini" className="mx-auto" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- export statique, SVG local */}
+          <img src="/assets/img/icone.svg" alt="" width={181} height={200} loading="lazy" className="pp-final__icon pp-float mx-auto" />
           <h2 className="display-2 mx-auto mt-8 max-w-[19ch]">{home.finalCtaTitle}</h2>
           <p className="lead mx-auto mt-5 max-w-2xl text-text-muted">{home.finalCtaLead}</p>
           <div className="mt-9 flex flex-col items-center gap-5">

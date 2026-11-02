@@ -6,9 +6,9 @@ import { observeOffscreen } from "@/lib/offscreen-observer";
 
 // Bandeau « ils nous font confiance » : tuiles claires (contraste garanti quels que
 // soient les logos), avance auto en CSS, attrapable à la souris, scroll natif au doigt.
-// Chaque copie répète deux fois la liste pour couvrir les écrans larges.
+// Trois copies de la liste suffisent jusqu'à ~2000 px de large (tuiles de 12 rem).
 export function LogoMarquee({ logos }: { logos: ClientLogo[] }) {
-  const tiles = [...logos, ...logos];
+  const tiles = logos;
 
   return (
     <div ref={observeOffscreen} className="pp-marquee-frame">

@@ -26,7 +26,7 @@ export function TestimonialsSection({ title, lead, testimonials }: TestimonialsS
   }
 
   return (
-    <section className="pp-testimonials pp-section">
+    <section className="pp-testimonials pp-section pp-cv">
       <div className="container-wide">
         <div className="pp-section-head">
           <p className="pp-eyebrow pixel-label">Google</p>

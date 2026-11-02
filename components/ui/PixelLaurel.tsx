@@ -35,7 +35,17 @@ function buildLaurel(): Square[] {
   return squares;
 }
 
+// Un seul chemin SVG fait de sous-chemins carrés (au lieu d'un <rect> par carré) :
+// 1 nœud DOM par laurier. Deux passes d'opacité suffisent pour le dégradé.
+function toPath(squares: Square[]): string {
+  return squares
+    .map(({ x, y, size }) => `M${x - size / 2} ${y - size / 2}h${size}v${size}h-${size}z`)
+    .join("");
+}
+
 const SQUARES = buildLaurel();
+const PATH_DIM = toPath(SQUARES.filter((square) => square.opacity < 0.78));
+const PATH_BRIGHT = toPath(SQUARES.filter((square) => square.opacity >= 0.78));
 
 export function PixelLaurel({ flip = false, className }: { flip?: boolean; className?: string }) {
   return (
@@ -45,18 +55,8 @@ export function PixelLaurel({ flip = false, className }: { flip?: boolean; class
       className={cn("pp-laurel", className)}
       style={flip ? { transform: "scaleX(-1)" } : undefined}
     >
-      {SQUARES.map((square, index) => (
-        <rect
-          key={index}
-          x={square.x - square.size / 2}
-          y={square.y - square.size / 2}
-          width={square.size}
-          height={square.size}
-          fill="currentColor"
-          opacity={square.opacity}
-          shapeRendering="crispEdges"
-        />
-      ))}
+      <path d={PATH_DIM} fill="currentColor" opacity={0.6} shapeRendering="crispEdges" />
+      <path d={PATH_BRIGHT} fill="currentColor" shapeRendering="crispEdges" />
     </svg>
   );
 }

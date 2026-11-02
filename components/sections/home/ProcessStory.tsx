@@ -106,7 +106,7 @@ export function ProcessStory({ title, lead, steps, monitor }: ProcessStoryProps)
   ];
 
   return (
-    <section className="pp-process pp-section">
+    <section className="pp-process pp-section pp-cv pp-cv--tall">
       <div className="container-wide">
         <div className="pp-section-head">
           <p className="pp-eyebrow pixel-label">{monitor.stepLabel} 01 — 04</p>

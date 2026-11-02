@@ -3,23 +3,14 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { EMAIL_PATTERN, parseContact, type ContactValues } from "@/lib/contact-validation";
 import { localizedPath } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/types/content";
 
-const schema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  company: z.string().optional(),
-  projectType: z.enum(["web", "app", "automation", "other"]),
-  message: z.string().min(12),
-  hp_field: z.string().max(0).optional(),
-});
-
-type FormValues = z.infer<typeof schema>;
+type FormValues = ContactValues;
 
 type ContactFormProps = {
   locale: "fr" | "en";
@@ -71,9 +62,9 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
       return;
     }
 
-    const parsed = schema.safeParse(values);
+    const parsed = parseContact(values);
 
-    if (!parsed.success || !endpoint) {
+    if (!parsed.ok || !endpoint) {
       setStatus("error");
       return;
     }
@@ -124,7 +115,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
           <span>{labels.name}</span>
           <input
             className="w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm outline-none focus:border-brand"
-            {...register("name", { required: true })}
+            {...register("name", { required: true, validate: (value) => value.trim().length >= 2 })}
             autoComplete="name"
           />
           {errors.name ? <span className="text-xs text-danger">{validation.required}</span> : null}
@@ -134,7 +125,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
           <span>{labels.email}</span>
           <input
             className="w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm outline-none focus:border-brand lg:py-1.5"
-            {...register("email", { required: true })}
+            {...register("email", { required: true, pattern: EMAIL_PATTERN })}
             autoComplete="email"
             type="email"
           />
@@ -171,7 +162,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
         <span>{labels.message}</span>
         <textarea
           className="min-h-[160px] w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm outline-none focus:border-brand"
-          {...register("message", { required: true })}
+          {...register("message", { required: true, validate: (value) => value.trim().length >= 12 })}
         />
         {errors.message ? <span className="text-xs text-danger">{validation.shortMessage}</span> : null}
       </label>
@@ -200,7 +191,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
             >
               politique de confidentialité
             </Link>{" "}
-            pour conna\u00EEtre la base légale, la conservation et vos droits.
+            pour connaître la base légale, la conservation et vos droits.
           </>
         ) : (
           <>

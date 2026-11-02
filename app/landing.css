@@ -58,6 +58,19 @@
   padding-block: clamp(2.75rem, 5.5vw, 5rem);
 }
 
+/* Sections sous la ligne de flottaison : le navigateur saute leur style, layout et
+   peinture tant qu'elles sont loin de l'écran (taille réservée = pas de saut). */
+.pp-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+.pp-cv--tall {
+  contain-intrinsic-size: auto 1800px;
+}
+.pp-cv--short {
+  contain-intrinsic-size: auto 240px;
+}
+
 .pp-section-head {
   display: flex;
   flex-direction: column;
@@ -331,6 +344,19 @@ html[data-theme="light"] .pp-word--hl {
 .pp-hero__visual {
   display: flex;
   justify-content: center;
+}
+/* Mobile : le P est sous la ligne de flottaison, son rendu 3D est différé. */
+@media (max-width: 1023px) {
+  .pp-hero__visual {
+    content-visibility: auto;
+    /* = hauteur exacte du .voxel (7,8 × --u) : aucun décalage quand il s'affiche. */
+    contain-intrinsic-size: auto 234px;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pp-hero__visual {
+    contain-intrinsic-size: auto 296.4px;
+  }
 }
 
 .pp-chips {
@@ -790,7 +816,7 @@ html[data-theme="light"] .pp-word--hl {
 .pp-logo-tile {
   display: flex;
   height: 4rem;
-  min-width: 9rem;
+  min-width: 10.5rem;
   align-items: center;
   justify-content: center;
   padding: 0 1.5rem;
@@ -1760,6 +1786,11 @@ html[data-theme="light"] .pp-word--hl {
 .pp-final__inner {
   position: relative;
   z-index: 1;
+}
+.pp-final__icon {
+  width: 74px;
+  height: auto;
+  filter: drop-shadow(6px 6px 0 rgba(140, 0, 255, 0.35));
 }
 .pp-final__widgets {
   display: none;

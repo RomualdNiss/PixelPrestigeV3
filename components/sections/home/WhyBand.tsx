@@ -15,7 +15,7 @@ export function WhyBand({ dictionary, fitItems }: WhyBandProps) {
   const { home } = dictionary;
 
   return (
-    <section className="pp-section">
+    <section className="pp-section pp-cv">
       <PauseOffscreen className="pp-band container-wide">
         <span aria-hidden className="pp-band__grid" />
         <span aria-hidden className="pp-band__dither" />

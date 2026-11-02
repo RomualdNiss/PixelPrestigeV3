@@ -29,7 +29,7 @@ export function ServicePillars({ locale, dictionary, services }: ServicePillarsP
   const { home, common } = dictionary;
 
   return (
-    <section id="services" className="pp-pillars-section pp-section">
+    <section id="services" className="pp-pillars-section pp-section pp-cv pp-cv--tall">
       <div className="container-wide">
         <div className="pp-section-head">
           <p className="pp-eyebrow pixel-label">Services</p>

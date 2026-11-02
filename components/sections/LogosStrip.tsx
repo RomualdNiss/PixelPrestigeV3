@@ -13,7 +13,7 @@ export function LogosStrip({ title, logos }: LogosStripProps) {
   }
 
   return (
-    <section className="pp-logos" aria-label={title}>
+    <section className="pp-logos pp-cv pp-cv--short" aria-label={title}>
       <div className="space-y-8">
         <p className="container-default flex items-center justify-center gap-3 text-brand">
           <PixelLaurel className="h-7 w-4" />

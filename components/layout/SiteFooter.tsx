@@ -13,7 +13,7 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="pp-footer">
+    <footer className="pp-footer pp-cv">
       <div className="container-wide">
         <hr className="pixel-divider" />
         <div className="pp-footer__grid">

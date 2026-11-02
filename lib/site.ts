@@ -28,9 +28,8 @@ export const siteConfig = {
     "Agence digitale premium : sites web, applications, automatisations et expériences immersives performantes.",
   logo: "/assets/img/logo_complet.png",
   // Visuel utilisé pour les partages sociaux (Open Graph / Twitter) quand une page
-  // ne fournit pas d'image dédiée. Idéalement un PNG 1200x630 ; à remplacer par un
-  // visuel dédié quand il sera prêt.
-  defaultOgImage: "/assets/img/logo_complet.png",
+  // ne fournit pas d'image dédiée. PNG 1200 × 630 généré par scripts/make-og-default.mjs.
+  defaultOgImage: "/assets/img/og-default.png",
   // Profils sociaux officiels (LinkedIn, etc.). Renseigner les URLs réelles pour
   // alimenter `sameAs` dans les données structurées. Laisser vide tant qu'inconnu.
   social: [] as string[],
