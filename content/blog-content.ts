@@ -7,102 +7,200 @@ import type { BlogPost } from "@/types/content";
 
 const frPosts: BlogPost[] = [
   {
-    slug: "animations-site-web-utiles-ou-gadget",
-    title: "Animations sur un site web : effet « wow » ou perte de temps ?",
+    slug: "erreurs-site-web-visiteurs",
+    title: "7 erreurs qui font fuir les visiteurs de votre site",
     description:
-      "Une animation peut guider, expliquer et marquer les esprits, ou ralentir et agacer. Voici comment faire la différence, et les règles à respecter pour en profiter sans y laisser la performance.",
+      "Un site peut être joli et ne rien rapporter. Voici les sept erreurs les plus courantes qui font partir les visiteurs avant qu'ils vous contactent, et comment les corriger.",
     date: "2026-11-27",
     readingMinutes: 6,
     keywords: [
-      "animation site web",
-      "site internet animé",
-      "expérience utilisateur",
-      "performance web",
-      "site immersif",
+      "erreurs site internet",
+      "site web qui ne convertit pas",
+      "améliorer son site vitrine",
+      "taux de conversion site web",
     ],
     body: [
       {
         type: "paragraph",
-        text: "Un site qui bouge attire l'œil. C'est aussi, bien souvent, un site qui met du temps à s'afficher, qui distrait de l'essentiel ou qui fatigue au bout de trois écrans. La question n'est donc pas « faut-il des animations ? » mais « à quoi servent-elles ? ». Bien employé, le mouvement est un outil ; mal employé, c'est un coût.",
+        text: "Votre site reçoit des visites, mais le téléphone ne sonne pas et le formulaire reste vide ? Le problème vient rarement du nombre de visiteurs. Il vient de ce qui se passe une fois qu'ils sont arrivés. Voici sept erreurs que l'on retrouve sur beaucoup de sites, et qui se corrigent presque toutes sans tout refaire.",
       },
       {
         type: "heading",
-        text: "Ce qu'une animation peut vraiment apporter",
-      },
-      {
-        type: "list",
-        items: [
-          "Guider le regard : faire apparaître les éléments dans l'ordre où ils doivent être lus.",
-          "Expliquer : montrer une étape, un avant-après ou un enchaînement mieux qu'un long paragraphe.",
-          "Répondre : confirmer qu'un clic a été pris en compte, qu'un formulaire est parti, qu'une page arrive.",
-          "Donner du caractère : une identité visuelle en mouvement se retient plus facilement qu'une mise en page de plus.",
-        ],
+        text: "1. On ne comprend pas ce que vous faites",
       },
       {
         type: "paragraph",
-        text: "Dans ces quatre cas, l'animation travaille pour le visiteur. Elle raccourcit la compréhension ou rend la marque reconnaissable. C'est le seul critère qui compte : si on la retire, est-ce que la page perd quelque chose d'utile ?",
+        text: "Un visiteur décide en quelques secondes s'il est au bon endroit. Si le haut de la page affiche un slogan vague ou une grande photo sans texte, il repart. La première chose visible doit dire clairement ce que vous proposez, pour qui, et où.",
       },
       {
         type: "heading",
-        text: "Quand le mouvement dessert le site",
-      },
-      {
-        type: "subheading",
-        text: "Il ralentit l'affichage",
+        text: "2. Aucune action n'est proposée",
       },
       {
         type: "paragraph",
-        text: "Une bibliothèque d'animation lourde, une vidéo en arrière-plan ou une scène 3D chargée dès l'ouverture retardent le moment où le visiteur peut lire. Or c'est ce délai que mesurent les indicateurs de performance de Google, et c'est lui qui fait partir les gens avant même d'avoir vu votre offre.",
+        text: "Demander un devis, appeler, réserver, écrire : il faut une action principale, visible dès l'arrivée et répétée au fil de la page. Un site sans bouton clair laisse le visiteur se débrouiller, et la plupart ne chercheront pas.",
       },
       {
-        type: "subheading",
-        text: "Il cache le contenu",
-      },
-      {
-        type: "paragraph",
-        text: "Un texte qui n'apparaît qu'après un effet est un texte invisible tant que l'effet n'a pas joué. Si le script échoue, si la connexion est lente ou si l'appareil est ancien, la page reste vide. Le contenu doit exister et être lisible sans attendre l'animation.",
-      },
-      {
-        type: "subheading",
-        text: "Il gêne certains visiteurs",
+        type: "heading",
+        text: "3. Le site parle de vous, pas du client",
       },
       {
         type: "paragraph",
-        text: "Les grands déplacements, les effets de parallaxe et les défilements détournés provoquent un réel inconfort chez une partie des utilisateurs. Tous les systèmes proposent d'ailleurs un réglage « réduire les animations » : un site soigné le respecte.",
+        text: "« Nous sommes une entreprise passionnée, fondée en… » n'aide personne à se décider. Ce que le visiteur veut savoir, c'est si vous pouvez régler son problème. Commencez par sa situation, ce que vous faites pour lui et ce qu'il obtient, puis présentez-vous.",
+      },
+      {
+        type: "heading",
+        text: "4. Il est pénible à utiliser sur téléphone",
+      },
+      {
+        type: "paragraph",
+        text: "Une grande partie des visites se fait sur mobile. Textes minuscules, boutons trop petits, menu introuvable, numéro de téléphone non cliquable : chaque gêne est une raison de partir. Testez votre propre site sur votre téléphone, d'une seule main, comme le ferait un client.",
+      },
+      {
+        type: "heading",
+        text: "5. Il met trop de temps à s'afficher",
+      },
+      {
+        type: "paragraph",
+        text: "Des images trop lourdes, des outils ajoutés au fil des années, un hébergement à bout de souffle : quelques secondes d'attente suffisent pour perdre un visiteur. C'est aussi un critère que Google prend en compte pour classer les pages.",
+      },
+      {
+        type: "heading",
+        text: "6. Le formulaire en demande trop",
+      },
+      {
+        type: "paragraph",
+        text: "Dix champs obligatoires pour une simple demande d'information, c'est dix occasions d'abandonner. Demandez le strict nécessaire pour répondre : un nom, un moyen de vous joindre, le besoin. Le reste se précise pendant l'échange.",
+      },
+      {
+        type: "heading",
+        text: "7. Rien ne rassure",
+      },
+      {
+        type: "paragraph",
+        text: "Avant de vous contacter, un visiteur cherche des raisons de vous faire confiance : de vrais avis, des exemples de travaux, des coordonnées complètes, des mentions légales à jour, un délai de réponse annoncé. Un site qui ne montre rien de tout cela paraît moins sérieux qu'il ne l'est.",
       },
       {
         type: "quote",
-        text: "Une bonne animation ne se remarque pas comme un effet : on remarque seulement que le site est plus clair et plus agréable.",
+        text: "Un bon site ne cherche pas à impressionner : il aide le visiteur à comprendre, à avoir confiance et à passer à l'action.",
       },
       {
         type: "heading",
-        text: "Les règles que nous nous imposons",
+        text: "Par où commencer",
       },
       {
         type: "list",
         items: [
-          "Le contenu d'abord : le texte est dans la page et visible dès le premier affichage, animation ou pas.",
-          "Les effets ensuite : tout ce qui est décoratif se charge après l'essentiel, sans bloquer la lecture.",
-          "Une version sobre toujours prête : appareil modeste, économie de données ou animations réduites, la page reste complète.",
-          "Rien de détourné : le défilement, le clavier et le bouton « précédent » se comportent comme partout ailleurs.",
-          "Mesurer avant et après : un effet qui dégrade nettement les indicateurs de performance est retravaillé ou retiré.",
+          "Faites lire votre page d'accueil à quelqu'un qui ne connaît pas votre activité, et demandez-lui ce que vous vendez.",
+          "Ouvrez le site sur un téléphone et essayez de vous contacter : comptez les étapes.",
+          "Relisez votre formulaire en supprimant chaque champ dont vous pourriez vous passer.",
+          "Vérifiez que vos avis, vos coordonnées et vos mentions légales sont visibles et à jour.",
         ],
       },
       {
         type: "paragraph",
-        text: "Ce site applique ces règles. Le ruban de pixels qui vous accompagne d'une section à l'autre se charge une fois le texte affiché, et il laisse la place à une version statique si votre appareil ou vos réglages le demandent. L'effet est là pour porter l'identité de la marque, pas pour retarder la lecture.",
+        text: "Vous reconnaissez votre site dans plusieurs de ces points ? Envoyez-nous son adresse : nous vous dirons lesquels corriger en priorité, et si une refonte est vraiment nécessaire ou non.",
+      },
+    ],
+  },
+  {
+    slug: "preparer-projet-web-agence",
+    title: "Projet de site web : que préparer avant de contacter une agence ?",
+    description:
+      "Objectifs, contenus, exemples, budget, délais : quelques éléments préparés à l'avance suffisent pour obtenir un devis juste et un projet qui avance sans mauvaise surprise.",
+    date: "2026-11-24",
+    readingMinutes: 6,
+    keywords: [
+      "préparer projet site web",
+      "cahier des charges site internet",
+      "brief agence web",
+      "devis site internet",
+    ],
+    body: [
+      {
+        type: "paragraph",
+        text: "Pas besoin d'un cahier des charges de trente pages pour lancer un projet web. En revanche, arriver avec quelques réponses claires change tout : le devis est plus juste, les échanges sont plus courts et le résultat ressemble à ce que vous attendiez. Voici ce qu'il est utile de préparer.",
       },
       {
         type: "heading",
-        text: "Et pour votre site ?",
+        text: "1. L'objectif du site",
       },
       {
         type: "paragraph",
-        text: "Tout dépend de ce que vous vendez et de qui vous lit. Pour un artisan, un cabinet ou un commerce local, la priorité est la clarté : quelques transitions discrètes et des retours nets au clic suffisent largement. Pour une marque qui doit se distinguer, un produit à expliquer ou un lancement, une mise en scène plus ambitieuse peut se justifier, à condition de rester rapide et lisible.",
+        text: "À quoi doit servir le site, concrètement ? Recevoir des demandes de devis, prendre des réservations, vendre en ligne, rassurer des clients qui vous connaissent déjà, recruter ? Un seul objectif principal suffit. C'est lui qui guidera tous les choix : pages, contenus, fonctionnalités.",
+      },
+      {
+        type: "heading",
+        text: "2. Vos clients",
       },
       {
         type: "paragraph",
-        text: "Vous hésitez entre sobriété et effet « wow » pour votre projet ? Décrivez-nous votre activité et vos objectifs : nous vous dirons franchement où le mouvement vous servira, et où il vaut mieux s'en passer.",
+        text: "Qui doit venir sur ce site, et que cherche-t-il en arrivant ? Un particulier pressé qui veut un prix n'attend pas la même chose qu'un responsable d'entreprise qui compare trois prestataires. Décrivez vos deux ou trois clients types et les questions qu'ils vous posent le plus souvent.",
+      },
+      {
+        type: "heading",
+        text: "3. Les contenus dont vous disposez",
+      },
+      {
+        type: "list",
+        items: [
+          "Votre logo et, si elles existent, vos couleurs et polices.",
+          "Des photos de vos réalisations, de votre équipe ou de vos locaux.",
+          "Les textes existants : ancien site, plaquette, présentation commerciale.",
+          "Vos avis clients et les autorisations pour les afficher.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Dites aussi ce qui manque. Rédiger les textes ou organiser une séance photo fait partie du projet : mieux vaut le savoir au moment du devis que le découvrir à la veille de la mise en ligne.",
+      },
+      {
+        type: "heading",
+        text: "4. Des exemples",
+      },
+      {
+        type: "paragraph",
+        text: "Notez deux ou trois sites que vous appréciez, et un que vous n'aimez pas, en expliquant pourquoi à chaque fois. « J'aime la clarté de celui-ci », « celui-là est trop chargé » : ces remarques simples en disent plus qu'une longue description de style.",
+      },
+      {
+        type: "heading",
+        text: "5. Les fonctionnalités indispensables",
+      },
+      {
+        type: "paragraph",
+        text: "Séparez ce dont vous avez besoin dès le lancement de ce qui pourra venir ensuite. Formulaire de contact, prise de rendez-vous, paiement, espace client, plusieurs langues, blog : chaque élément a un coût. Lancer une première version utile, puis l'enrichir, est souvent le chemin le plus sûr.",
+      },
+      {
+        type: "heading",
+        text: "6. Le budget et l'échéance",
+      },
+      {
+        type: "paragraph",
+        text: "Donner une fourchette de budget n'est pas se mettre en position de faiblesse : c'est ce qui permet de vous proposer la solution adaptée plutôt qu'un projet hors de portée. Indiquez aussi toute date qui compte pour vous, comme une ouverture, un salon ou le début d'une saison.",
+      },
+      {
+        type: "heading",
+        text: "7. Qui décide, et qui s'en occupera ensuite",
+      },
+      {
+        type: "paragraph",
+        text: "Désignez la personne qui validera les étapes : un seul interlocuteur évite les allers-retours contradictoires. Réfléchissez aussi à la suite : qui mettra à jour les contenus, qui répondra aux demandes reçues, à quel rythme ?",
+      },
+      {
+        type: "quote",
+        text: "Un projet bien préparé n'est pas un projet figé : c'est un projet dont on connaît l'objectif, et où chaque décision devient plus simple.",
+      },
+      {
+        type: "heading",
+        text: "Et si vous n'avez pas toutes les réponses ?",
+      },
+      {
+        type: "paragraph",
+        text: "C'est normal, et c'est à cela que sert la première phase de travail avec une agence. Venez avec ce que vous savez et ce qui vous pose question : le cadrage sert justement à trancher le reste ensemble.",
+      },
+      {
+        type: "paragraph",
+        text: "Vous avez un projet en tête ? Écrivez-nous en quelques lignes votre activité, votre objectif et votre échéance : nous revenons vers vous avec des questions précises et une première recommandation.",
       },
     ],
   },
@@ -422,102 +520,200 @@ const frPosts: BlogPost[] = [
 
 const enPosts: BlogPost[] = [
   {
-    slug: "animations-site-web-utiles-ou-gadget",
-    title: "Website animations: wow factor or wasted effort?",
+    slug: "erreurs-site-web-visiteurs",
+    title: "7 mistakes that drive visitors away from your website",
     description:
-      "Motion can guide, explain and make a brand memorable, or slow a page down and annoy visitors. Here is how to tell the difference, and the rules that let you enjoy it without sacrificing performance.",
+      "A site can look good and still bring in nothing. Here are the seven most common mistakes that make visitors leave before they contact you, and how to fix them.",
     date: "2026-11-27",
     readingMinutes: 6,
     keywords: [
-      "website animation",
-      "animated website",
-      "user experience",
-      "web performance",
-      "immersive website",
+      "website mistakes",
+      "website not converting",
+      "improve business website",
+      "website conversion rate",
     ],
     body: [
       {
         type: "paragraph",
-        text: "A site that moves catches the eye. Quite often it is also a site that takes a while to appear, pulls attention away from what matters, or wears visitors out after three screens. So the question is not “should we have animations?” but “what are they for?”. Used well, motion is a tool; used badly, it is a cost.",
+        text: "Your site gets visits, but the phone stays quiet and the form stays empty? The problem is rarely the number of visitors. It is what happens once they arrive. Here are seven mistakes found on a great many sites, almost all of which can be fixed without starting over.",
       },
       {
         type: "heading",
-        text: "What an animation can genuinely bring",
-      },
-      {
-        type: "list",
-        items: [
-          "Guide the eye: reveal elements in the order they are meant to be read.",
-          "Explain: show a step, a before-and-after or a sequence better than a long paragraph would.",
-          "Respond: confirm that a click registered, a form was sent, a page is on its way.",
-          "Add character: a visual identity in motion is easier to remember than one more page layout.",
-        ],
+        text: "1. It is not clear what you do",
       },
       {
         type: "paragraph",
-        text: "In all four cases the animation works for the visitor. It shortens understanding or makes the brand recognisable. That is the only test that matters: if you remove it, does the page lose something useful?",
+        text: "A visitor decides within seconds whether they are in the right place. If the top of the page shows a vague slogan or a large photo with no text, they leave. The first thing on screen should say plainly what you offer, for whom, and where.",
       },
       {
         type: "heading",
-        text: "When motion works against the site",
-      },
-      {
-        type: "subheading",
-        text: "It slows the page down",
+        text: "2. No action is offered",
       },
       {
         type: "paragraph",
-        text: "A heavy animation library, a background video or a 3D scene loaded up front all delay the moment a visitor can start reading. That delay is exactly what Google's performance metrics measure, and it is what makes people leave before they have even seen your offer.",
+        text: "Request a quote, call, book, write: there should be one main action, visible on arrival and repeated down the page. A site with no clear button leaves visitors to work it out themselves, and most will not try.",
       },
       {
-        type: "subheading",
-        text: "It hides the content",
-      },
-      {
-        type: "paragraph",
-        text: "Text that only appears after an effect is invisible until that effect has played. If the script fails, the connection is slow or the device is old, the page stays empty. Content has to exist and be readable without waiting for the animation.",
-      },
-      {
-        type: "subheading",
-        text: "It bothers some visitors",
+        type: "heading",
+        text: "3. The site talks about you, not the customer",
       },
       {
         type: "paragraph",
-        text: "Large movements, parallax effects and hijacked scrolling cause real discomfort for some users. Every operating system offers a “reduce motion” setting for that reason, and a carefully built site respects it.",
+        text: "“We are a passionate company, founded in…” helps nobody decide. What a visitor wants to know is whether you can solve their problem. Start with their situation, what you do for them and what they get, then introduce yourself.",
+      },
+      {
+        type: "heading",
+        text: "4. It is awkward to use on a phone",
+      },
+      {
+        type: "paragraph",
+        text: "A large share of visits happens on mobile. Tiny text, buttons that are too small, a menu that cannot be found, a phone number that cannot be tapped: every obstacle is a reason to leave. Test your own site on your phone, one-handed, the way a customer would.",
+      },
+      {
+        type: "heading",
+        text: "5. It takes too long to load",
+      },
+      {
+        type: "paragraph",
+        text: "Oversized images, tools added over the years, hosting that is out of breath: a few seconds of waiting is enough to lose a visitor. Speed is also something Google takes into account when ranking pages.",
+      },
+      {
+        type: "heading",
+        text: "6. The form asks for too much",
+      },
+      {
+        type: "paragraph",
+        text: "Ten required fields for a simple enquiry is ten chances to give up. Ask only for what you need in order to reply: a name, a way to reach the person, the need. The rest can be clarified during the conversation.",
+      },
+      {
+        type: "heading",
+        text: "7. Nothing builds trust",
+      },
+      {
+        type: "paragraph",
+        text: "Before getting in touch, a visitor looks for reasons to trust you: genuine reviews, examples of work, full contact details, up-to-date legal information, a stated response time. A site that shows none of this looks less serious than the business behind it.",
       },
       {
         type: "quote",
-        text: "A good animation is not noticed as an effect: you simply notice that the site is clearer and more pleasant to use.",
+        text: "A good site does not try to impress: it helps the visitor understand, trust you and take action.",
       },
       {
         type: "heading",
-        text: "The rules we set for ourselves",
+        text: "Where to start",
       },
       {
         type: "list",
         items: [
-          "Content first: the text is in the page and visible from the very first paint, animation or not.",
-          "Effects second: anything decorative loads after the essentials, without blocking reading.",
-          "A plain version always ready: modest device, data saver or reduced motion, the page stays complete.",
-          "Nothing hijacked: scrolling, the keyboard and the back button behave as they do everywhere else.",
-          "Measure before and after: an effect that clearly hurts performance metrics is reworked or removed.",
+          "Have someone who does not know your business read your home page, then ask them what you sell.",
+          "Open the site on a phone and try to contact yourself: count the steps.",
+          "Go through your form and remove every field you could do without.",
+          "Check that your reviews, contact details and legal information are visible and current.",
         ],
       },
       {
         type: "paragraph",
-        text: "This site follows those rules. The ribbon of pixels that travels with you from one section to the next loads once the text is on screen, and it steps aside for a static version if your device or settings ask for it. The effect is there to carry the brand's identity, not to delay reading.",
+        text: "Recognise your site in several of these points? Send us its address: we will tell you which ones to fix first, and whether a redesign is really needed or not.",
+      },
+    ],
+  },
+  {
+    slug: "preparer-projet-web-agence",
+    title: "Website project: what to prepare before contacting an agency",
+    description:
+      "Goals, content, examples, budget, deadlines: a few things prepared in advance are enough to get an accurate quote and a project that moves forward without unpleasant surprises.",
+    date: "2026-11-24",
+    readingMinutes: 6,
+    keywords: [
+      "prepare website project",
+      "website brief",
+      "web agency brief",
+      "website quote",
+    ],
+    body: [
+      {
+        type: "paragraph",
+        text: "You do not need a thirty-page specification to start a web project. Arriving with a few clear answers, however, changes everything: the quote is more accurate, the conversations are shorter and the result looks like what you had in mind. Here is what is worth preparing.",
       },
       {
         type: "heading",
-        text: "What about your site?",
+        text: "1. The goal of the site",
       },
       {
         type: "paragraph",
-        text: "It depends on what you sell and who reads you. For a tradesperson, a practice or a local shop, the priority is clarity: a few discreet transitions and crisp feedback on click are more than enough. For a brand that needs to stand out, a product that needs explaining or a launch, a more ambitious staging can be justified, as long as it stays fast and readable.",
+        text: "What is the site actually for? Receiving quote requests, taking bookings, selling online, reassuring customers who already know you, recruiting? One main goal is enough. It will guide every choice: pages, content, features.",
+      },
+      {
+        type: "heading",
+        text: "2. Your customers",
       },
       {
         type: "paragraph",
-        text: "Torn between restraint and a wow factor for your project? Tell us about your business and your goals: we will tell you frankly where motion will serve you, and where you are better off without it.",
+        text: "Who should come to this site, and what are they looking for when they land? A private customer in a hurry who wants a price does not expect the same thing as a manager comparing three providers. Describe your two or three typical customers and the questions they ask you most often.",
+      },
+      {
+        type: "heading",
+        text: "3. The content you already have",
+      },
+      {
+        type: "list",
+        items: [
+          "Your logo and, if they exist, your colours and fonts.",
+          "Photos of your work, your team or your premises.",
+          "Existing copy: old site, brochure, sales presentation.",
+          "Your customer reviews and permission to display them.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Say what is missing too. Writing the copy or organising a photo shoot is part of the project: better to know at quote stage than to discover it the day before launch.",
+      },
+      {
+        type: "heading",
+        text: "4. Examples",
+      },
+      {
+        type: "paragraph",
+        text: "Note two or three sites you like, and one you do not, explaining why each time. “I like how clear this one is”, “that one is too busy”: simple remarks like these say more than a long description of style.",
+      },
+      {
+        type: "heading",
+        text: "5. The must-have features",
+      },
+      {
+        type: "paragraph",
+        text: "Separate what you need at launch from what can come later. Contact form, appointment booking, payment, customer area, several languages, blog: each item has a cost. Launching a useful first version and then extending it is often the safest route.",
+      },
+      {
+        type: "heading",
+        text: "6. Budget and deadline",
+      },
+      {
+        type: "paragraph",
+        text: "Giving a budget range does not weaken your position: it is what allows an agency to propose a suitable solution rather than a project that is out of reach. Mention any date that matters to you as well, such as an opening, a trade show or the start of a season.",
+      },
+      {
+        type: "heading",
+        text: "7. Who decides, and who looks after it afterwards",
+      },
+      {
+        type: "paragraph",
+        text: "Name the person who will approve each step: a single point of contact avoids contradictory feedback. Think about what comes next too: who will update the content, who will answer the enquiries received, and how often?",
+      },
+      {
+        type: "quote",
+        text: "A well-prepared project is not a frozen one: it is a project whose goal is known, where every decision becomes simpler.",
+      },
+      {
+        type: "heading",
+        text: "What if you do not have all the answers?",
+      },
+      {
+        type: "paragraph",
+        text: "That is normal, and it is what the first phase of work with an agency is for. Come with what you know and what you are unsure about: scoping exists precisely to settle the rest together.",
+      },
+      {
+        type: "paragraph",
+        text: "Have a project in mind? Write a few lines about your business, your goal and your deadline: we will come back to you with precise questions and a first recommendation.",
       },
     ],
   },
