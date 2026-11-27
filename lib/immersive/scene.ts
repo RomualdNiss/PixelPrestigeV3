@@ -1,3 +1,12 @@
+/** Événement émis sur `window` quand le rendu doit se mettre en pause ou reprendre
+ *  (jeu caché ouvert par-dessus la page : `<html data-game>`). */
+export const PAUSE_EVENT = "pp-immersive-pause";
+
+/** Vrai tant qu'un plein écran (le Snake) masque la page : inutile de dessiner derrière. */
+export function isPaused(): boolean {
+  return document.hidden || document.documentElement.dataset.game === "1";
+}
+
 // État partagé entre le ruban et le fond (deux moteurs chargés séparément) : le
 // ruban y écrit où il se trouve et l'« énergie » du chapitre, le fond les lit pour
 // poser son halo et régler l'intensité de l'aurore. Simple objet muté, sans React.

@@ -1,4 +1,5 @@
-import { sceneState } from "@/lib/immersive/scene";
+import { buildProgram } from "@/lib/immersive/gl";
+import { isPaused, PAUSE_EVENT, sceneState } from "@/lib/immersive/scene";
 
 // Fond « aurore en trame de pixels » : un canvas WebGL2 TRÈS basse résolution
 // (un pixel du canvas = 3 à 4 pixels d'écran), agrandi en pixels nets par le CSS.
@@ -81,7 +82,7 @@ void main() {
   // Semis de pixels scintillants, deux profondeurs.
   for (int layer = 0; layer < 2; layer++) {
     float depth = layer == 0 ? 0.55 : 0.22;
-    vec2 cell = px + vec2(float(layer) * 37.0, floor(uScroll * depth));
+    vec2 cell = px + vec2(float(layer) * 37.0, -floor(uScroll * depth));
     float h = hash(cell * 0.731 + float(layer) * 19.17);
 
     if (h > (layer == 0 ? 0.9991 : 0.9986)) {
@@ -104,26 +105,6 @@ function rgb(hex: string): [number, number, number] {
   return [((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
 }
 
-function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
-  const shader = gl.createShader(type);
-
-  if (!shader) {
-    return null;
-  }
-
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("[backdrop] shader:", gl.getShaderInfoLog(shader));
-    }
-    return null;
-  }
-
-  return shader;
-}
-
 export function createBackdrop(host: HTMLElement): BackdropHandle | null {
   const root = document.documentElement;
   const canvas = document.createElement("canvas");
@@ -133,142 +114,161 @@ export function createBackdrop(host: HTMLElement): BackdropHandle | null {
     return null;
   }
 
-  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
-  const program = gl.createProgram();
+  const init = (program: WebGLProgram): (() => void) => {
+    gl.useProgram(program);
+    gl.bindVertexArray(gl.createVertexArray());
 
-  if (!vertex || !fragment || !program) {
-    return null;
-  }
+    const uniform = (name: string) => gl.getUniformLocation(program, name);
+    const uRes = uniform("uRes");
+    const uTime = uniform("uTime");
+    const uScroll = uniform("uScroll");
+    const uFocus = uniform("uFocus");
+    const uPointer = uniform("uPointer");
+    const uEnergy = uniform("uEnergy");
+    const uBg = uniform("uBg");
+    const uLow = uniform("uLow");
+    const uHigh = uniform("uHigh");
+    const uStar = uniform("uStar");
 
-  gl.attachShader(program, vertex);
-  gl.attachShader(program, fragment);
-  gl.linkProgram(program);
+    canvas.setAttribute("aria-hidden", "true");
+    host.appendChild(canvas);
 
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    return null;
-  }
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    const cell = small ? 3 : 4;
+    const pointer = { x: 0.5, y: 0.5, power: 0, target: 0 };
+    let frame = 0;
+    let disposed = false;
+    let lastDraw = 0;
+    let lastTime = 0;
+    let clock = Math.random() * 40;
+    let focus = 0;
+    let energy = 1;
+    let focusX = 0.5;
+    let focusY = 0.5;
 
-  gl.useProgram(program);
-  gl.bindVertexArray(gl.createVertexArray());
+    function applyTheme() {
+      const palette = root.dataset.theme === "light" ? LIGHT : DARK;
+      gl!.uniform3f(uBg, ...rgb(palette.bg));
+      gl!.uniform3f(uLow, ...rgb(palette.low));
+      gl!.uniform3f(uHigh, ...rgb(palette.high));
+      gl!.uniform3f(uStar, ...rgb(palette.star));
+    }
 
-  const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const uRes = uniform("uRes");
-  const uTime = uniform("uTime");
-  const uScroll = uniform("uScroll");
-  const uFocus = uniform("uFocus");
-  const uPointer = uniform("uPointer");
-  const uEnergy = uniform("uEnergy");
-  const uBg = uniform("uBg");
-  const uLow = uniform("uLow");
-  const uHigh = uniform("uHigh");
-  const uStar = uniform("uStar");
+    function resize() {
+      canvas.width = Math.ceil((document.documentElement.clientWidth || window.innerWidth) / cell);
+      canvas.height = Math.ceil(window.innerHeight / cell);
+      gl!.viewport(0, 0, canvas.width, canvas.height);
+      gl!.uniform2f(uRes, canvas.width, canvas.height);
+    }
 
-  canvas.setAttribute("aria-hidden", "true");
-  host.appendChild(canvas);
+    function render(now: number) {
+      frame = requestAnimationFrame(render);
 
-  const small = window.matchMedia("(max-width: 767px)").matches;
-  const cell = small ? 3 : 4;
-  const pointer = { x: 0.5, y: 0.5, power: 0, target: 0 };
-  let frame = 0;
-  let disposed = false;
-  let lastDraw = 0;
-  let lastTime = 0;
-  let clock = Math.random() * 40;
-  let focus = 0;
-  let energy = 1;
-  let focusX = 0.5;
-  let focusY = 0.5;
+      // 30 images/s suffisent : le fond bouge lentement et ses pixels sont gros.
+      if (now - lastDraw < 30) {
+        return;
+      }
 
-  function applyTheme() {
-    const palette = root.dataset.theme === "light" ? LIGHT : DARK;
-    gl!.uniform3f(uBg, ...rgb(palette.bg));
-    gl!.uniform3f(uLow, ...rgb(palette.low));
-    gl!.uniform3f(uHigh, ...rgb(palette.high));
-    gl!.uniform3f(uStar, ...rgb(palette.star));
-  }
+      const dt = Math.min(0.1, lastTime ? (now - lastTime) / 1000 : 0.033);
+      lastTime = now;
+      lastDraw = now;
+      clock += dt;
 
-  function resize() {
-    canvas.width = Math.ceil(window.innerWidth / cell);
-    canvas.height = Math.ceil(window.innerHeight / cell);
-    gl!.viewport(0, 0, canvas.width, canvas.height);
-    gl!.uniform2f(uRes, canvas.width, canvas.height);
-  }
+      const ease = 1 - Math.exp(-dt * 4);
+      focus += (sceneState.focus - focus) * ease;
+      energy += (sceneState.energy - energy) * ease;
+      if (Number.isFinite(sceneState.focusX) && Number.isFinite(sceneState.focusY)) {
+        focusX += (sceneState.focusX - focusX) * ease;
+        focusY += (sceneState.focusY - focusY) * ease;
+      }
+      pointer.power += (pointer.target - pointer.power) * ease;
 
-  function render(now: number) {
+      gl!.uniform1f(uTime, clock);
+      gl!.uniform1f(uScroll, window.scrollY / cell);
+      gl!.uniform3f(uFocus, focusX, focusY, focus);
+      gl!.uniform3f(uPointer, pointer.x, pointer.y, pointer.power);
+      gl!.uniform1f(uEnergy, energy);
+      gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+
+      if (!host.dataset.on) {
+        host.dataset.on = "1";
+      }
+    }
+
+    const onVisibility = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+
+      if (!isPaused() && !disposed) {
+        lastTime = 0;
+        frame = requestAnimationFrame(render);
+      }
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") {
+        pointer.x = event.clientX / (document.documentElement.clientWidth || window.innerWidth);
+        pointer.y = event.clientY / window.innerHeight;
+        pointer.target = 1;
+      }
+    };
+    const onPointerLeave = () => {
+      pointer.target = 0;
+    };
+    const themeObserver = new MutationObserver(applyTheme);
+
+    applyTheme();
+    resize();
+    themeObserver.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener(PAUSE_EVENT, onVisibility);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    root.addEventListener("pointerleave", onPointerLeave);
     frame = requestAnimationFrame(render);
 
-    // 30 images/s suffisent : le fond bouge lentement et ses pixels sont gros.
-    if (now - lastDraw < 30) {
-      return;
-    }
-
-    const dt = Math.min(0.1, lastTime ? (now - lastTime) / 1000 : 0.033);
-    lastTime = now;
-    lastDraw = now;
-    clock += dt;
-
-    const ease = 1 - Math.exp(-dt * 4);
-    focus += (sceneState.focus - focus) * ease;
-    energy += (sceneState.energy - energy) * ease;
-    focusX += (sceneState.focusX - focusX) * ease;
-    focusY += (sceneState.focusY - focusY) * ease;
-    pointer.power += (pointer.target - pointer.power) * ease;
-
-    gl!.uniform1f(uTime, clock);
-    gl!.uniform1f(uScroll, window.scrollY / cell);
-    gl!.uniform3f(uFocus, focusX, focusY, focus);
-    gl!.uniform3f(uPointer, pointer.x, pointer.y, pointer.power);
-    gl!.uniform1f(uEnergy, energy);
-    gl!.drawArrays(gl!.TRIANGLES, 0, 3);
-
-    if (!host.dataset.on) {
-      host.dataset.on = "1";
-    }
-  }
-
-  const onVisibility = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-
-    if (!document.hidden && !disposed) {
-      lastTime = 0;
-      frame = requestAnimationFrame(render);
-    }
-  };
-  const onPointerMove = (event: PointerEvent) => {
-    if (event.pointerType === "mouse") {
-      pointer.x = event.clientX / window.innerWidth;
-      pointer.y = event.clientY / window.innerHeight;
-      pointer.target = 1;
-    }
-  };
-  const onPointerLeave = () => {
-    pointer.target = 0;
-  };
-  const themeObserver = new MutationObserver(applyTheme);
-
-  applyTheme();
-  resize();
-  themeObserver.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  window.addEventListener("resize", resize);
-  document.addEventListener("visibilitychange", onVisibility);
-  window.addEventListener("pointermove", onPointerMove, { passive: true });
-  root.addEventListener("pointerleave", onPointerLeave);
-  frame = requestAnimationFrame(render);
-
-  return {
-    dispose() {
+    return () => {
       disposed = true;
       cancelAnimationFrame(frame);
       themeObserver.disconnect();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener(PAUSE_EVENT, onVisibility);
       window.removeEventListener("pointermove", onPointerMove);
       root.removeEventListener("pointerleave", onPointerLeave);
       delete host.dataset.on;
       gl.getExtension("WEBGL_lose_context")?.loseContext();
       canvas.remove();
+    };
+  };
+
+  // Shader compilé en arrière-plan : le fond CSS reste visible jusqu'à ce qu'il soit prêt.
+  let teardown: (() => void) | null = null;
+  const cancelBuild = buildProgram(gl, VERTEX, FRAGMENT, "backdrop", (program) => {
+    if (program) {
+      teardown = init(program);
+    }
+  });
+
+  // Contexte perdu : on retire le canvas, le fond CSS d'origine reprend sa place.
+  const onContextLost = () => {
+    canvas.removeEventListener("webglcontextlost", onContextLost);
+    cancelBuild();
+    teardown?.();
+    teardown = null;
+  };
+  canvas.addEventListener("webglcontextlost", onContextLost);
+
+  return {
+    dispose() {
+      canvas.removeEventListener("webglcontextlost", onContextLost);
+      cancelBuild();
+
+      if (teardown) {
+        teardown();
+        teardown = null;
+      } else {
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+      }
     },
   };
 }

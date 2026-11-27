@@ -30,7 +30,7 @@ export function useRibbon(enabled: boolean) {
             return;
           }
 
-          handle = createRibbon(host);
+          handle = createRibbon(host, fallback);
 
           if (!handle) {
             fallback();

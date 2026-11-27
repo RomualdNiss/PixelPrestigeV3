@@ -40,13 +40,13 @@ export default async function BlogPage({ params }: PageProps) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
-      <PageIntro title={dictionary.blogPage.title} lead={dictionary.blogPage.lead} />
+      <PageIntro eyebrow="Blog" title={dictionary.blogPage.title} lead={dictionary.blogPage.lead} />
       <section className="pb-24">
         <div className="container-default">
           {posts.length === 0 ? (
             <p className="text-text-muted">{dictionary.blogPage.empty}</p>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="pg-grid pg-grid--3">
               {posts.map((post, index) => (
                 <Reveal key={post.slug} delay={index * 0.05}>
                   <BlogPostCard locale={locale} post={post} dictionary={dictionary} />

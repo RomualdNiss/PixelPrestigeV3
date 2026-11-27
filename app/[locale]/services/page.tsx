@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Stagger, StaggerItem } from "@/components/animations/Stagger";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { DetailCardsSection } from "@/components/sections/DetailCardsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageActionPanel } from "@/components/sections/PageActionPanel";
-import { ServiceCard } from "@/components/ui/ServiceCard";
+import { ServicePillarGrid } from "@/components/sections/ServicePillarGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getLocaleContent } from "@/content/site-content";
 import { getLocaleStaticParams, localizedPath } from "@/lib/i18n";
@@ -49,17 +48,15 @@ export default async function ServicesPage({ params }: PageProps) {
 
   return (
     <>
-      <PageIntro title={dictionary.servicesPage.title} lead={dictionary.servicesPage.lead} />
-      <section className="pb-24">
-        <div className="container-default space-y-10">
+      <PageIntro
+        eyebrow={locale === "fr" ? "Services" : "Services"}
+        title={dictionary.servicesPage.title}
+        lead={dictionary.servicesPage.lead}
+      />
+      <section className="pg-section pt-0">
+        <div className="container-default">
           <SectionHeading title={servicesPageContent.catalogTitle} lead={servicesPageContent.catalogLead} />
-          <Stagger className="grid gap-4 md:grid-cols-2">
-            {services.map((service) => (
-              <StaggerItem key={service.id}>
-                <ServiceCard item={service} />
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <ServicePillarGrid services={services} mockups={dictionary.home.mockups} />
         </div>
       </section>
       <DetailCardsSection

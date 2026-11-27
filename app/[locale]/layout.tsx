@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { PixelCurtain } from "@/components/layout/PixelCurtain";
 import { LocaleDocumentSync } from "@/components/layout/LocaleDocumentSync";
 import { DeferredExtras } from "@/components/layout/DeferredExtras";
 import { AmbientBackdrop } from "@/components/effects/AmbientBackdrop";
@@ -60,6 +61,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         <PageTransition>{children}</PageTransition>
       </main>
       <SiteFooter locale={locale} dictionary={dictionary} />
+      <PixelCurtain />
       <DeferredExtras locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }} />
     </div>

@@ -154,6 +154,8 @@ html[data-ribbon] .im-screen {
     transform 620ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 html[data-ribbon] [data-active] .im-reveal > *,
+html[data-ribbon] [data-seen] .im-reveal > *,
+html[data-ribbon] .im-reveal:focus-within > *,
 html[data-ribbon] [data-active] .im-callouts li,
 html[data-ribbon] [data-active] .im-screen {
   opacity: 1;
@@ -454,9 +456,18 @@ html[data-immersive] .im-method__stage {
   display: block;
   height: min(76svh, 44rem);
 }
+@media (min-width: 1024px) {
+  /* Grand écran : le texte à gauche, la frise à droite, plus large. */
+  html[data-immersive] .im-method__inner {
+    grid-template-columns: minmax(0, 1fr) clamp(180px, 28vw, 440px);
+  }
+  html[data-immersive] .im-method__stage {
+    order: 2;
+  }
+}
 /* L'étape en cours (data-step, écrit par le moteur) ressort ; les autres s'effacent. */
 html[data-ribbon] .im-step {
-  opacity: 0.36;
+  opacity: 0.55;
 }
 html[data-ribbon] .im-method[data-step="0"] .im-step[data-index="0"],
 html[data-ribbon] .im-method[data-step="1"] .im-step[data-index="1"],
@@ -502,7 +513,7 @@ html[data-ribbon] .im-method[data-step="3"] .im-step[data-index="3"] {
   justify-content: center;
 }
 html[data-immersive] .pp-final__stage {
-  height: clamp(250px, 42vh, 420px);
+  height: clamp(270px, 46vh, 460px);
 }
 html[data-immersive] .pp-final__icon {
   display: none;
@@ -553,10 +564,14 @@ html[data-ribbon] .im-hud {
   background: repeating-linear-gradient(90deg, var(--brand) 0 9px, transparent 9px 12px);
   pointer-events: none;
 }
-.im-hud__rail {
+/* Petit écran : seule la barre de progression est affichée, pas la navigation. */
+.im-hud__nav {
   display: none;
 }
 @media (min-width: 1024px) {
+  .im-hud__nav {
+    display: block;
+  }
   .im-hud__rail {
     position: fixed;
     top: 50%;
@@ -615,4 +630,12 @@ html[data-ribbon] .im-hud {
   transform: scale(1.5);
   background: var(--brand);
   box-shadow: 2px 2px 0 0 var(--brand-2);
+}
+
+/* Grand écran : le parcours a déjà son HUD et le header garde « Nous contacter » ;
+   la bulle flottante ferait doublon et recouvrirait les étiquettes des scènes. */
+@media (min-width: 1024px) {
+  html[data-ribbon][data-chapter]:not([data-chapter="ambient"]) .pp-sticky-cta {
+    display: none;
+  }
 }

@@ -33,6 +33,7 @@ export default async function ContactPage({ params }: PageProps) {
   return (
     <div className="lg:h-full">
       <PageIntro
+        eyebrow="Contact"
         title={dictionary.contactPage.title}
         lead={dictionary.contactPage.lead}
         useDefaultSpacing={false}

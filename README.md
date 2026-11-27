@@ -1,21 +1,40 @@
 # Pixel Prestige Website
 
-Premium showcase website for Pixel Prestige (FR/EN), built with Next.js App Router and Tailwind CSS. All visuals and motion are plain CSS/SVG: no WebGL and no animation library.
+Premium showcase website for Pixel Prestige (FR/EN), built with Next.js App Router and Tailwind CSS.
+
+The site has an **immersive layer** — a pixel ribbon (the logo) that follows the page and folds into a different shape in every chapter, on top of a dithered "pixel aurora" backdrop. Both are hand-written WebGL2 with **no dependency** (no three.js, no animation library). Without WebGL2, or under `prefers-reduced-motion`, the site falls back to its plain CSS version.
 
 ## Stack
 
 - Next.js 16 (App Router, static export)
 - TypeScript
-- Tailwind CSS v4 (`app/globals.css` for tokens, `app/landing.css` for the home visual layer)
-- CSS 3D voxel "P" in the hero (`lib/voxel-p.ts`, `components/effects/VoxelP.tsx`)
-- Scroll reveals and offscreen animation pausing via shared IntersectionObservers (`lib/reveal-observer.ts`, `lib/offscreen-observer.ts`)
+- Tailwind CSS v4 — `app/globals.css` (tokens), `app/landing.css` (home sections, `pp-`), `app/immersive.css` (immersive mode, `im-`), `app/pages.css` (inner pages, `pg-`)
 - React Hook Form with a small hand-written validation (`lib/contact-validation.ts`)
+- Scroll reveals and offscreen animation pausing via shared IntersectionObservers (`lib/reveal-observer.ts`, `lib/offscreen-observer.ts`)
 
-## Performance rules
+## Immersive layer
 
-- Animate only `transform` / `opacity`; no `filter: blur()` and a single `backdrop-filter` (the header).
-- Never hide the hero `<h1>` at first paint; server HTML is fully visible without JS.
-- Every looping animation pauses offscreen and every effect respects `prefers-reduced-motion`.
+| Part | Where | What it does |
+|---|---|---|
+| Detection | `lib/ribbon/detect.ts` | Inline script run before first paint: sets `<html data-immersive>` when WebGL2 is available, motion is not reduced and data-saver is off. `?immersive=0` forces the fallback. |
+| Ribbon | `lib/ribbon/` | One instanced draw call. The ribbon is a strip of tiles; shapes are lists of **folds** applied in the vertex shader (`shapes.ts`, `shaders.ts`). `journey.ts` lists the stops (shape + pose per chapter); `engine.ts` runs the journey. |
+| Backdrop | `lib/backdrop/engine.ts` | Very low-resolution canvas (1 canvas pixel = 3–4 screen pixels), ordered dithering, on every page. |
+| Shared | `lib/immersive/gl.ts`, `lib/immersive/scene.ts` | Non-blocking shader compilation; state shared between ribbon and backdrop. |
+| Mounting | `components/immersive/` | `useRibbon` (lazy-loads the engine after idle), `RibbonMount` (home), `RibbonAmbient` (inner pages), `BackdropMount`, `Chapter`, `MethodChapter`, `JourneyHud`. |
+| Page transitions | `components/layout/PixelCurtain.tsx` | Tiny 2D canvas of big pixels that covers the screen on internal navigation, then dissolves. |
+| Easter egg | `components/immersive/SnakeTrigger.tsx`, `SnakeEgg.tsx` | Konami code, or five quick clicks on the "P": a Snake game played with the ribbon. Loaded only when triggered. |
+
+How the journey works: **scroll only chooses the current stop** (with hysteresis); the morph to that stop is **played over time and always completes**, so the ribbon never rests half-folded. It can reverse at any moment and chains straight to the latest target on fast scrolls. To add a chapter, add a shape in `shapes.ts`, a stop in `journey.ts`, and put `data-ribbon-zone="<id>"` / `data-ribbon-anchor="<id>"` in the page.
+
+Layering: backdrop (`z-index: -1`) < ribbon (`1`) < content (`main`, `10`) < header. The ribbon is always *behind* the text.
+
+## Performance & accessibility rules
+
+- The hero `<h1>` and all text are in the server HTML and visible at first paint; nothing is hidden until the engine has actually started (`html[data-ribbon]`).
+- Both engines load after idle, compile shaders without blocking the main thread, and stop when the tab is hidden.
+- Canvases are `aria-hidden` and never capture pointer events; chapters are ordinary HTML; the HUD is a list of links.
+- Keep a working fallback: no WebGL2, reduced motion, data-saver or `?immersive=0` must still give a complete page.
+- CSS animations: only `transform` / `opacity`, no `filter: blur()`, a single `backdrop-filter` (the header); looping animations pause offscreen.
 - Raster sources live in `assets/img-src/` and are converted to WebP into `public/` by `scripts/optimize-images.mjs` at build time.
 - `public/.htaccess` sets compression, cache headers and MIME types on Hostinger.
 

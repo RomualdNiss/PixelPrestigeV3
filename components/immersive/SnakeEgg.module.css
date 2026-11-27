@@ -1,0 +1,374 @@
+/* Easter egg Snake — styles livrés uniquement avec le chunk du jeu (CSS module).
+   L'overlay reste sombre dans les deux thèmes : couleurs fixées ici plutôt que
+   reprises des variables du site (qui s'inversent en thème clair). */
+
+.overlay {
+  --sn-bg: #08060f;
+  --sn-panel: #130c24;
+  --sn-line: #36206a;
+  --sn-text: #f5f7fa;
+  --sn-muted: #b7b0cc;
+  --sn-light: #a529ff;
+  --sn-deep: #8c00ff;
+  --sn-shadow: #4f009c;
+  --sn-mint: #6ff3d0;
+
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  padding: max(0.85rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  color: var(--sn-text);
+  background-color: var(--sn-bg);
+  /* Trame de pixels discrète, dans l'esprit du fond du site. */
+  background-image:
+    linear-gradient(rgba(165, 41, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(165, 41, 255, 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  outline: none;
+  /* Les gestes servent à diriger le serpent : ni défilement, ni zoom, ni sélection. */
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: snake-open 240ms steps(4, end) both;
+}
+
+@keyframes snake-open {
+  from {
+    opacity: 0;
+    clip-path: inset(46% 0 46% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- HUD ---------- */
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+/* Trois tuiles du ruban devant le titre. */
+.title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 20px;
+  background: var(--sn-light);
+  box-shadow:
+    10px 0 0 0 var(--sn-deep),
+    20px 0 0 0 var(--sn-light);
+}
+
+.scores {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.scores > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.scores dt {
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: var(--sn-muted);
+}
+
+.scores dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.scores .best {
+  color: var(--sn-mint);
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: var(--sn-text);
+  background: var(--sn-panel);
+  border: 2px solid var(--sn-line);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 0 var(--sn-shadow);
+  cursor: pointer;
+  transition:
+    transform 120ms steps(2, end),
+    box-shadow 120ms steps(2, end),
+    border-color 120ms steps(2, end);
+}
+
+.iconButton svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.iconButton:hover {
+  border-color: var(--sn-light);
+}
+
+.iconButton:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--sn-shadow);
+}
+
+.iconButton:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--sn-mint);
+  outline-offset: 3px;
+}
+
+/* ---------- Plateau ---------- */
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Taille et position (entières) écrites par le script ; `pixelated` garde les
+   cases nettes quand le ratio d'écran dépasse la densité du canvas (plafonnée à 2). */
+.canvas {
+  position: absolute;
+  display: block;
+  image-rendering: pixelated;
+  background: #0c0817;
+  outline: 2px solid var(--sn-line);
+  box-shadow: 6px 6px 0 0 var(--sn-shadow);
+}
+
+/* Calé sur le plateau via les variables écrites par le script (--sn-x/y/w/h). */
+.veil {
+  position: absolute;
+  left: var(--sn-x, 0);
+  top: var(--sn-y, 0);
+  width: var(--sn-w, 100%);
+  height: var(--sn-h, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Bandeau au tiers haut : le serpent, posé au centre, reste visible. */
+  justify-content: flex-start;
+  padding: clamp(1.5rem, 9vh, 6rem) 0.75rem 0;
+  pointer-events: none;
+}
+
+.veilOver {
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.notice {
+  max-width: min(100%, 26rem);
+  padding: 0.9rem 1.1rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--sn-panel) 92%, transparent);
+  border: 2px solid var(--sn-line);
+  box-shadow: 4px 4px 0 0 var(--sn-shadow);
+}
+
+.notice p {
+  margin: 0;
+}
+
+.noticeTitle {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--sn-mint);
+}
+
+.notice .keys,
+.notice .touch {
+  margin-top: 0.7rem;
+  font-size: 0.62rem;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--sn-muted);
+}
+
+.panel {
+  width: min(100%, 21rem);
+  padding: 1.5rem 1.25rem 1.4rem;
+  text-align: center;
+  background: var(--sn-panel);
+  border: 2px solid var(--sn-light);
+  box-shadow: 6px 6px 0 0 var(--sn-shadow);
+  pointer-events: auto;
+  animation: snake-panel 200ms steps(3, end) both;
+}
+
+@keyframes snake-panel {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel p {
+  margin: 0;
+}
+
+.panelTitle {
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+}
+
+.panelScore {
+  margin-top: 1rem !important;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--sn-muted);
+}
+
+.panelScore strong {
+  margin-left: 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--sn-text);
+}
+
+.record {
+  margin-top: 0.8rem !important;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--sn-mint);
+  animation: snake-blink 700ms steps(2, jump-none) infinite;
+}
+
+@keyframes snake-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: var(--sn-deep);
+  border: 2px solid var(--sn-light);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 0 var(--sn-shadow);
+  cursor: pointer;
+  transition:
+    transform 120ms steps(2, end),
+    box-shadow 120ms steps(2, end);
+}
+
+.button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 0 var(--sn-shadow);
+}
+
+.button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--sn-shadow);
+}
+
+.buttonGhost {
+  color: var(--sn-text);
+  background: transparent;
+  border-color: var(--sn-line);
+}
+
+/* ---------- Aide ---------- */
+
+.hint {
+  margin: 0;
+  font-size: 0.6rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--sn-muted);
+}
+
+/* Consignes clavier par défaut, consignes tactiles sur écran tactile seul. */
+.touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+
+  .touch {
+    display: block;
+  }
+}
+
+@media (max-width: 479px) {
+  .title {
+    font-size: 0.7rem;
+  }
+
+  .scores {
+    gap: 1rem;
+  }
+
+  .scores dd {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel,
+  .record {
+    animation: none;
+  }
+}

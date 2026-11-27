@@ -104,7 +104,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
 
   return (
     <form
-      className={cn("flex flex-col gap-5 rounded-3xl border border-border bg-surface p-6 md:p-8", className)}
+      className={cn("pg-form flex flex-col gap-5 border border-border p-6 md:p-8", className)}
       onSubmit={handleSubmit(onSubmit)}
       noValidate
     >
@@ -114,7 +114,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
         <label className="space-y-2 text-sm">
           <span>{labels.name}</span>
           <input
-            className="w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm outline-none focus:border-brand"
+            className="pg-input"
             {...register("name", { required: true, validate: (value) => value.trim().length >= 2 })}
             autoComplete="name"
           />
@@ -124,7 +124,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
         <label className="space-y-2 text-sm">
           <span>{labels.email}</span>
           <input
-            className="w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm outline-none focus:border-brand lg:py-1.5"
+            className="pg-input"
             {...register("email", { required: true, pattern: EMAIL_PATTERN })}
             autoComplete="email"
             type="email"
@@ -137,7 +137,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
         <label className="space-y-2 text-sm">
           <span>{labels.company}</span>
           <input
-            className="w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm outline-none focus:border-brand"
+            className="pg-input"
             {...register("company")}
             autoComplete="organization"
           />
@@ -146,7 +146,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
         <label className="space-y-2 text-sm">
           <span>{labels.projectType}</span>
           <select
-            className="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm outline-none focus:border-brand"
+            className="pg-input"
             {...register("projectType", { required: true })}
           >
             {Object.entries(labels.projectTypes).map(([key, value]) => (
@@ -161,7 +161,7 @@ export function ContactForm({ locale, dictionary, className }: ContactFormProps)
       <label className="space-y-2 text-sm">
         <span>{labels.message}</span>
         <textarea
-          className="min-h-[160px] w-full rounded-xl border border-border bg-transparent px-3 py-2 text-sm outline-none focus:border-brand"
+          className="pg-input min-h-[160px]"
           {...register("message", { required: true, validate: (value) => value.trim().length >= 12 })}
         />
         {errors.message ? <span className="text-xs text-danger">{validation.shortMessage}</span> : null}

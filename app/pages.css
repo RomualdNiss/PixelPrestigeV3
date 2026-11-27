@@ -1,0 +1,431 @@
+/* ==========================================================================
+   Pages intérieures (préfixe pg-) : en-tête de page, titres de section numérotés,
+   cartes « pixel », FAQ en accordéon, étapes, bandeau d'appel, formulaire.
+   Mêmes codes que la home : angles nets, ombres dures, police pixel en accent,
+   transitions par paliers. Les cartes sont légèrement translucides pour laisser
+   deviner le fond animé (aurore + ruban) sans gêner la lecture.
+   ========================================================================== */
+
+:root {
+  --pg-card: linear-gradient(160deg, rgba(165, 41, 255, 0.12), rgba(140, 0, 255, 0.03) 46%),
+    color-mix(in srgb, #15151f 86%, transparent);
+  --pg-card-solid: #15151f;
+}
+html[data-theme="light"] {
+  --pg-card: linear-gradient(160deg, rgba(165, 41, 255, 0.08), rgba(140, 0, 255, 0) 46%),
+    color-mix(in srgb, #ffffff 84%, transparent);
+  --pg-card-solid: #ffffff;
+}
+
+/* ---------- En-tête de page ---------- */
+
+.pg-hero {
+  position: relative;
+  padding-block: clamp(3.25rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+.pg-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.pg-hero__eyebrow i {
+  width: 8px;
+  height: 8px;
+  background: var(--brand);
+  box-shadow: 2px 2px 0 0 var(--brand-2);
+}
+.pg-hero__eyebrow b {
+  font-weight: 400;
+  color: var(--text);
+}
+.pg-hero__title {
+  max-width: 21ch;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.3rem, 1.2rem + 4.4vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+.pg-hero__lead {
+  max-width: 44rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+/* Filet de pixels qui s'estompe : rappel du ruban. */
+.pg-hero__rule {
+  display: block;
+  width: min(100%, 24rem);
+  height: 6px;
+  margin-top: 2.5rem;
+  background: repeating-linear-gradient(90deg, var(--brand) 0 6px, transparent 6px 10px);
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+  mask-image: linear-gradient(90deg, #000, transparent);
+}
+
+/* ---------- Titres de section, numérotés automatiquement ---------- */
+
+main {
+  counter-reset: pg-section;
+}
+.pg-heading {
+  counter-increment: pg-section;
+  max-width: 48rem;
+}
+.pg-heading--center {
+  margin-inline: auto;
+  text-align: center;
+}
+.pg-heading__num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--brand);
+}
+.pg-heading__num::before {
+  content: counter(pg-section, decimal-leading-zero);
+}
+.pg-heading__num::after {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--brand) 0 4px, transparent 4px 7px);
+}
+.pg-heading__title {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.8rem, 1.1rem + 2.6vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.pg-heading__lead {
+  margin-top: 1rem;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.pg-section {
+  padding-block: clamp(3.25rem, 7vw, 6rem);
+}
+.pg-section--ruled {
+  border-top: 1px dashed var(--border-soft);
+}
+.pg-section > .container-default > * + * {
+  margin-top: 2.5rem;
+}
+
+/* ---------- Cartes ---------- */
+
+.pg-grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .pg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .pg-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pg-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pg-card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: clamp(1.35rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  background: var(--pg-card);
+  transition:
+    transform 160ms steps(3, end),
+    box-shadow 160ms steps(3, end),
+    border-color 200ms ease;
+}
+/* Équerre de pixels dans l'angle, comme sur les cartes d'avis. */
+.pg-card::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 10px;
+  height: 10px;
+  border: solid var(--brand);
+  border-width: 2px 0 0 2px;
+  pointer-events: none;
+}
+.pg-card:hover,
+a.pg-card:focus-visible {
+  transform: translate(-3px, -3px);
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--card-border));
+  box-shadow: 6px 6px 0 0 color-mix(in srgb, var(--brand-2) 50%, transparent);
+}
+.pg-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 1.75rem;
+}
+.pg-card__num {
+  margin-left: auto;
+  font-size: 0.62rem;
+  color: color-mix(in srgb, var(--brand) 70%, var(--text-muted));
+}
+.pg-card__title {
+  margin-top: 0.9rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.pg-card__text {
+  margin-top: 0.75rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.pg-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--border-soft);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+.pg-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.65rem;
+}
+.pg-list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: 0.5em;
+  background: var(--brand);
+  box-shadow: 2px 2px 0 0 color-mix(in srgb, var(--brand-2) 60%, transparent);
+}
+
+/* Étapes : grand numéro pixel + trait qui relie les cartes. */
+.pg-step__num {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1;
+  color: color-mix(in srgb, var(--brand) 34%, transparent);
+}
+@media (min-width: 1280px) {
+  .pg-grid--4 > * + * .pg-card::after {
+    content: "";
+    position: absolute;
+    top: 2.6rem;
+    right: 100%;
+    width: 1rem;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--brand) 0 4px, transparent 4px 7px);
+  }
+}
+
+/* Carte d'article : toute la carte est le lien. */
+.pg-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+.pg-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--brand);
+}
+
+/* ---------- FAQ en accordéon (details/summary, sans JS) ---------- */
+
+.pg-faq {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 56rem;
+}
+.pg-faq__item {
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  background: var(--pg-card);
+  transition:
+    border-color 200ms ease,
+    box-shadow 160ms steps(3, end);
+}
+.pg-faq__item[open] {
+  border-color: color-mix(in srgb, var(--brand) 50%, var(--card-border));
+  box-shadow: 5px 5px 0 0 color-mix(in srgb, var(--brand-2) 45%, transparent);
+}
+.pg-faq__question {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+.pg-faq__question::-webkit-details-marker {
+  display: none;
+}
+/* Croix en pixels : la barre verticale disparaît à l'ouverture. */
+.pg-faq__icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.pg-faq__icon::before,
+.pg-faq__icon::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: var(--brand);
+  transition: transform 160ms steps(3, end);
+}
+.pg-faq__icon::after {
+  transform: rotate(90deg);
+}
+.pg-faq__item[open] .pg-faq__icon::after {
+  transform: rotate(0deg);
+}
+.pg-faq__answer {
+  padding: 0 1.25rem 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* ---------- Bandeau d'appel de fin de page (reprend la bande violette de la home) ---------- */
+
+.pg-cta {
+  text-align: center;
+}
+.pg-cta__title {
+  max-width: 22ch;
+  margin-inline: auto;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.8rem, 1.1rem + 2.8vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.pg-cta__lead {
+  max-width: 40rem;
+  margin: 1.1rem auto 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #efe3ff;
+}
+.pg-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+.pg-cta__secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.55);
+  font-weight: 650;
+  color: #fff;
+  transition: border-color 160ms ease;
+}
+.pg-cta__secondary:hover {
+  border-color: #fff;
+}
+
+/* ---------- Formulaire de contact ---------- */
+
+.pg-form {
+  border-radius: 6px;
+  background: var(--pg-card-solid);
+  background: var(--pg-card);
+  box-shadow: 6px 6px 0 0 color-mix(in srgb, var(--brand-2) 38%, transparent);
+}
+.pg-input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 120ms steps(2, end);
+}
+.pg-input:focus {
+  border-color: var(--brand);
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--brand-2) 60%, transparent);
+}
+select.pg-input {
+  background: var(--pg-card-solid);
+}
+
+/* ---------- Rideau de pixels entre deux pages (cf. PixelCurtain.tsx) ---------- */
+
+.pixel-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  visibility: hidden;
+}
+.pixel-curtain[data-on] {
+  visibility: visible;
+}
+
+/* ---------- Bouton pixel clair (sur fond violet) ---------- */
+
+.pp-cta--light {
+  background: #fff;
+  color: #4b009c;
+  box-shadow: 4px 4px 0 0 #2c0061;
+}
+.pp-cta--light .pp-cta__fill {
+  background: #f1e4ff;
+}

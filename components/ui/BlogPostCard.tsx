@@ -10,16 +10,14 @@ type BlogPostCardProps = {
   dictionary: Dictionary;
 };
 
+// Carte d'article : toute la carte est cliquable, date et durée en police pixel.
 export function BlogPostCard({ locale, post, dictionary }: BlogPostCardProps) {
   const href = localizedPath(locale, `/blog/${post.slug}`);
 
   return (
     <article className="group h-full">
-      <Link
-        href={href}
-        className="pixel-frame flex h-full flex-col rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-brand/60"
-      >
-        <div className="pixel-label flex items-center gap-2 text-[0.65rem] text-text-muted">
+      <Link href={href} className="pg-card">
+        <div className="pg-card__meta pixel-label">
           <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time>
           {post.readingMinutes ? (
             <>
@@ -30,9 +28,9 @@ export function BlogPostCard({ locale, post, dictionary }: BlogPostCardProps) {
             </>
           ) : null}
         </div>
-        <h2 className="mt-3 font-display text-2xl font-semibold text-text">{post.title}</h2>
-        <p className="mt-3 flex-1 text-sm leading-6 text-text-muted">{post.description}</p>
-        <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-brand">
+        <h2 className="pg-card__title">{post.title}</h2>
+        <p className="pg-card__text">{post.description}</p>
+        <span className="pg-card__more">
           {dictionary.blogPage.readMore}
           <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>

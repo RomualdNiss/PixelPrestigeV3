@@ -9,9 +9,9 @@ import { useEffect, type ReactNode } from "react";
 // lire de ref ni appeler setState pendant le rendu.
 let hasMounted = false;
 
-// Transition d'entrée à chaque navigation client, 100 % CSS : balayage pixelisé
-// (`.arcade-wipe`) + fondu/glissement (`.page-enter`). Sous prefers-reduced-motion,
-// la règle globale ramène les durées à ~0.
+// Entrée du contenu à chaque navigation client : léger fondu/glissement en CSS
+// (`.page-enter`), joué sous le rideau de pixels (cf. PixelCurtain). Sous
+// prefers-reduced-motion, la règle globale ramène les durées à ~0.
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const animateOnMount = hasMounted;
@@ -21,11 +21,8 @@ export function PageTransition({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <>
-      {animateOnMount ? <span key={`wipe-${pathname}`} className="arcade-wipe" aria-hidden /> : null}
-      <div key={`page-${pathname}`} className={animateOnMount ? "page-enter" : undefined}>
-        {children}
-      </div>
-    </>
+    <div key={`page-${pathname}`} className={animateOnMount ? "page-enter" : undefined}>
+      {children}
+    </div>
   );
 }

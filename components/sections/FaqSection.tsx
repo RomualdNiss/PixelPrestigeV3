@@ -9,17 +9,23 @@ type FaqSectionProps = {
   className?: string;
 };
 
+// FAQ en accordéon natif (<details>) : aucun JS, utilisable au clavier, et le
+// texte des réponses reste dans le HTML (les données structurées FAQ sont émises
+// par la page). La première question est ouverte par défaut.
 export function FaqSection({ title, lead, items, className }: FaqSectionProps) {
   return (
-    <section className={cn("section-space border-t border-border-soft", className)}>
-      <div className="container-default space-y-10">
+    <section className={cn("pg-section pg-section--ruled", className)}>
+      <div className="container-default">
         <SectionHeading title={title} lead={lead} />
-        <div className="grid gap-4 md:grid-cols-2">
-          {items.map((item) => (
-            <article key={item.question} className="rounded-3xl border border-border bg-surface p-6">
-              <h3 className="font-display text-xl font-semibold text-text">{item.question}</h3>
-              <p className="mt-3 text-sm text-text-muted">{item.answer}</p>
-            </article>
+        <div className="pg-faq">
+          {items.map((item, index) => (
+            <details key={item.question} className="pg-faq__item" open={index === 0}>
+              <summary className="pg-faq__question">
+                <h3>{item.question}</h3>
+                <span aria-hidden className="pg-faq__icon" />
+              </summary>
+              <p className="pg-faq__answer">{item.answer}</p>
+            </details>
           ))}
         </div>
       </div>

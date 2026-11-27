@@ -47,9 +47,9 @@ export default async function AboutPage({ params }: PageProps) {
   return (
     <>
       <PageIntro
+        eyebrow={locale === "fr" ? "À propos" : "About"}
         title={dictionary.aboutPage.title}
         lead={dictionary.aboutPage.lead}
-        className="pb-10 md:pb-12 lg:pb-14"
       />
       <DetailCardsSection
         title={aboutPageContent.positioningTitle}

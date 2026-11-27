@@ -48,11 +48,15 @@ export default async function ProcessPage({ params }: PageProps) {
 
   return (
     <>
-      <PageIntro title={dictionary.processPage.title} lead={dictionary.processPage.lead} />
-      <section className="pb-24">
-        <div className="container-default space-y-10">
+      <PageIntro
+        eyebrow={locale === "fr" ? "Méthode" : "Method"}
+        title={dictionary.processPage.title}
+        lead={dictionary.processPage.lead}
+      />
+      <section className="pg-section pt-0">
+        <div className="container-default">
           <SectionHeading title={processPageContent.timelineTitle} lead={processPageContent.timelineLead} />
-          <ProcessTimeline items={process} compact stepLabel={locale === "fr" ? "Étape" : "Step"} />
+          <ProcessTimeline items={process} stepLabel={locale === "fr" ? "Étape" : "Step"} />
         </div>
       </section>
       <DetailCardsSection

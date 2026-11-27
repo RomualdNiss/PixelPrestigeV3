@@ -96,7 +96,7 @@ export default async function LocaleHomePage({ params }: PageProps) {
               service={service}
               side={index % 2 === 0 ? "right" : "left"}
               callouts={journey.callouts[service.id]}
-              href={localizedPath(locale, "/services")}
+              href={`${localizedPath(locale, "/services")}#${service.id}`}
               linkLabel={journey.more}
               mock={<Mock {...home.mockups[service.id]} />}
             />

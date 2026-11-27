@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { PauseOffscreen } from "@/components/animations/PauseOffscreen";
+import { PixelCta } from "@/components/ui/PixelCta";
 import { cn } from "@/lib/utils";
 
 type PageActionPanelProps = {
@@ -11,6 +14,8 @@ type PageActionPanelProps = {
   className?: string;
 };
 
+// Appel à l'action de fin de page : même bande violette que sur la home (trame +
+// grille), titre centré, bouton pixel clair et lien secondaire.
 export function PageActionPanel({
   title,
   lead,
@@ -21,22 +26,25 @@ export function PageActionPanel({
   className,
 }: PageActionPanelProps) {
   return (
-    <section className={cn("section-space", className)}>
+    <section className={cn("pg-section", className)}>
       <div className="container-default">
-        <div className="glass-panel rounded-3xl p-8 md:p-10">
-          <h2 className="section-title max-w-3xl">{title}</h2>
-          <p className="section-lead">{lead}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href={primaryHref} className="btn-primary">
+        <PauseOffscreen className="pp-band pg-cta">
+          <span aria-hidden className="pp-band__grid" />
+          <span aria-hidden className="pp-band__dither" />
+          <h2 className="pg-cta__title">{title}</h2>
+          <p className="pg-cta__lead">{lead}</p>
+          <div className="pg-cta__actions">
+            <PixelCta href={primaryHref} location="page_cta_primary" variant="light" size="lg">
               {primaryLabel}
-            </Link>
+            </PixelCta>
             {secondaryLabel && secondaryHref ? (
-              <Link href={secondaryHref} className="btn-secondary">
+              <Link href={secondaryHref} className="pg-cta__secondary group">
                 {secondaryLabel}
+                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             ) : null}
           </div>
-        </div>
+        </PauseOffscreen>
       </div>
     </section>
   );

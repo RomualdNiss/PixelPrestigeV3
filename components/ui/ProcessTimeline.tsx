@@ -1,29 +1,27 @@
 ﻿import { Stagger, StaggerItem } from "@/components/animations/Stagger";
 import type { ProcessStep } from "@/types/content";
-import { cn } from "@/lib/utils";
 
 type ProcessTimelineProps = {
   items: ProcessStep[];
-  compact?: boolean;
   stepLabel?: string;
 };
 
-// Étapes du process en grille décalée. Server Component : l'apparition au scroll
-// est assurée par `Stagger` (plus de scrub GSAP).
-export function ProcessTimeline({ items, compact = false, stepLabel = "Step" }: ProcessTimelineProps) {
+// Étapes de la méthode : quatre cartes reliées par un trait de pixels, grand numéro
+// en police pixel. Server Component : l'apparition en cascade vient de `Stagger`.
+export function ProcessTimeline({ items, stepLabel = "Step" }: ProcessTimelineProps) {
   return (
-    <Stagger className="grid gap-4 md:grid-cols-2">
+    <Stagger className="pg-grid pg-grid--4">
       {items.map((item, index) => (
-        <StaggerItem
-          key={item.title}
-          className={cn(!compact && (index === 1 || index === 3) ? "md:translate-y-8" : "")}
-        >
-          <article className="pixel-frame h-full rounded-3xl border border-border bg-surface p-6">
-            <p className="eyebrow-badge pixel-label text-[0.7rem]">
+        <StaggerItem key={item.title} className="h-full">
+          <article className="pg-card">
+            <p className="pg-step__num pixel-label" aria-hidden>
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            <p className="eyebrow-badge pixel-label mt-4 text-[0.62rem]">
               {stepLabel} {index + 1}
             </p>
-            <h3 className="mt-3 font-display text-2xl font-semibold text-text">{item.title}</h3>
-            <p className="mt-3 text-sm text-text-muted">{item.detail}</p>
+            <h3 className="pg-card__title">{item.title}</h3>
+            <p className="pg-card__text">{item.detail}</p>
           </article>
         </StaggerItem>
       ))}

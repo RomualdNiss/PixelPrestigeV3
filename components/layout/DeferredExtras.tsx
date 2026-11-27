@@ -12,10 +12,15 @@ const ConsentBanner = dynamic(
   () => import("@/components/analytics/ConsentBanner").then((mod) => mod.ConsentBanner),
   { ssr: false },
 );
+const SnakeTrigger = dynamic(
+  () => import("@/components/immersive/SnakeTrigger").then((mod) => mod.SnakeTrigger),
+  { ssr: false },
+);
 
 // Éléments non critiques chargés une fois le navigateur inactif, hors du chemin de
-// rendu initial : curseur pixel (souris + desktop uniquement) et bandeau cookies
-// (qui charge GA4 seulement après consentement).
+// rendu initial : curseur pixel (souris + desktop uniquement), bandeau cookies
+// (qui charge GA4 seulement après consentement) et déclencheur de l'easter egg
+// Snake (le jeu lui-même n'est téléchargé qu'à son ouverture).
 export function DeferredExtras({ locale }: { locale: Locale }) {
   const idle = useIdle();
   const desktopPointer = useMediaQuery("(hover: hover) and (pointer: fine) and (min-width: 768px)");
@@ -29,6 +34,7 @@ export function DeferredExtras({ locale }: { locale: Locale }) {
     <>
       {desktopPointer && !reducedMotion ? <PixelCursor /> : null}
       <ConsentBanner locale={locale} />
+      <SnakeTrigger locale={locale} />
     </>
   );
 }
