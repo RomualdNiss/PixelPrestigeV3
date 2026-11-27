@@ -127,24 +127,36 @@ export function shapeBars(k: number): ShapeDef {
   return { folds, cx: mid, cy: (3 * top + 2 * gap) / 2, cz: heights[2] / 2 };
 }
 
-/** Flèche : une tige, puis la pointe en deux branches. La bande part en biais
- *  (pli à 22,5°), revient sur elle-même jusqu'à la pointe, puis repart de l'autre côté. */
+/** Flèche « ↗ » : une tête en chevron (deux branches à angle droit) et une tige
+ *  sur la bissectrice. La bande forme la première branche, tourne à la pointe (même
+ *  pli à 45° que les angles du P, d'où le pan coupé), forme la seconde branche,
+ *  revient sur elle-même jusqu'à la pointe, puis part en tige par un pli à 22,5°.
+ *
+ *  Tout est symétrique par rapport à l'axe de la tige : les deux branches ont la
+ *  même longueur `arm` (mesurée sur l'axe de la bande) et les plis 2 et 3 passent
+ *  par cet axe. Dans le repère de la bande la flèche pointe vers le haut à gauche ;
+ *  la pose la fait tourner d'un quart de tour (branches horizontale et verticale). */
 export function shapeArrow(k: number): ShapeDef {
   const mid = (k - 1) / 2;
-  const shaft = 3.3 * k;
-  const barb = 1.9 * k;
+  // Demi-entier : le coin tombe pile sur la grille des tuiles.
+  const arm = Math.round(1.75 * k) + 0.5;
+  const shaft = 9 * k - 3 * arm;
   const c = Math.cos(Math.PI / 8);
   const s = Math.sin(Math.PI / 8);
+  const reach = (shaft + k / 2) * S;
 
   return {
     folds: [
-      { x: mid, y: shaft, ex: c, ey: -s, len: 0, angle: -Math.PI, lift: -LIFT, breath: 0.004 },
-      { x: mid, y: shaft + barb, ex: 1, ey: 0, len: 0, angle: -Math.PI, lift: -LIFT },
-      { x: mid, y: shaft + 2 * barb, ex: S, ey: S, len: 0, angle: -Math.PI, lift: -LIFT, breath: 0.006 },
+      // Pointe : angle droit entre les deux branches.
+      { x: 0, y: arm - mid, ex: S, ey: S, len: 0, angle: -Math.PI, lift: -LIFT, breath: 0.004 },
+      // Bout de la seconde branche : demi-tour, la bande repasse derrière elle-même.
+      { x: mid, y: 2 * arm, ex: 1, ey: 0, len: 0, angle: Math.PI, lift: LIFT },
+      // Retour à la pointe : départ de la tige, derrière la tête.
+      { x: mid, y: 3 * arm, ex: c, ey: -s, len: 0, angle: -Math.PI, lift: -LIFT, breath: 0.005 },
     ],
-    cx: mid,
-    cy: (shaft + 0.3 * k) / 2,
-    cz: -LIFT,
+    cx: (mid + reach - 0.5) / 2,
+    cy: (arm + k / 2 - 0.5 + arm - reach) / 2,
+    cz: -1.5 * LIFT,
   };
 }
 

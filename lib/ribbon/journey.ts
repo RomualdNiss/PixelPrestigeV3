@@ -172,10 +172,12 @@ export function buildJourney(k: number): Journey {
           ...base,
           x: a.x,
           y: a.y,
-          scale: fit(a, 4.7, 4.9),
-          rx: 0.12,
-          ry: -0.3,
-          rz: -0.62,
+          scale: fit(a, 3.75, 3.75),
+          rx: 0.08,
+          ry: -0.16,
+          // Quart de tour : la tête a une branche horizontale et une verticale, la
+          // tige descend en diagonale (l'icône « ↗ » classique).
+          rz: -Math.PI / 2,
           tilt: 0.6,
         }),
         spin: 0.35,
