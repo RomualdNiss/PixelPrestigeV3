@@ -131,7 +131,15 @@ html[data-ribbon="ready"] .im-boot::after {
   height: 0;
 }
 html[data-immersive] .im-lane {
-  height: clamp(150px, 30vh, 300px);
+  height: clamp(190px, 38vh, 380px);
+}
+
+/* Pages intérieures : simple repère plein écran où le ruban de fond vient se poser. */
+.im-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* ---------- Apparitions : le contenu d'une zone s'allume quand le ruban y arrive ---------- */

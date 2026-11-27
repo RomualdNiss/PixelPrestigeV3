@@ -84,42 +84,53 @@ export function shapeFrame(k: number): ShapeDef {
   };
 }
 
-/** Pile de trois couches : la bande fait deux demi-tours opposés (un S vu de profil). */
-export function shapeStack(k: number): ShapeDef {
+/** Graphique en barres (tableau de bord) : la bande monte, passe à plat, redescend,
+ *  trois fois, de plus en plus haut. Plis nets à 90°. */
+export function shapeBars(k: number): ShapeDef {
   const mid = (k - 1) / 2;
-  const radius = 0.42 * k;
-  const turn = Math.PI * radius;
-  const plate = (9 * k - 2 * turn) / 3;
+  const heights = [0.6 * k, 1.0 * k, 1.4 * k];
+  const top = 0.8 * k;
+  const gap = 0.3 * k;
+  const folds: FoldDef[] = [];
+  const crease = (at: number, angle: number) => {
+    folds.push({ x: mid, y: Math.round(at) - 0.5, ex: 1, ey: 0, len: 0, angle, lift: 0 });
+  };
+  let start = 0;
+
+  heights.forEach((height, index) => {
+    crease(start, Math.PI / 2);
+    crease(start + height, -Math.PI / 2);
+    crease(start + height + top, -Math.PI / 2);
+
+    if (index < heights.length - 1) {
+      crease(start + 2 * height + top, Math.PI / 2);
+    }
+
+    start += 2 * height + top + gap;
+  });
+
+  return { folds, cx: mid, cy: (3 * top + 2 * gap) / 2, cz: heights[2] / 2 };
+}
+
+/** Flèche : une tige, puis la pointe en deux branches. La bande part en biais
+ *  (pli à 22,5°), revient sur elle-même jusqu'à la pointe, puis repart de l'autre côté. */
+export function shapeArrow(k: number): ShapeDef {
+  const mid = (k - 1) / 2;
+  const shaft = 3.3 * k;
+  const barb = 1.9 * k;
+  const c = Math.cos(Math.PI / 8);
+  const s = Math.sin(Math.PI / 8);
 
   return {
     folds: [
-      { x: mid, y: plate - 0.5, ex: 1, ey: 0, len: turn, angle: Math.PI, lift: 0 },
-      { x: mid, y: 2 * plate + turn - 0.5, ex: 1, ey: 0, len: turn, angle: -Math.PI, lift: 0 },
+      { x: mid, y: shaft, ex: c, ey: -s, len: 0, angle: -Math.PI, lift: -LIFT, breath: 0.004 },
+      { x: mid, y: shaft + barb, ex: 1, ey: 0, len: 0, angle: -Math.PI, lift: -LIFT },
+      { x: mid, y: shaft + 2 * barb, ex: S, ey: S, len: 0, angle: -Math.PI, lift: -LIFT, breath: 0.006 },
     ],
     cx: mid,
-    cy: plate / 2 - 0.5,
-    cz: 2 * radius,
+    cy: (shaft + 0.3 * k) / 2,
+    cz: -LIFT,
   };
-}
-
-/** Escalier de cinq marches : plis nets à 90°, alternés. */
-export function shapeStairs(k: number): ShapeDef {
-  const mid = (k - 1) / 2;
-  const steps = 5;
-  const run = 1.05 * k;
-  const rise = 0.75 * k;
-  const folds: FoldDef[] = [];
-
-  for (let index = 0; index < steps; index++) {
-    const base = index * (run + rise);
-    folds.push({ x: mid, y: Math.round(base + run) - 0.5, ex: 1, ey: 0, len: 0, angle: Math.PI / 2, lift: 0 });
-
-    if (index < steps - 1) {
-      folds.push({ x: mid, y: Math.round(base + run + rise) - 0.5, ex: 1, ey: 0, len: 0, angle: -Math.PI / 2, lift: 0 });
-    }
-  }
-
-  return { folds, cx: mid, cy: (steps * run) / 2, cz: (steps * rise) / 2 };
 }
 
 /** Ruban de Möbius : un tour complet + une demi-torsion répartie sur toute la longueur. */
@@ -161,32 +172,34 @@ export function shapeTimeline(k: number): ShapeDef {
   };
 }
 
-/** Ruban déplié qui ondule : une bosse, un creux (somme des angles nulle) et une
- *  demi-torsion au milieu (la moitié du ruban montre l'autre violet). */
+/** Ruban déplié qui ondule en S : une bosse, une descente vrillée (demi-torsion : la
+ *  moitié du ruban montre l'autre violet), un creux, puis il se redresse. Les angles
+ *  +a, -2a | -2a, +a s'annulent (la torsion inverse le sens des deux derniers), donc
+ *  le ruban repart à l'horizontale quelle que soit l'amplitude. */
 export function shapeWave(k: number, amp = 1): ShapeDef {
   const mid = (k - 1) / 2;
-  const bend = (y: number, sign: number): FoldDef => ({
+  const bend = (y: number, len: number, factor: number): FoldDef => ({
     x: mid,
     y,
     ex: 1,
     ey: 0,
-    len: 1.4 * k,
-    angle: sign * 0.2 * amp,
+    len,
+    angle: factor * 0.52 * amp,
     lift: 0,
-    wave: { amp: sign * 0.3 * amp, speed: 0.8, phase: 0 },
+    wave: { amp: factor * 0.2 * amp, speed: 0.8, phase: 0 },
   });
 
   return {
     folds: [
-      bend(0.4 * k, 1),
-      bend(1.9 * k, -1),
-      { x: mid, y: 3.4 * k, ex: 1, ey: 0, len: 2.6 * k, angle: Math.PI, lift: 0, twist: true, wave: { amp: 0.3, speed: 0.45, phase: 0.8 } },
-      bend(6.1 * k, -1),
-      bend(7.55 * k, 1),
+      bend(0.3 * k, 1.1 * k, 1),
+      bend(1.5 * k, 1.7 * k, -2),
+      { x: mid, y: 3.4 * k, ex: 1, ey: 0, len: 2.2 * k, angle: Math.PI, lift: 0, twist: true, wave: { amp: 0.3, speed: 0.45, phase: 0.8 } },
+      bend(5.8 * k, 1.7 * k, -2),
+      bend(7.6 * k, 1.1 * k, 1),
     ],
     cx: mid,
     cy: (9 * k - 1) / 2,
-    cz: 0,
+    cz: -0.5 * k * amp,
   };
 }
 

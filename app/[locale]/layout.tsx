@@ -6,6 +6,7 @@ import { LocaleDocumentSync } from "@/components/layout/LocaleDocumentSync";
 import { DeferredExtras } from "@/components/layout/DeferredExtras";
 import { AmbientBackdrop } from "@/components/effects/AmbientBackdrop";
 import { BackdropMount } from "@/components/immersive/BackdropMount";
+import { RibbonAmbient } from "@/components/immersive/RibbonAmbient";
 import { getLocaleContent } from "@/content/site-content";
 import { getLocaleStaticParams } from "@/lib/i18n";
 import { organizationSchema } from "@/lib/seo";
@@ -48,6 +49,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <div id="backdrop-host" aria-hidden className="backdrop-host" />
       <div id="ribbon-host" aria-hidden className="ribbon-host" />
       <BackdropMount />
+      <RibbonAmbient />
       <LocaleDocumentSync locale={locale} />
       <SiteHeader
         locale={locale}

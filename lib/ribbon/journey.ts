@@ -1,10 +1,10 @@
 import {
+  shapeArrow,
+  shapeBars,
   shapeFlat,
   shapeFrame,
   shapeMobius,
   shapeP,
-  shapeStack,
-  shapeStairs,
   shapeTimeline,
   shapeWave,
   type ShapeDef,
@@ -51,6 +51,8 @@ export type Stop = {
   energy: number;
   /** Nombre d'étapes éclairées une à une en traversant la zone (frise de la méthode). */
   steps?: number;
+  /** Dérive au scroll de la page (fond des pages intérieures) : le ruban glisse et pivote. */
+  drift?: number;
 };
 
 export type Journey = {
@@ -128,42 +130,42 @@ export function buildJourney(k: number): Journey {
         energy: 1.05,
       },
       {
-        // Pile de trois couches vue en plongée, tournée d'un huitième de tour.
+        // Graphique en barres (tableau de bord), vu de trois quarts.
         id: "webapp",
         chapter: "webapp",
-        shape: shapeStack(k),
+        shape: shapeBars(k),
         pose: (a) => ({
           ...base,
           x: a.x,
           y: a.y,
-          scale: fit(a, 3.3, 3.1),
-          rx: -1.02,
+          scale: fit(a, 3.7, 3.0),
+          rx: -1.25,
           ry: 0,
-          rz: 0.72,
-          tilt: 0.7,
+          rz: -Math.PI / 2,
+          yaw: 0.95,
+          pitch: 0.14,
+          tilt: 0.6,
         }),
-        spin: 0.9,
+        spin: 0.5,
         turn: 0,
         energy: 1.1,
       },
       {
-        // Escalier vu de trois quarts : il avance vers la droite et monte.
+        // Flèche qui pointe vers le haut à droite : le cap, la progression.
         id: "growth",
         chapter: "growth",
-        shape: shapeStairs(k),
+        shape: shapeArrow(k),
         pose: (a) => ({
           ...base,
           x: a.x,
           y: a.y,
-          scale: fit(a, 5.1, 4.1),
-          rx: -1.3,
-          ry: 0,
-          rz: -Math.PI / 2,
-          yaw: -0.55,
-          pitch: 0.08,
+          scale: fit(a, 4.7, 4.9),
+          rx: 0.12,
+          ry: -0.3,
+          rz: -0.62,
           tilt: 0.6,
         }),
-        spin: 0.5,
+        spin: 0.35,
         turn: 0,
         energy: 1.2,
       },
@@ -244,6 +246,27 @@ export function buildJourney(k: number): Journey {
         spin: 0.3,
         turn: 0,
         energy: 1.05,
+      },
+      {
+        // Pages intérieures : la grande vague en retrait, qui glisse et pivote au scroll.
+        id: "ambient",
+        chapter: "ambient",
+        shape: shapeWave(k, 0.9),
+        pose: (a, vw) => ({
+          ...base,
+          x: a.x,
+          y: a.y,
+          scale: (vw * 1.45) / (9 * k),
+          rx: -0.95,
+          ry: 0,
+          rz: -Math.PI / 2 + 0.2,
+          tilt: 0.25,
+          alpha: 0.3,
+        }),
+        spin: 0,
+        turn: 0,
+        energy: 0.85,
+        drift: 0.6,
       },
     ],
   };

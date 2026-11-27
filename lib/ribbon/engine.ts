@@ -376,6 +376,14 @@ export function createRibbon(host: HTMLElement): RibbonHandle | null {
   function poseOf(item: LiveStop): Pose {
     const pose = item.stop.pose(boxOf(item), vw, vh);
     pose.yaw += item.stop.turn * clock + (localProgress(item) - 0.5) * item.stop.spin;
+
+    if (item.stop.drift) {
+      // Fond des pages intérieures : le ruban remonte et pivote à mesure qu'on descend la page.
+      const ratio = clamp01(window.scrollY / pageHeight) - 0.5;
+      pose.y += ratio * item.stop.drift * vh;
+      pose.rz -= ratio * item.stop.drift * 0.55;
+    }
+
     return pose;
   }
 

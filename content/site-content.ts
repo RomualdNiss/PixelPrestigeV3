@@ -177,7 +177,7 @@ const frDictionary: Dictionary = {
       },
       callouts: {
         site: ["Votre vitrine", "Rapide", "Bien référencé"],
-        webapp: ["Interface", "Logique métier", "Données"],
+        webapp: ["Espace client", "Tableaux de bord", "Outils métier"],
         growth: ["Positionnement", "Contenu", "Visibilité"],
         support: ["Mises à jour", "Performance", "En continu"],
       },
@@ -360,7 +360,7 @@ const enDictionary: Dictionary = {
       },
       callouts: {
         site: ["Your storefront", "Fast", "Search-friendly"],
-        webapp: ["Interface", "Business logic", "Data"],
+        webapp: ["Client area", "Dashboards", "Internal tools"],
         growth: ["Positioning", "Content", "Visibility"],
         support: ["Updates", "Performance", "Always on"],
       },
