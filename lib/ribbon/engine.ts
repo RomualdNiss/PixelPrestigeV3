@@ -159,7 +159,8 @@ export function createRibbon(host: HTMLElement, onFail?: () => void): RibbonHand
 
   const init = (program: WebGLProgram): (() => void) => {
     const small = window.matchMedia("(max-width: 767px)").matches;
-    const k = small ? 6 : 8;
+    // Page 404 : ruban à grosses tuiles (K = 4), à la même échelle que les « 4 » dessinés en CSS.
+    const k = document.querySelector('[data-ribbon-anchor="lost"]') ? 4 : small ? 6 : 8;
     const length = ribbonLength(k);
     const count = k * length;
     const journey = buildJourney(k);

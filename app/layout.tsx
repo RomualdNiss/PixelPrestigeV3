@@ -4,6 +4,7 @@ import "./globals.css";
 import "./landing.css";
 import "./immersive.css";
 import "./pages.css";
+import { DocumentBoot } from "@/components/layout/DocumentBoot";
 import { isLocale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import { THEME_META_ID, themeInitScript } from "@/lib/theme";
@@ -98,6 +99,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: immersiveInitScript }} />
       </head>
       <body className={`${displayFont.variable} ${bodyFont.variable} ${pixelFont.variable} text-text antialiased`}>
+        <DocumentBoot />
         {children}
       </body>
     </html>

@@ -465,30 +465,52 @@ html[data-nf-lang="en"] .nf .nf__copy.nf-only-en {
   padding-block: 1rem 4rem;
   text-align: center;
 }
+/* Chiffres en tuiles : `--t` est le côté d'une tuile ; le ruban WebGL du zéro est
+   dessiné exactement à cette échelle (cf. arrêt « lost » dans lib/ribbon/journey.ts). */
+.nf {
+  --nf-joint: rgba(14, 15, 21, 0.62);
+}
+html[data-theme="light"] .nf {
+  --nf-joint: rgba(247, 246, 252, 0.72);
+}
 .nf__digits {
+  --t: clamp(7px, 2vw, 15px);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.5rem, 3vw, 2.5rem);
-  font-size: clamp(6.5rem, 24vw, 17rem);
-  line-height: 0.8;
-  color: color-mix(in srgb, var(--brand) 78%, var(--text));
-  text-shadow: 0.045em 0.045em 0 color-mix(in srgb, var(--brand-2) 55%, transparent);
+  gap: calc(var(--t) * 2.5);
 }
-/* Emplacement du zéro : même gabarit qu'un chiffre, le ruban vient s'y plier. */
-.nf__zero {
+.nf__glyph {
   position: relative;
-  top: 0.075em;
-  display: grid;
-  width: 0.54em;
-  height: 0.74em;
-  place-items: center;
+  display: block;
+  width: calc(var(--t) * 11);
+  height: calc(var(--t) * 15);
+  flex-shrink: 0;
 }
-.nf__zero i {
-  font-style: normal;
+/* Une barre = un rectangle violet quadrillé (les « joints » laissent deviner le fond,
+   comme entre les tuiles du ruban). */
+.nf__bar {
+  position: absolute;
+  left: calc(var(--c) * var(--t));
+  top: calc(var(--r) * var(--t));
+  width: calc(var(--w) * var(--t));
+  height: calc(var(--h) * var(--t));
+  background-color: #8600f6;
+  background-image:
+    linear-gradient(to right, var(--nf-joint) 0 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, var(--nf-joint) 0 1.5px, transparent 1.5px),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 55%);
+  background-size:
+    var(--t) var(--t),
+    var(--t) var(--t),
+    100% 100%;
 }
-html[data-immersive] .nf__zero i {
-  visibility: hidden;
+.nf__bar[data-light] {
+  background-color: #ab3dff;
+}
+/* Le zéro en tuiles CSS ne sert que de repli : en mode immersif, c'est le ruban. */
+html[data-immersive] .nf__zero-fallback {
+  display: none;
 }
 .nf__copy {
   display: flex;
