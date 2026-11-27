@@ -1,8 +1,19 @@
-import { shapeFlat, shapeLane, shapeP, type ShapeDef } from "./shapes";
+import {
+  shapeFlat,
+  shapeFrame,
+  shapeMobius,
+  shapeP,
+  shapeStack,
+  shapeStairs,
+  shapeTimeline,
+  shapeWave,
+  type ShapeDef,
+} from "./shapes";
 
-// Le parcours : une suite d'« arrêts ». Chaque arrêt accroche le ruban à un élément
-// du DOM (`data-ribbon-anchor`), lui donne une forme (liste de plis) et une pose.
-// Entre deux arrêts, le scroll déplie la forme de départ puis replie la suivante.
+// Le parcours : une suite d'« arrêts ». Chaque arrêt a une zone de scroll
+// (`data-ribbon-zone`), une ancre où le ruban se pose (`data-ribbon-anchor`), une
+// forme (liste de plis) et une pose. Le scroll choisit l'arrêt ; la métamorphose
+// d'un arrêt au suivant est jouée dans le temps (cf. engine.ts), jamais « à moitié ».
 
 /** Boîte d'ancrage en coordonnées « monde » : origine au centre de l'écran, y vers le haut, en pixels. */
 export type AnchorBox = { x: number; y: number; w: number; h: number };
@@ -12,23 +23,34 @@ export type Pose = {
   y: number;
   /** Pixels par tuile. */
   scale: number;
+  /** Orientation propre de la forme (appliquée dans l'ordre z, y, x). */
   rx: number;
   ry: number;
   rz: number;
+  /** Rotation de présentation, dans le repère de l'écran (lacet puis tangage). */
+  yaw: number;
+  pitch: number;
   /** Part de l'inclinaison souris appliquée à cette pose (0 … 1). */
   tilt: number;
+  /** Opacité du ruban (1 = plein, < 1 = en retrait derrière le contenu). */
+  alpha: number;
 };
 
 export type Stop = {
+  /** Identifiant de zone et d'ancre dans le DOM. */
   id: string;
+  /** Chapitre affiché dans le HUD. */
+  chapter: string;
   shape: ShapeDef;
   pose: (anchor: AnchorBox, vw: number, vh: number) => Pose;
-  /** Position de l'ancre dans l'écran (0 = haut, 1 = bas) quand la forme est entièrement formée. */
-  at: number;
-  /** Distance de scroll (en hauteurs d'écran) pendant laquelle la forme reste intacte. */
-  hold: number;
-  /** En quittant cet arrêt : part de la transition consacrée à déplier sa forme. */
-  unfoldEnd: number;
+  /** Rotation (lacet, radians) parcourue en traversant la zone au scroll. */
+  spin: number;
+  /** Rotation continue (radians par seconde). */
+  turn: number;
+  /** Intensité de l'aurore du fond pour ce chapitre. */
+  energy: number;
+  /** Nombre d'étapes éclairées une à une en traversant la zone (frise de la méthode). */
+  steps?: number;
 };
 
 export type Journey = {
@@ -38,41 +60,42 @@ export type Journey = {
   stops: Stop[];
 };
 
+const base = { yaw: 0, pitch: 0, tilt: 1, alpha: 1 };
+
 export function buildJourney(k: number): Journey {
+  const fit = (a: AnchorBox, cols: number, rows: number, fill = 0.9) =>
+    Math.min((a.w * fill) / (cols * k), (a.h * fill) / (rows * k));
+
   return {
     k,
     enter: {
       shape: shapeFlat(k),
-      pose: (first, vh) => ({
-        ...first,
-        y: first.y - vh * 1.25,
-        rx: first.rx + 0.75,
-        ry: first.ry - 0.55,
-        rz: 0.22,
-        tilt: 0,
-      }),
+      pose: (first, vh) => ({ ...first, y: first.y - vh * 1.25, rx: first.rx + 0.75, ry: first.ry - 0.55, rz: 0.22, tilt: 0 }),
     },
     stops: [
       {
         id: "p",
+        chapter: "intro",
         shape: shapeP(k),
         pose: (a, _vw, vh) => ({
+          ...base,
           x: a.x,
           y: a.y + a.h * 0.03,
           scale: Math.min((a.h * 0.86) / (4 * k), (a.w * 0.66) / (3 * k), (vh * 0.62) / (4 * k)),
           rx: 0.24,
           ry: -0.5,
           rz: 0,
-          tilt: 1,
         }),
-        at: 0.5,
-        hold: 0.07,
-        unfoldEnd: 0.74,
+        spin: 0.5,
+        turn: 0,
+        energy: 1,
       },
       {
         id: "lane",
-        shape: shapeLane(k),
+        chapter: "intro",
+        shape: shapeWave(k),
         pose: (a, vw) => ({
+          ...base,
           x: a.x,
           y: a.y,
           scale: (vw * 1.16) / (9 * k),
@@ -81,9 +104,146 @@ export function buildJourney(k: number): Journey {
           rz: -Math.PI / 2,
           tilt: 0.35,
         }),
-        at: 0.9,
-        hold: 0.2,
-        unfoldEnd: 0.5,
+        spin: 0,
+        turn: 0,
+        energy: 0.8,
+      },
+      {
+        // Fenêtre : cadrée sur la largeur de la scène, l'ouverture accueille un mini écran HTML.
+        id: "site",
+        chapter: "site",
+        shape: shapeFrame(k),
+        pose: (a) => ({
+          ...base,
+          x: a.x,
+          y: a.y,
+          scale: Math.min((a.w * 0.9) / (3.5 * k), (a.h * 0.96) / (3 * k)),
+          rx: 0.1,
+          ry: -0.24,
+          rz: 0,
+          tilt: 0.3,
+        }),
+        spin: 0.22,
+        turn: 0,
+        energy: 1.05,
+      },
+      {
+        // Pile de trois couches vue en plongée, tournée d'un huitième de tour.
+        id: "webapp",
+        chapter: "webapp",
+        shape: shapeStack(k),
+        pose: (a) => ({
+          ...base,
+          x: a.x,
+          y: a.y,
+          scale: fit(a, 3.3, 3.1),
+          rx: -1.02,
+          ry: 0,
+          rz: 0.72,
+          tilt: 0.7,
+        }),
+        spin: 0.9,
+        turn: 0,
+        energy: 1.1,
+      },
+      {
+        // Escalier vu de trois quarts : il avance vers la droite et monte.
+        id: "growth",
+        chapter: "growth",
+        shape: shapeStairs(k),
+        pose: (a) => ({
+          ...base,
+          x: a.x,
+          y: a.y,
+          scale: fit(a, 5.1, 4.1),
+          rx: -1.3,
+          ry: 0,
+          rz: -Math.PI / 2,
+          yaw: -0.55,
+          pitch: 0.08,
+          tilt: 0.6,
+        }),
+        spin: 0.5,
+        turn: 0,
+        energy: 1.2,
+      },
+      {
+        // Ruban de Möbius qui tourne sur lui-même.
+        id: "support",
+        chapter: "support",
+        shape: shapeMobius(k),
+        pose: (a) => ({
+          ...base,
+          x: a.x,
+          y: a.y,
+          scale: fit(a, 3.9, 3.9),
+          rx: 0,
+          ry: 0,
+          rz: 0,
+          yaw: 1.05,
+          pitch: 0.34,
+          tilt: 0.6,
+        }),
+        spin: 0.4,
+        turn: 0.32,
+        energy: 1,
+      },
+      {
+        // Frise verticale : une étape = un segment.
+        id: "method",
+        chapter: "method",
+        shape: shapeTimeline(k),
+        pose: (a, _vw, vh) => ({
+          ...base,
+          x: a.x,
+          y: a.y,
+          scale: Math.min((a.h * 0.94) / (9 * k), (vh * 0.8) / (9 * k), (a.w * 0.8) / k),
+          rx: 0.05,
+          ry: -0.5,
+          rz: 0,
+          tilt: 0.45,
+        }),
+        spin: 0.5,
+        turn: 0,
+        energy: 0.85,
+        steps: 4,
+      },
+      {
+        // Grande vague calme, en retrait derrière les avis.
+        id: "proof",
+        chapter: "proof",
+        shape: shapeWave(k, 1.25),
+        pose: (a, vw) => ({
+          ...base,
+          x: a.x,
+          y: a.y,
+          scale: (vw * 1.5) / (9 * k),
+          rx: -0.92,
+          ry: 0,
+          rz: -Math.PI / 2 + 0.16,
+          tilt: 0.25,
+          alpha: 0.34,
+        }),
+        spin: 0,
+        turn: 0,
+        energy: 0.7,
+      },
+      {
+        id: "contact",
+        chapter: "contact",
+        shape: shapeP(k),
+        pose: (a) => ({
+          ...base,
+          x: a.x,
+          y: a.y,
+          scale: Math.min((a.h * 0.9) / (4 * k), (a.w * 0.8) / (3 * k)),
+          rx: 0.2,
+          ry: 0.42,
+          rz: 0,
+        }),
+        spin: 0.3,
+        turn: 0,
+        energy: 1.05,
       },
     ],
   };

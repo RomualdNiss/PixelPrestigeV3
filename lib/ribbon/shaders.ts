@@ -22,6 +22,7 @@ uniform float uLen;     // longueur de la bande
 uniform float uCell;    // pixels par cellule
 uniform vec3 uPointer;  // xy monde + intensité
 uniform vec3 uHi;       // plage v0..v1 + intensité
+uniform float uFlutter; // flottement du ruban en vol (0 au repos)
 
 out vec3 vNormal;
 out vec3 vWorld;
@@ -91,6 +92,11 @@ void main() {
   float hi = uHi.z * step(uHi.x, aStrip.y) * step(aStrip.y, uHi.y);
   world.z += (push * 1.5 + hi * 1.1) * uCell;
 
+  // Pendant une métamorphose, le ruban flotte : une onde court le long de la bande,
+  // plus ample vers son extrémité libre.
+  vec2 flutter = vec2(sin(aStrip.y * 0.3 + uTime * 5.0), cos(aStrip.y * 0.23 + uTime * 4.1));
+  world.yz += flutter * uFlutter * uCell * (0.35 + aStrip.y / uLen);
+
   // Reflet qui parcourt le ruban de bout en bout.
   float run = fract(aStrip.y / uLen - uTime * 0.09);
   float shine = smoothstep(0.0, 0.035, run) * (1.0 - smoothstep(0.035, 0.12, run));
@@ -121,7 +127,8 @@ uniform vec3 uBack;
 uniform vec3 uEdgeDark;
 uniform vec3 uEdgeLight;
 uniform vec3 uLight;
-uniform float uEye; // distance de la caméra (z)
+uniform float uEye;   // distance de la caméra (z)
+uniform float uAlpha; // opacité du ruban (alpha prémultiplié)
 
 out vec4 outColor;
 
@@ -147,6 +154,6 @@ void main() {
   }
 
   color = mix(color, vec3(1.0), clamp(vGlow, 0.0, 1.0) * 0.6);
-  outColor = vec4(color, 1.0);
+  outColor = vec4(color * uAlpha, uAlpha);
 }
 `;

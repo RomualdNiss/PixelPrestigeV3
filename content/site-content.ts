@@ -162,6 +162,26 @@ const frDictionary: Dictionary = {
     whyLabels: { why: "Pourquoi nous", when: "Quand nous appeler" },
     finalWidgets: { deploy: "Mise en ligne", status: "ok", review: "Avis Google" },
     stickyCta: { title: "Un projet en tête ?", cta: "Nous écrire", close: "Masquer" },
+    journey: {
+      nav: "Parcours de la page",
+      more: "Voir ce service",
+      chapters: {
+        intro: "Départ",
+        site: "Site web",
+        webapp: "Application",
+        growth: "Stratégie",
+        support: "Suivi",
+        method: "Méthode",
+        proof: "Avis",
+        contact: "Contact",
+      },
+      callouts: {
+        site: ["Votre vitrine", "Rapide", "Bien référencé"],
+        webapp: ["Interface", "Logique métier", "Données"],
+        growth: ["Positionnement", "Contenu", "Visibilité"],
+        support: ["Mises à jour", "Performance", "En continu"],
+      },
+    },
   },
   servicesPage: {
     title: "Développement web, applications web et stratégie digitale",
@@ -325,6 +345,26 @@ const enDictionary: Dictionary = {
     whyLabels: { why: "Why us", when: "When to call us" },
     finalWidgets: { deploy: "Go-live", status: "ok", review: "Google review" },
     stickyCta: { title: "Got a project in mind?", cta: "Write to us", close: "Hide" },
+    journey: {
+      nav: "Page journey",
+      more: "See this service",
+      chapters: {
+        intro: "Start",
+        site: "Website",
+        webapp: "Web app",
+        growth: "Strategy",
+        support: "Support",
+        method: "Method",
+        proof: "Reviews",
+        contact: "Contact",
+      },
+      callouts: {
+        site: ["Your storefront", "Fast", "Search-friendly"],
+        webapp: ["Interface", "Business logic", "Data"],
+        growth: ["Positioning", "Content", "Visibility"],
+        support: ["Updates", "Performance", "Always on"],
+      },
+    },
   },
   servicesPage: {
     title: "Web development, web apps & digital strategy",

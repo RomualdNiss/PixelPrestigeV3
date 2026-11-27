@@ -201,6 +201,13 @@ export type Dictionary = {
     whyLabels: { why: string; when: string };
     finalWidgets: { deploy: string; status: string; review: string };
     stickyCta: { title: string; cta: string; close: string };
+    /** Parcours immersif de la home : HUD, lien des chapitres, étiquettes autour du ruban. */
+    journey: {
+      nav: string;
+      more: string;
+      chapters: Record<"intro" | "site" | "webapp" | "growth" | "support" | "method" | "proof" | "contact", string>;
+      callouts: Record<ServiceId, string[]>;
+    };
   };
   footer: {
     navTitle: string;

@@ -28,7 +28,7 @@ export function HomeHero({ locale, dictionary }: HomeHeroProps) {
       : { folding: "Folding the ribbon", ready: "Ribbon folded — OK" };
 
   return (
-    <section className="pp-hero">
+    <section className="pp-hero" id="depart" data-ribbon-zone="p">
       <PauseOffscreen className="pp-hero__field">
         <span aria-hidden className="pp-grid" />
         <span aria-hidden className="pp-halo pp-halo--a" />

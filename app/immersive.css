@@ -1,18 +1,42 @@
 /* ==========================================================================
    Mode immersif — « Le Ruban » (préfixe im-).
-   Actif seulement quand <html data-immersive> est posé avant affichage
-   (lib/ribbon/detect.ts) : WebGL2, pas de reduced-motion. Sinon rien ne change.
+
+   <html data-immersive> est posé avant affichage (lib/ribbon/detect.ts) quand
+   l'appareil peut afficher le WebGL (WebGL2, pas de reduced-motion). Le moteur
+   du ruban ajoute ensuite data-ribbon / data-chapter et marque la zone en cours
+   (data-active). Sans data-immersive, la home reste une page classique : les
+   chapitres s'empilent normalement et affichent leurs maquettes CSS.
    ========================================================================== */
 
-/* Hôte du canvas : couche fixe au-dessus du contenu (main z-10), sous le header (z-95). */
+/* ---------- Couches : fond (z -1) < ruban (z 1) < contenu (main z 10) < header ---------- */
+
+.backdrop-host,
 .ribbon-host {
   display: none;
+}
+html[data-immersive] .backdrop-host {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+html[data-immersive] .backdrop-host[data-on] {
+  opacity: 1;
+}
+.backdrop-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
 }
 html[data-immersive] .ribbon-host {
   display: block;
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 1;
   pointer-events: none;
 }
 .ribbon-host canvas {
@@ -20,7 +44,22 @@ html[data-immersive] .ribbon-host {
   width: 100%;
   height: 100%;
 }
+/* Le pied de page doit rester au-dessus du ruban, comme le reste du contenu. */
+html[data-immersive] .pp-footer {
+  z-index: 10;
+}
 
+/* ---------- Hero : plus de fond propre, l'aurore et le ruban font le décor ---------- */
+
+html[data-immersive] .pp-hero__field {
+  background: none;
+  border-bottom-color: transparent;
+}
+html[data-immersive] .pp-hero__field > .pp-grid,
+html[data-immersive] .pp-hero__field > .pp-halo,
+html[data-immersive] .pp-hero__dither {
+  display: none;
+}
 /* Le ruban WebGL remplace le P voxel CSS (les libellés HUD restent). */
 html[data-immersive] .pp-hero .voxel-tilt,
 html[data-immersive] .pp-hero .voxel-shadow {
@@ -87,10 +126,485 @@ html[data-ribbon="ready"] .im-boot::after {
   }
 }
 
-/* Couloir du ruban déplié, entre le manifeste et les services. */
+/* Couloir du ruban déplié, sous le manifeste. */
 .im-lane {
   height: 0;
 }
 html[data-immersive] .im-lane {
   height: clamp(150px, 30vh, 300px);
+}
+
+/* ---------- Apparitions : le contenu d'une zone s'allume quand le ruban y arrive ---------- */
+
+html[data-ribbon] .im-reveal > *,
+html[data-ribbon] .im-callouts li,
+html[data-ribbon] .im-screen {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 420ms steps(6, end),
+    transform 620ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+html[data-ribbon] [data-active] .im-reveal > *,
+html[data-ribbon] [data-active] .im-callouts li,
+html[data-ribbon] [data-active] .im-screen {
+  opacity: 1;
+  transform: none;
+}
+html[data-ribbon] [data-active] .im-reveal > :nth-child(2) {
+  transition-delay: 70ms;
+}
+html[data-ribbon] [data-active] .im-reveal > :nth-child(3) {
+  transition-delay: 140ms;
+}
+html[data-ribbon] [data-active] .im-reveal > :nth-child(4) {
+  transition-delay: 210ms;
+}
+html[data-ribbon] [data-active] .im-reveal > :nth-child(5) {
+  transition-delay: 280ms;
+}
+html[data-ribbon] [data-active] .im-reveal > :nth-child(6) {
+  transition-delay: 350ms;
+}
+/* Les étiquettes et le mini écran arrivent une fois le ruban replié. */
+html[data-ribbon] [data-active] .im-screen {
+  transition-delay: 900ms;
+}
+html[data-ribbon] [data-active] .im-callouts li:nth-child(1) {
+  transition-delay: 950ms;
+}
+html[data-ribbon] [data-active] .im-callouts li:nth-child(2) {
+  transition-delay: 1100ms;
+}
+html[data-ribbon] [data-active] .im-callouts li:nth-child(3) {
+  transition-delay: 1250ms;
+}
+
+/* ---------- Chapitres de services ---------- */
+
+.im-chapter {
+  position: relative;
+  padding-block: clamp(2.75rem, 5.5vw, 5rem);
+}
+.im-chapter__inner {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+.im-chapter__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.15rem;
+}
+.im-chapter__num {
+  font-size: clamp(3.4rem, 8.5vw, 7rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--brand) 26%, transparent);
+}
+.im-chapter__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.im-chapter__tags li {
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 3px;
+  background: var(--surface-subtle);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+.im-chapter__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--brand);
+  font-weight: 650;
+  color: var(--text);
+}
+.im-chapter__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.im-stage__mock {
+  width: min(100%, 30rem);
+}
+.im-screen,
+.im-callouts {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .im-chapter__inner {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+  .im-chapter[data-side="left"] .im-chapter__stage {
+    order: -1;
+  }
+}
+
+/* Mode immersif : la scène accueille le ruban (plus de maquette), étiquettes autour. */
+html[data-immersive] .im-stage__mock {
+  display: none;
+}
+html[data-immersive] .im-chapter__stage {
+  container-type: size;
+  order: -1;
+  height: clamp(280px, 44svh, 400px);
+}
+html[data-immersive] .im-callouts {
+  display: block;
+  position: absolute;
+  inset: 0;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+.im-callouts li {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--border-soft));
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  color: var(--text);
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--brand-2) 55%, transparent);
+}
+.im-callouts li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--brand);
+}
+.im-callouts li:nth-child(1) {
+  top: 4%;
+  left: 0;
+}
+.im-callouts li:nth-child(2) {
+  top: 44%;
+  right: 5%;
+}
+.im-callouts li:nth-child(3) {
+  bottom: 3%;
+  left: 14%;
+}
+
+/* Mini écran logé dans l'ouverture de la fenêtre (taille = ouverture du cadre,
+   déduite de la scène comme le fait la pose du ruban dans journey.ts). */
+html[data-immersive] .im-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 7%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(34cqw, 42cqh);
+  aspect-ratio: 3 / 2;
+  margin: calc(min(34cqw, 42cqh) / -3) 0 0 calc(min(34cqw, 42cqh) / -2);
+  padding: 6% 7%;
+  border: 2px solid var(--mock-frame, #2a2140);
+  border-radius: 3px;
+  background: var(--mock-bg, #0d0b16);
+  overflow: hidden;
+}
+.im-screen__bar {
+  display: flex;
+  gap: 4px;
+}
+.im-screen__bar i {
+  width: 5px;
+  height: 5px;
+  background: var(--mock-muted, #7d7896);
+}
+.im-screen__bar i:first-child {
+  background: var(--brand);
+}
+.im-screen__title {
+  width: 62%;
+  height: 16%;
+  background: var(--mock-text, #f2eefc);
+}
+.im-screen__line {
+  width: 88%;
+  height: 7%;
+  background: var(--mock-line-strong, rgba(255, 255, 255, 0.22));
+}
+.im-screen__line--short {
+  width: 54%;
+}
+.im-screen__cta {
+  width: 34%;
+  height: 15%;
+  margin-top: auto;
+  background: var(--brand);
+  box-shadow: 2px 2px 0 0 var(--brand-2);
+  animation: im-blink 1.6s steps(2, end) infinite;
+}
+
+@media (min-width: 1024px) {
+  /* Scène plein écran collante : on reste sur le chapitre le temps de le lire,
+     pendant que le scroll fait doucement tourner la forme. */
+  html[data-immersive] .im-chapter {
+    min-height: 150vh;
+    padding-block: 0;
+  }
+  html[data-immersive] .im-chapter__sticky {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: calc(var(--header-height) + 1rem);
+  }
+  html[data-immersive] .im-chapter__stage {
+    order: 0;
+    height: min(66vh, 36rem);
+  }
+  html[data-immersive] .im-chapter[data-side="left"] .im-chapter__stage {
+    order: -1;
+  }
+}
+
+/* ---------- Chapitre méthode ---------- */
+
+.im-method {
+  padding-block: clamp(2.75rem, 5.5vw, 5rem);
+}
+.im-method__stage {
+  display: none;
+}
+.im-method__copy > .im-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+.im-steps {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  max-width: 44rem;
+}
+.im-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: var(--card-bg);
+  transition:
+    opacity 300ms ease,
+    transform 300ms steps(4, end),
+    border-color 300ms ease,
+    box-shadow 300ms steps(4, end);
+}
+.im-step__num {
+  font-size: 0.7rem;
+  line-height: 1.9;
+  color: var(--brand);
+}
+.im-step__title {
+  font-size: 1.08rem;
+  font-weight: 650;
+}
+.im-step__detail {
+  margin-top: 0.3rem;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+html[data-immersive] .im-method {
+  min-height: 280vh;
+  padding-block: 0;
+}
+html[data-immersive] .im-method__sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: calc(var(--header-height) + 1rem);
+  padding-bottom: 1rem;
+}
+html[data-immersive] .im-method__inner {
+  display: grid;
+  grid-template-columns: clamp(52px, 13vw, 200px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+}
+html[data-immersive] .im-method__stage {
+  display: block;
+  height: min(76svh, 44rem);
+}
+/* L'étape en cours (data-step, écrit par le moteur) ressort ; les autres s'effacent. */
+html[data-ribbon] .im-step {
+  opacity: 0.36;
+}
+html[data-ribbon] .im-method[data-step="0"] .im-step[data-index="0"],
+html[data-ribbon] .im-method[data-step="1"] .im-step[data-index="1"],
+html[data-ribbon] .im-method[data-step="2"] .im-step[data-index="2"],
+html[data-ribbon] .im-method[data-step="3"] .im-step[data-index="3"] {
+  opacity: 1;
+  transform: translateX(6px);
+  border-color: color-mix(in srgb, var(--brand) 60%, var(--card-border));
+  box-shadow: 5px 5px 0 0 color-mix(in srgb, var(--brand-2) 55%, transparent);
+}
+@media (max-width: 1023px) {
+  /* Petit écran : seule l'étape en cours garde son détail, pour tenir dans l'écran. */
+  html[data-ribbon] .im-step .im-step__detail {
+    display: none;
+  }
+  html[data-ribbon] .im-method[data-step="0"] .im-step[data-index="0"] .im-step__detail,
+  html[data-ribbon] .im-method[data-step="1"] .im-step[data-index="1"] .im-step__detail,
+  html[data-ribbon] .im-method[data-step="2"] .im-step[data-index="2"] .im-step__detail,
+  html[data-ribbon] .im-method[data-step="3"] .im-step[data-index="3"] .im-step__detail {
+    display: block;
+  }
+  html[data-immersive] .im-steps {
+    margin-top: 1.25rem;
+  }
+}
+
+/* ---------- Preuves : ancre collante au milieu de l'écran pour la grande vague ---------- */
+
+.im-proof {
+  position: relative;
+}
+.im-proof__anchor {
+  position: sticky;
+  top: 50vh;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ---------- Contact final : le P se reforme à la place de l'icône ---------- */
+
+.pp-final__stage {
+  display: flex;
+  justify-content: center;
+}
+html[data-immersive] .pp-final__stage {
+  height: clamp(250px, 42vh, 420px);
+}
+html[data-immersive] .pp-final__icon {
+  display: none;
+}
+html[data-immersive] .pp-final__card {
+  overflow: visible;
+  border-color: transparent;
+  background: none;
+}
+html[data-immersive] .pp-final__card > .pp-grid,
+html[data-immersive] .pp-final__card > .pp-halo {
+  display: none;
+}
+/* Le P « tamponne » : le bouton s'enfonce puis remonte (data-press posé par le moteur). */
+html[data-press] .pp-final .pp-cta {
+  animation: im-press 620ms steps(6, end) 120ms both;
+}
+@keyframes im-press {
+  0%,
+  100% {
+    transform: none;
+    box-shadow: 4px 4px 0 0 #4f009c;
+  }
+  35%,
+  55% {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 #4f009c;
+  }
+}
+
+/* ---------- HUD de parcours ---------- */
+
+.im-hud {
+  display: none;
+}
+html[data-ribbon] .im-hud {
+  display: block;
+}
+.im-hud__bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 96;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(var(--journey, 0));
+  transform-origin: left;
+  background: repeating-linear-gradient(90deg, var(--brand) 0 9px, transparent 9px 12px);
+  pointer-events: none;
+}
+.im-hud__rail {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .im-hud__rail {
+    position: fixed;
+    top: 50%;
+    right: 0.9rem;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    transform: translateY(-50%);
+  }
+}
+.im-hud__link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.22rem 0;
+}
+.im-hud__link i {
+  width: 8px;
+  height: 8px;
+  background: color-mix(in srgb, var(--text) 30%, transparent);
+  transition:
+    transform 200ms steps(3, end),
+    background-color 200ms ease,
+    box-shadow 200ms steps(3, end);
+}
+.im-hud__text {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--text);
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 200ms steps(4, end),
+    transform 200ms steps(4, end);
+}
+.im-hud__text b {
+  font-weight: 400;
+  color: var(--brand);
+}
+.im-hud__link:hover .im-hud__text,
+.im-hud__link:focus-visible .im-hud__text,
+.im-hud__link[data-active] .im-hud__text {
+  opacity: 1;
+  transform: none;
+}
+.im-hud__link[data-active] i {
+  transform: scale(1.5);
+  background: var(--brand);
+  box-shadow: 2px 2px 0 0 var(--brand-2);
 }

@@ -5,6 +5,7 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { LocaleDocumentSync } from "@/components/layout/LocaleDocumentSync";
 import { DeferredExtras } from "@/components/layout/DeferredExtras";
 import { AmbientBackdrop } from "@/components/effects/AmbientBackdrop";
+import { BackdropMount } from "@/components/immersive/BackdropMount";
 import { getLocaleContent } from "@/content/site-content";
 import { getLocaleStaticParams } from "@/lib/i18n";
 import { organizationSchema } from "@/lib/seo";
@@ -42,6 +43,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   return (
     <div className="relative isolate flex min-h-dvh flex-col">
       <AmbientBackdrop />
+      {/* Mode immersif : fond « aurore en trame » (toutes les pages) et ruban WebGL
+          (home), tous deux derrière le contenu. Vides et sans coût sinon. */}
+      <div id="backdrop-host" aria-hidden className="backdrop-host" />
+      <div id="ribbon-host" aria-hidden className="ribbon-host" />
+      <BackdropMount />
       <LocaleDocumentSync locale={locale} />
       <SiteHeader
         locale={locale}
@@ -51,8 +57,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <main className="relative z-10 flex-1">
         <PageTransition>{children}</PageTransition>
       </main>
-      {/* Hôte du canvas WebGL du ruban (home) : vide et sans coût ailleurs. */}
-      <div id="ribbon-host" aria-hidden className="ribbon-host" />
       <SiteFooter locale={locale} dictionary={dictionary} />
       <DeferredExtras locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }} />

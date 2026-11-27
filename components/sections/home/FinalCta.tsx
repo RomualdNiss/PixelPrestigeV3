@@ -37,7 +37,7 @@ export function FinalCta({ locale, dictionary, review }: FinalCtaProps) {
   const { home, contactPage } = dictionary;
 
   return (
-    <section className="pp-final pp-section pp-cv">
+    <section className="pp-final pp-section" id="contact-final" data-ribbon-zone="contact">
       <PauseOffscreen className="pp-final__card container-wide">
         <span aria-hidden className="pp-grid" />
         <span aria-hidden className="pp-halo pp-halo--a" />
@@ -69,8 +69,11 @@ export function FinalCta({ locale, dictionary, review }: FinalCtaProps) {
         </div>
 
         <div className="pp-final__inner">
-          {/* eslint-disable-next-line @next/next/no-img-element -- export statique, SVG local */}
-          <img src="/assets/img/icone.svg" alt="" width={181} height={200} loading="lazy" className="pp-final__icon pp-float mx-auto" />
+          {/* En mode immersif, le ruban se replie en P ici ; sinon l'icône du logo reste affichée. */}
+          <div className="pp-final__stage" data-ribbon-anchor="contact">
+            {/* eslint-disable-next-line @next/next/no-img-element -- export statique, SVG local */}
+            <img src="/assets/img/icone.svg" alt="" width={181} height={200} loading="lazy" className="pp-final__icon pp-float mx-auto" />
+          </div>
           <h2 className="display-2 mx-auto mt-8 max-w-[19ch]">{home.finalCtaTitle}</h2>
           <p className="lead mx-auto mt-5 max-w-2xl text-text-muted">{home.finalCtaLead}</p>
           <div className="mt-9 flex flex-col items-center gap-5">

@@ -6,13 +6,26 @@ import { resolveLocale } from "@/lib/resolve-locale";
 import { HomeHero } from "@/components/sections/home/HomeHero";
 import { LogosStrip } from "@/components/sections/LogosStrip";
 import { StatementSection } from "@/components/sections/home/StatementSection";
-import { ServicePillars } from "@/components/sections/home/ServicePillars";
-import { ProcessStory } from "@/components/sections/home/ProcessStory";
+import { Chapter } from "@/components/immersive/Chapter";
+import { JourneyHud } from "@/components/immersive/JourneyHud";
+import { MethodChapter } from "@/components/immersive/MethodChapter";
+import { ConsoleMock } from "@/components/mockups/ConsoleMock";
+import { DashboardMock } from "@/components/mockups/DashboardMock";
+import { GrowthMock } from "@/components/mockups/GrowthMock";
+import { SiteMock } from "@/components/mockups/SiteMock";
 import { WhyBand } from "@/components/sections/home/WhyBand";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FinalCta } from "@/components/sections/home/FinalCta";
 import { StickyCta } from "@/components/layout/StickyCta";
 import { localizedPath } from "@/lib/i18n";
+import type { ServiceId } from "@/types/content";
+
+const MOCKS: Record<ServiceId, typeof SiteMock> = {
+  site: SiteMock,
+  webapp: DashboardMock,
+  growth: GrowthMock,
+  support: ConsoleMock,
+};
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -48,18 +61,63 @@ export default async function LocaleHomePage({ params }: PageProps) {
 
   const { dictionary, services, process, fitItems, testimonials, clientLogos } = localeContent;
   const { home } = dictionary;
+  const { journey } = home;
+  const hudItems = [
+    { id: "intro", label: journey.chapters.intro, href: "#depart" },
+    ...services.map((service) => ({
+      id: service.id,
+      label: journey.chapters[service.id],
+      href: `#chapitre-${service.id}`,
+    })),
+    { id: "method", label: journey.chapters.method, href: "#process" },
+    { id: "proof", label: journey.chapters.proof, href: "#avis" },
+    { id: "contact", label: journey.chapters.contact, href: "#contact-final" },
+  ];
 
   return (
     <>
       <HomeHero locale={locale} dictionary={dictionary} />
       <LogosStrip title={home.logosTitle} logos={clientLogos} />
-      <StatementSection statement={home.statement} />
-      {/* Couloir où le ruban déplié ondule (hauteur nulle hors mode immersif). */}
-      <div aria-hidden className="im-lane" data-ribbon-anchor="lane" />
-      <ServicePillars locale={locale} dictionary={dictionary} services={services} />
-      <ProcessStory title={home.processTitle} lead={home.processLead} steps={process} monitor={home.processMonitor} />
-      <WhyBand dictionary={dictionary} fitItems={fitItems} />
-      <TestimonialsSection title={home.testimonialsTitle} lead={home.testimonialsLead} testimonials={testimonials} />
+      {/* Manifeste : le ruban déplié ondule dans le couloir (hauteur nulle hors mode immersif). */}
+      <div data-ribbon-zone="lane">
+        <StatementSection statement={home.statement} />
+        <div aria-hidden className="im-lane" data-ribbon-anchor="lane" />
+      </div>
+
+      {/* Un chapitre par service : le ruban y prend une forme différente. */}
+      <div id="services">
+        {services.map((service, index) => {
+          const Mock = MOCKS[service.id];
+
+          return (
+            <Chapter
+              key={service.id}
+              index={index + 1}
+              service={service}
+              side={index % 2 === 0 ? "right" : "left"}
+              callouts={journey.callouts[service.id]}
+              href={localizedPath(locale, "/services")}
+              linkLabel={journey.more}
+              mock={<Mock {...home.mockups[service.id]} />}
+            />
+          );
+        })}
+      </div>
+
+      <MethodChapter
+        number={String(services.length + 1).padStart(2, "0")}
+        eyebrow={journey.chapters.method}
+        title={home.processTitle}
+        lead={home.processLead}
+        steps={process}
+      />
+
+      {/* Preuves : le ruban passe en grande vague calme derrière les cartes. */}
+      <div className="im-proof" id="avis" data-ribbon-zone="proof">
+        <div aria-hidden className="im-proof__anchor" data-ribbon-anchor="proof" />
+        <TestimonialsSection title={home.testimonialsTitle} lead={home.testimonialsLead} testimonials={testimonials} />
+        <WhyBand dictionary={dictionary} fitItems={fitItems} />
+      </div>
       <FinalCta
         locale={locale}
         dictionary={dictionary}
@@ -72,6 +130,7 @@ export default async function LocaleHomePage({ params }: PageProps) {
         cta={home.stickyCta.cta}
         close={home.stickyCta.close}
       />
+      <JourneyHud label={journey.nav} items={hudItems} />
     </>
   );
 }
