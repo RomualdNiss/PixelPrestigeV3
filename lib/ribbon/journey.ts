@@ -107,12 +107,17 @@ export function buildJourney(k: number): Journey {
         pose: (a, vw) => ({
           ...base,
           x: a.x,
-          y: a.y,
-          scale: (vw * 1.16) / (9 * k),
+          // Un peu plus bas que le centre du couloir : la crête de la vague reste sous la
+          // phrase du manifeste (texte violet sur ruban violet = illisible).
+          y: a.y - vw * 0.045,
+          // Le ruban ondulé couvre ~89 % de sa longueur à plat : 1,34 × la largeur
+          // d'écran le fait dépasser franchement des deux côtés.
+          scale: (vw * 1.34) / (9 * k),
           rx: -1.12,
           ry: 0,
           rz: -Math.PI / 2,
-          tilt: 0.35,
+          // Peu d'inclinaison à la souris : en pivotant, le ruban montrerait son extrémité.
+          tilt: 0.12,
         }),
         spin: 0,
         turn: 0,
@@ -227,7 +232,7 @@ export function buildJourney(k: number): Journey {
           ...base,
           x: a.x,
           y: a.y,
-          scale: (vw * 1.5) / (9 * k),
+          scale: (vw * 1.62) / (9 * k),
           rx: -0.92,
           ry: 0,
           rz: -Math.PI / 2 + 0.16,
@@ -264,7 +269,7 @@ export function buildJourney(k: number): Journey {
           ...base,
           x: a.x,
           y: a.y,
-          scale: (vw * 1.45) / (9 * k),
+          scale: (vw * 1.6) / (9 * k),
           rx: -0.95,
           ry: 0,
           rz: -Math.PI / 2 + 0.2,

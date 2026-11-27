@@ -213,7 +213,10 @@ export function shapeWave(k: number, amp = 1): ShapeDef {
       bend(7.6 * k, 1.1 * k, 1),
     ],
     cx: mid,
-    cy: (9 * k - 1) / 2,
+    // Les courbures raccourcissent le ruban du côté de son extrémité libre : le centre
+    // réel est en deçà du milieu de la bande. Sans cette correction, un bout dépasse
+    // de l'écran et l'autre s'arrête avant le bord.
+    cy: (9 * k - 1) / 2 - 0.5 * k * amp,
     cz: -0.5 * k * amp,
   };
 }
