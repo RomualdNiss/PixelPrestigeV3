@@ -7,6 +7,106 @@ import type { BlogPost } from "@/types/content";
 
 const frPosts: BlogPost[] = [
   {
+    slug: "animations-site-web-utiles-ou-gadget",
+    title: "Animations sur un site web : effet « wow » ou perte de temps ?",
+    description:
+      "Une animation peut guider, expliquer et marquer les esprits, ou ralentir et agacer. Voici comment faire la différence, et les règles à respecter pour en profiter sans y laisser la performance.",
+    date: "2026-11-27",
+    readingMinutes: 6,
+    keywords: [
+      "animation site web",
+      "site internet animé",
+      "expérience utilisateur",
+      "performance web",
+      "site immersif",
+    ],
+    body: [
+      {
+        type: "paragraph",
+        text: "Un site qui bouge attire l'œil. C'est aussi, bien souvent, un site qui met du temps à s'afficher, qui distrait de l'essentiel ou qui fatigue au bout de trois écrans. La question n'est donc pas « faut-il des animations ? » mais « à quoi servent-elles ? ». Bien employé, le mouvement est un outil ; mal employé, c'est un coût.",
+      },
+      {
+        type: "heading",
+        text: "Ce qu'une animation peut vraiment apporter",
+      },
+      {
+        type: "list",
+        items: [
+          "Guider le regard : faire apparaître les éléments dans l'ordre où ils doivent être lus.",
+          "Expliquer : montrer une étape, un avant-après ou un enchaînement mieux qu'un long paragraphe.",
+          "Répondre : confirmer qu'un clic a été pris en compte, qu'un formulaire est parti, qu'une page arrive.",
+          "Donner du caractère : une identité visuelle en mouvement se retient plus facilement qu'une mise en page de plus.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Dans ces quatre cas, l'animation travaille pour le visiteur. Elle raccourcit la compréhension ou rend la marque reconnaissable. C'est le seul critère qui compte : si on la retire, est-ce que la page perd quelque chose d'utile ?",
+      },
+      {
+        type: "heading",
+        text: "Quand le mouvement dessert le site",
+      },
+      {
+        type: "subheading",
+        text: "Il ralentit l'affichage",
+      },
+      {
+        type: "paragraph",
+        text: "Une bibliothèque d'animation lourde, une vidéo en arrière-plan ou une scène 3D chargée dès l'ouverture retardent le moment où le visiteur peut lire. Or c'est ce délai que mesurent les indicateurs de performance de Google, et c'est lui qui fait partir les gens avant même d'avoir vu votre offre.",
+      },
+      {
+        type: "subheading",
+        text: "Il cache le contenu",
+      },
+      {
+        type: "paragraph",
+        text: "Un texte qui n'apparaît qu'après un effet est un texte invisible tant que l'effet n'a pas joué. Si le script échoue, si la connexion est lente ou si l'appareil est ancien, la page reste vide. Le contenu doit exister et être lisible sans attendre l'animation.",
+      },
+      {
+        type: "subheading",
+        text: "Il gêne certains visiteurs",
+      },
+      {
+        type: "paragraph",
+        text: "Les grands déplacements, les effets de parallaxe et les défilements détournés provoquent un réel inconfort chez une partie des utilisateurs. Tous les systèmes proposent d'ailleurs un réglage « réduire les animations » : un site soigné le respecte.",
+      },
+      {
+        type: "quote",
+        text: "Une bonne animation ne se remarque pas comme un effet : on remarque seulement que le site est plus clair et plus agréable.",
+      },
+      {
+        type: "heading",
+        text: "Les règles que nous nous imposons",
+      },
+      {
+        type: "list",
+        items: [
+          "Le contenu d'abord : le texte est dans la page et visible dès le premier affichage, animation ou pas.",
+          "Les effets ensuite : tout ce qui est décoratif se charge après l'essentiel, sans bloquer la lecture.",
+          "Une version sobre toujours prête : appareil modeste, économie de données ou animations réduites, la page reste complète.",
+          "Rien de détourné : le défilement, le clavier et le bouton « précédent » se comportent comme partout ailleurs.",
+          "Mesurer avant et après : un effet qui dégrade nettement les indicateurs de performance est retravaillé ou retiré.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Ce site applique ces règles. Le ruban de pixels qui vous accompagne d'une section à l'autre se charge une fois le texte affiché, et il laisse la place à une version statique si votre appareil ou vos réglages le demandent. L'effet est là pour porter l'identité de la marque, pas pour retarder la lecture.",
+      },
+      {
+        type: "heading",
+        text: "Et pour votre site ?",
+      },
+      {
+        type: "paragraph",
+        text: "Tout dépend de ce que vous vendez et de qui vous lit. Pour un artisan, un cabinet ou un commerce local, la priorité est la clarté : quelques transitions discrètes et des retours nets au clic suffisent largement. Pour une marque qui doit se distinguer, un produit à expliquer ou un lancement, une mise en scène plus ambitieuse peut se justifier, à condition de rester rapide et lisible.",
+      },
+      {
+        type: "paragraph",
+        text: "Vous hésitez entre sobriété et effet « wow » pour votre projet ? Décrivez-nous votre activité et vos objectifs : nous vous dirons franchement où le mouvement vous servira, et où il vaut mieux s'en passer.",
+      },
+    ],
+  },
+  {
     slug: "combien-coute-site-internet",
     title: "Combien coûte un site internet professionnel ?",
     description:
@@ -321,6 +421,106 @@ const frPosts: BlogPost[] = [
 ];
 
 const enPosts: BlogPost[] = [
+  {
+    slug: "animations-site-web-utiles-ou-gadget",
+    title: "Website animations: wow factor or wasted effort?",
+    description:
+      "Motion can guide, explain and make a brand memorable, or slow a page down and annoy visitors. Here is how to tell the difference, and the rules that let you enjoy it without sacrificing performance.",
+    date: "2026-11-27",
+    readingMinutes: 6,
+    keywords: [
+      "website animation",
+      "animated website",
+      "user experience",
+      "web performance",
+      "immersive website",
+    ],
+    body: [
+      {
+        type: "paragraph",
+        text: "A site that moves catches the eye. Quite often it is also a site that takes a while to appear, pulls attention away from what matters, or wears visitors out after three screens. So the question is not “should we have animations?” but “what are they for?”. Used well, motion is a tool; used badly, it is a cost.",
+      },
+      {
+        type: "heading",
+        text: "What an animation can genuinely bring",
+      },
+      {
+        type: "list",
+        items: [
+          "Guide the eye: reveal elements in the order they are meant to be read.",
+          "Explain: show a step, a before-and-after or a sequence better than a long paragraph would.",
+          "Respond: confirm that a click registered, a form was sent, a page is on its way.",
+          "Add character: a visual identity in motion is easier to remember than one more page layout.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "In all four cases the animation works for the visitor. It shortens understanding or makes the brand recognisable. That is the only test that matters: if you remove it, does the page lose something useful?",
+      },
+      {
+        type: "heading",
+        text: "When motion works against the site",
+      },
+      {
+        type: "subheading",
+        text: "It slows the page down",
+      },
+      {
+        type: "paragraph",
+        text: "A heavy animation library, a background video or a 3D scene loaded up front all delay the moment a visitor can start reading. That delay is exactly what Google's performance metrics measure, and it is what makes people leave before they have even seen your offer.",
+      },
+      {
+        type: "subheading",
+        text: "It hides the content",
+      },
+      {
+        type: "paragraph",
+        text: "Text that only appears after an effect is invisible until that effect has played. If the script fails, the connection is slow or the device is old, the page stays empty. Content has to exist and be readable without waiting for the animation.",
+      },
+      {
+        type: "subheading",
+        text: "It bothers some visitors",
+      },
+      {
+        type: "paragraph",
+        text: "Large movements, parallax effects and hijacked scrolling cause real discomfort for some users. Every operating system offers a “reduce motion” setting for that reason, and a carefully built site respects it.",
+      },
+      {
+        type: "quote",
+        text: "A good animation is not noticed as an effect: you simply notice that the site is clearer and more pleasant to use.",
+      },
+      {
+        type: "heading",
+        text: "The rules we set for ourselves",
+      },
+      {
+        type: "list",
+        items: [
+          "Content first: the text is in the page and visible from the very first paint, animation or not.",
+          "Effects second: anything decorative loads after the essentials, without blocking reading.",
+          "A plain version always ready: modest device, data saver or reduced motion, the page stays complete.",
+          "Nothing hijacked: scrolling, the keyboard and the back button behave as they do everywhere else.",
+          "Measure before and after: an effect that clearly hurts performance metrics is reworked or removed.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "This site follows those rules. The ribbon of pixels that travels with you from one section to the next loads once the text is on screen, and it steps aside for a static version if your device or settings ask for it. The effect is there to carry the brand's identity, not to delay reading.",
+      },
+      {
+        type: "heading",
+        text: "What about your site?",
+      },
+      {
+        type: "paragraph",
+        text: "It depends on what you sell and who reads you. For a tradesperson, a practice or a local shop, the priority is clarity: a few discreet transitions and crisp feedback on click are more than enough. For a brand that needs to stand out, a product that needs explaining or a launch, a more ambitious staging can be justified, as long as it stays fast and readable.",
+      },
+      {
+        type: "paragraph",
+        text: "Torn between restraint and a wow factor for your project? Tell us about your business and your goals: we will tell you frankly where motion will serve you, and where you are better off without it.",
+      },
+    ],
+  },
   {
     slug: "combien-coute-site-internet",
     title: "How much does a professional website cost?",
