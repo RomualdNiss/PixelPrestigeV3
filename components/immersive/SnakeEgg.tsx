@@ -466,8 +466,8 @@ export function SnakeEgg({ locale, onClose }: { locale: Locale; onClose: () => v
       event.preventDefault();
       event.stopPropagation();
 
-      // Répétition automatique ignorée (notamment le « A » final du code Konami,
-      // qui est aussi « gauche »).
+      // Répétition automatique ignorée (notamment la dernière flèche du code
+      // secret, encore enfoncée à l'ouverture : elle ne doit pas lancer la partie).
       if (event.repeat) {
         return;
       }

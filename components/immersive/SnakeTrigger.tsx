@@ -11,8 +11,9 @@ const SnakeEgg = dynamic(() => import("@/components/immersive/SnakeEgg").then((m
   ssr: false,
 });
 
-const KONAMI = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,a";
-const KONAMI_LENGTH = 10;
+// Code Konami raccourci : seulement les flèches (↑ ↑ ↓ ↓ ← → ← →), sans « B A ».
+const KONAMI = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright";
+const KONAMI_LENGTH = 8;
 // Les deux endroits où le ruban se plie en « P » (hero et contact final).
 const ANCHORS = '[data-ribbon-anchor="p"], [data-ribbon-anchor="contact"]';
 const TAP_COUNT = 5;

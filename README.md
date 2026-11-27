@@ -22,7 +22,7 @@ The site has an **immersive layer** — a pixel ribbon (the logo) that follows t
 | Shared | `lib/immersive/gl.ts`, `lib/immersive/scene.ts` | Non-blocking shader compilation; state shared between ribbon and backdrop. |
 | Mounting | `components/immersive/` | `useRibbon` (lazy-loads the engine after idle), `RibbonMount` (home), `RibbonAmbient` (inner pages), `BackdropMount`, `Chapter`, `MethodChapter`, `JourneyHud`. |
 | Page transitions | `components/layout/PixelCurtain.tsx` | Tiny 2D canvas of big pixels that covers the screen on internal navigation, then dissolves. |
-| Easter egg | `components/immersive/SnakeTrigger.tsx`, `SnakeEgg.tsx` | Konami code, or five quick clicks on the "P": a Snake game played with the ribbon. Loaded only when triggered. |
+| Easter egg | `components/immersive/SnakeTrigger.tsx`, `SnakeEgg.tsx` | ↑ ↑ ↓ ↓ ← → ← → on the keyboard, or five quick clicks on the "P": a Snake game played with the ribbon. Loaded only when triggered. |
 
 How the journey works: **scroll only chooses the current stop** (with hysteresis); the morph to that stop is **played over time and always completes**, so the ribbon never rests half-folded. It can reverse at any moment and chains straight to the latest target on fast scrolls. To add a chapter, add a shape in `shapes.ts`, a stop in `journey.ts`, and put `data-ribbon-zone="<id>"` / `data-ribbon-anchor="<id>"` in the page.
 
