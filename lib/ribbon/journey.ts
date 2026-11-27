@@ -7,6 +7,7 @@ import {
   shapeP,
   shapeTimeline,
   shapeWave,
+  shapeZero,
   type ShapeDef,
 } from "./shapes";
 
@@ -53,6 +54,12 @@ export type Stop = {
   steps?: number;
   /** Dérive au scroll de la page (fond des pages intérieures) : le ruban glisse et pivote. */
   drift?: number;
+  /** Joue l'intro (bande à plat qui arrive et se plie) quand cet arrêt est le premier de la page. */
+  intro?: boolean;
+  /** Balancement gauche-droite (amplitude du lacet, radians) : la forme reste lisible de face. */
+  sway?: number;
+  /** Sursauts périodiques du ruban (intensité), pour la page 404. */
+  glitch?: number;
 };
 
 export type Journey = {
@@ -91,6 +98,7 @@ export function buildJourney(k: number): Journey {
         spin: 0.5,
         turn: 0,
         energy: 1,
+        intro: true,
       },
       {
         id: "lane",
@@ -267,6 +275,29 @@ export function buildJourney(k: number): Journey {
         turn: 0,
         energy: 0.85,
         drift: 0.6,
+      },
+      {
+        // Page 404 : le ruban plié en zéro, entre les deux « 4 », se balance (sans jamais
+        // se présenter par la tranche, sinon on lirait « 4 | 4 ») et sursaute de temps en temps.
+        id: "lost",
+        chapter: "lost",
+        shape: shapeZero(k),
+        pose: (a) => ({
+          ...base,
+          x: a.x,
+          y: a.y,
+          scale: Math.min(a.h / (3.75 * k), a.w / (2.75 * k)),
+          rx: 0.12,
+          ry: 0,
+          rz: 0,
+          tilt: 0.8,
+        }),
+        spin: 0,
+        turn: 0,
+        sway: 0.8,
+        energy: 1.25,
+        intro: true,
+        glitch: 0.5,
       },
     ],
   };

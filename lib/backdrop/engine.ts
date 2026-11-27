@@ -98,7 +98,8 @@ void main() {
 type Palette = { bg: string; low: string; high: string; star: string };
 
 const DARK: Palette = { bg: "#0e0f15", low: "#27104f", high: "#5a1cc0", star: "#cfb0ff" };
-const LIGHT: Palette = { bg: "#f7f6fc", low: "#e7dbfb", high: "#cfb3f7", star: "#a35cff" };
+// Thème clair : nappes volontairement pâles, le texte gris passe par-dessus.
+const LIGHT: Palette = { bg: "#f7f6fc", low: "#eee7fc", high: "#dfd0fa", star: "#a35cff" };
 
 function rgb(hex: string): [number, number, number] {
   const value = parseInt(hex.slice(1), 16);

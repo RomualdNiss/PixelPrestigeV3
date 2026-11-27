@@ -6,6 +6,7 @@
 - [ ] Mesurer sur PageSpeed Insights après mise en ligne (les mesures Lighthouse locales sont pessimistes) et comparer au 100/100 de la version précédente.
 - [ ] Tester sur de vrais appareils : iPhone (Safari), Android milieu de gamme, Firefox, écran 4K. Points à regarder : fluidité du scroll, lisibilité du ruban sur petit écran, autonomie.
 - [ ] Relire les textes ajoutés pour le parcours dans `content/site-content.ts` (`home.journey` : noms de chapitres du HUD, étiquettes autour des formes), en FR et en EN.
+- [ ] Relire les textes de la page 404 (`app/not-found.tsx`, FR + EN) et vérifier en ligne qu'une adresse inconnue sous `/en/…` l'affiche bien en anglais.
 - [ ] Pages légales (`mentions-legales`, `politique-confidentialite`) : elles ont le nouveau fond mais gardent leur ancienne mise en page de texte.
 
 ## Contenu

@@ -33,7 +33,7 @@ export function WhyBand({ dictionary, fitItems }: WhyBandProps) {
                     <span className="pixel-label">{String(index + 1).padStart(2, "0")}</span>
                     <div>
                       <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                      <p className="mt-1.5 text-[0.95rem] leading-relaxed text-[#e6d6ff]">{item.detail}</p>
+                      <p className="mt-1.5 text-[0.95rem] leading-relaxed text-[#f4ecff]">{item.detail}</p>
                     </div>
                   </div>
                 </StaggerItem>

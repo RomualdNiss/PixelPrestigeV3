@@ -74,6 +74,21 @@ export function shapeP(k: number): ShapeDef {
   };
 }
 
+/** Zéro (page 404) : anneau fermé d'environ 2,75K × 3,75K. Même pliage que la
+ *  fenêtre. Pour que l'anneau se referme, les deux montants ont la même longueur
+ *  (`side`) et les deux traverses aussi (`span`) : 2 × side + 2 × span = 9K. */
+export function shapeZero(k: number): ShapeDef {
+  const side = Math.round(2.75 * k);
+  const span = (9 * k - 2 * side) / 2;
+
+  return {
+    folds: [corner(k, side, true, 0.004), corner(k, side + span, false, 0.006), corner(k, 2 * side + span, true, 0.008)],
+    cx: (span + k - 1) / 2,
+    cy: (side + k - 1) / 2,
+    cz: -LIFT / 2,
+  };
+}
+
 /** Fenêtre : cadre de 3,5K × 3K, ouverture de 1,5K × K (la « vitrine »). */
 export function shapeFrame(k: number): ShapeDef {
   return {

@@ -25,6 +25,8 @@ const INTRO_KEY = "pp-ribbon-intro";
 const MORPH_S = 1.2;
 /** Marge autour d'une frontière de chapitre, en hauteurs d'écran. */
 const HYSTERESIS = 0.07;
+/** Atténuation supplémentaire du ruban en retrait, en thème clair. */
+const LIGHT_FADE = 0.42;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -346,7 +348,17 @@ export function createRibbon(host: HTMLElement, onFail?: () => void): RibbonHand
 
     function poseOf(item: LiveStop): Pose {
       const pose = item.stop.pose(boxOf(item), vw, vh);
+
+      // Ruban en retrait derrière du texte : en thème clair, un violet dense sous un
+      // texte sombre ferait chuter le contraste, on l'estompe davantage.
+      if (pose.alpha < 1 && root.dataset.theme === "light") {
+        pose.alpha *= LIGHT_FADE;
+      }
       pose.yaw += item.stop.turn * clock + (localProgress(item) - 0.5) * item.stop.spin;
+
+      if (item.stop.sway) {
+        pose.yaw += Math.sin(clock * 0.9) * item.stop.sway;
+      }
 
       if (item.stop.drift) {
         // Fond des pages intérieures : le ruban remonte et pivote à mesure qu'on descend la page.
@@ -481,7 +493,7 @@ export function createRibbon(host: HTMLElement, onFail?: () => void): RibbonHand
       if (!introStarted) {
         const box = boxOf(first);
 
-        if (target > 0 || first.stop.id !== "p") {
+        if (target > 0 || !first.stop.intro) {
           introStarted = true;
           intro = 1;
           root.dataset.ribbon = "ready";
@@ -636,7 +648,10 @@ export function createRibbon(host: HTMLElement, onFail?: () => void): RibbonHand
       gl!.uniform1f(uTime, clock);
       gl!.uniform1f(uCell, pose.scale);
       gl!.uniform1f(uAlpha, pose.alpha);
-      gl!.uniform1f(uFlutter, settled ? 0 : Math.sin(Math.PI * t) * 0.6);
+      // En vol, le ruban flotte ; sur la 404, il sursaute brièvement toutes les quelques secondes.
+      const beat = clock % 3.6;
+      const glitch = settled && a.stop.glitch && intro >= 1 && beat < 0.4 ? Math.sin((Math.PI * beat) / 0.4) * a.stop.glitch : 0;
+      gl!.uniform1f(uFlutter, settled ? glitch : Math.sin(Math.PI * t) * 0.6);
       gl!.uniform3f(uPointer, pointer.wx, pointer.wy, pointer.power * pose.alpha);
       gl!.uniform3f(uHi, highlight.v0, highlight.v1, highlight.power);
 

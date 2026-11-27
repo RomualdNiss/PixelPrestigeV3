@@ -1331,13 +1331,21 @@ html[data-theme="light"] .voxel-cube[data-tone="deep"] {
 
 /* ---------- Bande violette ---------- */
 
+/* La bande est violette dans les deux thèmes : ses titres restent blancs (les
+   classes `.display-*` imposent sinon la couleur de texte du thème, sombre en clair). */
+.pp-band :is(.display-1, .display-2, .display-3) {
+  color: #fff;
+}
+
 .pp-band {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(2rem, 5.5vw, 4.75rem);
   border-radius: 6px;
-  background: linear-gradient(135deg, #4b009c 0%, #7a00e0 38%, #8c00ff 62%, #a529ff 100%);
+  /* Fin du dégradé un peu plus soutenue que le violet clair de la marque : le texte
+     clair posé dessus reste lisible (AA) jusque dans l'angle. */
+  background: linear-gradient(135deg, #4b009c 0%, #7a00e0 38%, #8c00ff 62%, #9410f2 100%);
   color: #fff;
   box-shadow: 6px 6px 0 0 rgba(55, 0, 120, 0.55);
 }

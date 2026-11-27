@@ -429,3 +429,108 @@ select.pg-input {
 .pp-cta--light .pp-cta__fill {
   background: #f1e4ff;
 }
+
+/* ---------- Page 404 (app/not-found.tsx) ---------- */
+
+/* Deux langues dans le HTML : `data-nf-lang` (posé avant affichage) choisit. */
+.nf .nf-only-en,
+html[data-nf-lang="en"] .nf .nf-only-fr {
+  display: none;
+}
+html[data-nf-lang="en"] .nf a.nf-only-en {
+  display: inline-block;
+}
+html[data-nf-lang="en"] .nf .nf__copy.nf-only-en {
+  display: flex;
+}
+
+.nf__header {
+  position: relative;
+  z-index: 10;
+  padding-block: 1.25rem;
+}
+.nf__logo {
+  width: 140px;
+  height: auto;
+}
+.nf__main {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  padding-block: 1rem 4rem;
+  text-align: center;
+}
+.nf__digits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 3vw, 2.5rem);
+  font-size: clamp(6.5rem, 24vw, 17rem);
+  line-height: 0.8;
+  color: color-mix(in srgb, var(--brand) 78%, var(--text));
+  text-shadow: 0.045em 0.045em 0 color-mix(in srgb, var(--brand-2) 55%, transparent);
+}
+/* Emplacement du zéro : même gabarit qu'un chiffre, le ruban vient s'y plier. */
+.nf__zero {
+  position: relative;
+  top: 0.075em;
+  display: grid;
+  width: 0.54em;
+  height: 0.74em;
+  place-items: center;
+}
+.nf__zero i {
+  font-style: normal;
+}
+html[data-immersive] .nf__zero i {
+  visibility: hidden;
+}
+.nf__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 40rem;
+}
+.nf__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.nf__kicker i {
+  width: 8px;
+  height: 8px;
+  background: var(--brand);
+  animation: im-blink 1s steps(2, end) infinite;
+}
+.nf__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+.nf__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* Thème clair : le violet clair de la marque manque de contraste en petit corps ;
+   on passe sur le violet profond pour les liens et numéros. */
+html[data-theme="light"] .pg-card__more,
+html[data-theme="light"] .pg-heading__num,
+html[data-theme="light"] .pg-card__num,
+html[data-theme="light"] .pg-hero__eyebrow b {
+  color: var(--brand-2);
+}

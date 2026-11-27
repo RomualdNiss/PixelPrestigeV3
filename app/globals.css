@@ -74,7 +74,8 @@ html[data-theme="light"] {
   --surface-subtle: rgba(15, 18, 24, 0.04);
   --surface-hover: rgba(15, 18, 24, 0.08);
   --text: #0f1218;
-  --text-muted: #5c6472;
+  /* Assez soutenu pour rester lisible (AA) sur le fond animé et le ruban en retrait. */
+  --text-muted: #434a58;
   --border-soft: rgba(15, 18, 24, 0.08);
   --border: rgba(15, 18, 24, 0.12);
   --border-strong: rgba(15, 18, 24, 0.18);
