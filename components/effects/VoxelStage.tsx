@@ -22,6 +22,11 @@ export function VoxelStage({ children, className, maxTilt = 9 }: VoxelStageProps
   useEffect(() => {
     const root = ref.current;
 
+    // Mode immersif : le P CSS est masqué (le ruban WebGL prend le relais).
+    if (document.documentElement.dataset.immersive) {
+      return;
+    }
+
     if (!root || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
       return;
     }

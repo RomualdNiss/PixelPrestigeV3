@@ -54,6 +54,8 @@ export default async function LocaleHomePage({ params }: PageProps) {
       <HomeHero locale={locale} dictionary={dictionary} />
       <LogosStrip title={home.logosTitle} logos={clientLogos} />
       <StatementSection statement={home.statement} />
+      {/* Couloir où le ruban déplié ondule (hauteur nulle hors mode immersif). */}
+      <div aria-hidden className="im-lane" data-ribbon-anchor="lane" />
       <ServicePillars locale={locale} dictionary={dictionary} services={services} />
       <ProcessStory title={home.processTitle} lead={home.processLead} steps={process} monitor={home.processMonitor} />
       <WhyBand dictionary={dictionary} fitItems={fitItems} />

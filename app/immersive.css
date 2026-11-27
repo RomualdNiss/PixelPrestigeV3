@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Mode immersif — « Le Ruban » (préfixe im-).
+   Actif seulement quand <html data-immersive> est posé avant affichage
+   (lib/ribbon/detect.ts) : WebGL2, pas de reduced-motion. Sinon rien ne change.
+   ========================================================================== */
+
+/* Hôte du canvas : couche fixe au-dessus du contenu (main z-10), sous le header (z-95). */
+.ribbon-host {
+  display: none;
+}
+html[data-immersive] .ribbon-host {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.ribbon-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Le ruban WebGL remplace le P voxel CSS (les libellés HUD restent). */
+html[data-immersive] .pp-hero .voxel-tilt,
+html[data-immersive] .pp-hero .voxel-shadow {
+  display: none;
+}
+
+/* Ligne d'allumage sous le P : « pliage… » puis « OK », puis elle s'efface. */
+.pp-hero__visual {
+  position: relative;
+}
+.im-boot {
+  display: none;
+}
+html[data-immersive] .im-boot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--text-muted);
+  opacity: 0;
+}
+html[data-immersive] .im-boot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--brand);
+}
+html[data-ribbon="folding"] .im-boot {
+  opacity: 1;
+}
+html[data-ribbon="folding"] .im-boot::before {
+  animation: im-blink 0.5s steps(2, end) infinite;
+}
+html[data-ribbon="folding"] .im-boot::after {
+  content: attr(data-folding) "…";
+}
+html[data-ribbon="ready"] .im-boot {
+  animation: im-boot-out 2.6s steps(6, end) both;
+}
+html[data-ribbon="ready"] .im-boot::before {
+  background: var(--accent);
+}
+html[data-ribbon="ready"] .im-boot::after {
+  content: attr(data-ready);
+}
+@keyframes im-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes im-boot-out {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Couloir du ruban déplié, entre le manifeste et les services. */
+.im-lane {
+  height: 0;
+}
+html[data-immersive] .im-lane {
+  height: clamp(150px, 30vh, 300px);
+}

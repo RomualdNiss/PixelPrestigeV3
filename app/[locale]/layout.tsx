@@ -51,6 +51,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <main className="relative z-10 flex-1">
         <PageTransition>{children}</PageTransition>
       </main>
+      {/* Hôte du canvas WebGL du ruban (home) : vide et sans coût ailleurs. */}
+      <div id="ribbon-host" aria-hidden className="ribbon-host" />
       <SiteFooter locale={locale} dictionary={dictionary} />
       <DeferredExtras locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }} />

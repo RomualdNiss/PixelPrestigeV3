@@ -9,6 +9,7 @@ import { ScrambleText } from "@/components/effects/ScrambleText";
 import { VoxelP } from "@/components/effects/VoxelP";
 import { VoxelStage } from "@/components/effects/VoxelStage";
 import { PixelCta } from "@/components/ui/PixelCta";
+import { RibbonMount } from "@/components/immersive/RibbonMount";
 
 type HomeHeroProps = {
   locale: Locale;
@@ -21,6 +22,10 @@ type HomeHeroProps = {
 // Survoler une puce service allume le groupe de cubes correspondant (CSS :has).
 export function HomeHero({ locale, dictionary }: HomeHeroProps) {
   const { hero, heroChips, heroStatus, voxelLabels } = dictionary.home;
+  const boot =
+    locale === "fr"
+      ? { folding: "Pliage du ruban", ready: "Ruban plié — OK" }
+      : { folding: "Folding the ribbon", ready: "Ribbon folded — OK" };
 
   return (
     <section className="pp-hero">
@@ -70,10 +75,14 @@ export function HomeHero({ locale, dictionary }: HomeHeroProps) {
             </ul>
           </div>
 
-          <div className="pp-hero__visual">
+          {/* En mode immersif, le P voxel CSS est remplacé par le ruban WebGL, accroché
+              à ce bloc ; sans WebGL ou sous reduced-motion, le P CSS reste affiché. */}
+          <div className="pp-hero__visual" data-ribbon-anchor="p">
             <VoxelStage className="pp-hero__stage">
               <VoxelP labels={voxelLabels} />
             </VoxelStage>
+            <p aria-hidden className="im-boot pixel-label" data-folding={boot.folding} data-ready={boot.ready} />
+            <RibbonMount />
           </div>
         </div>
 

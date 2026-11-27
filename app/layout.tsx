@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Manrope, Space_Grotesk, Silkscreen } from "next/font/google";
 import "./globals.css";
 import "./landing.css";
+import "./immersive.css";
 import { isLocale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import { THEME_META_ID, themeInitScript } from "@/lib/theme";
+import { immersiveInitScript } from "@/lib/ribbon/detect";
 
 const defaultSocialImage = "/assets/img/og-default.png";
 const defaultKeywords = [
@@ -92,6 +94,7 @@ export default async function RootLayout({
       <head>
         <meta id={THEME_META_ID} name="theme-color" content="#0e0f15" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: immersiveInitScript }} />
       </head>
       <body className={`${displayFont.variable} ${bodyFont.variable} ${pixelFont.variable} text-text antialiased`}>
         {children}
