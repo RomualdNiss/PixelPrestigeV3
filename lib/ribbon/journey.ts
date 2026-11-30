@@ -172,12 +172,12 @@ export function buildJourney(k: number): Journey {
           ...base,
           x: a.x,
           y: a.y,
-          scale: fit(a, 4.2, 4.2),
+          scale: fit(a, 3.4, 3.4),
           rx: 0.08,
           ry: -0.16,
-          // Quart de tour : la tête a une branche horizontale et une verticale, la
-          // tige descend en diagonale (l'icône « ↗ » classique).
-          rz: -Math.PI / 2,
+          // Demi-tour : la pointe passe en haut à droite, avec une branche horizontale
+          // et une verticale ; la tige descend en diagonale (l'icône « ↗ » classique).
+          rz: Math.PI,
           tilt: 0.6,
         }),
         spin: 0.35,

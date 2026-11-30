@@ -127,41 +127,43 @@ export function shapeBars(k: number): ShapeDef {
   return { folds, cx: mid, cy: (3 * top + 2 * gap) / 2, cz: heights[2] / 2 };
 }
 
-/** Flèche « ↗ » : une tête en chevron (deux branches à angle droit, pointe carrée)
- *  et une tige sur la bissectrice. Pliage, le long de la bande :
- *   1. première branche, jusqu'au bout du carré de la pointe ;
- *   2. repli sur ce carré (la pointe reste pleine : un simple pli à 45° la couperait
- *      en biseau, et le départ de la tige dépasserait du biseau) ;
- *   3. pli à 45° : seconde branche, puis demi-tour et retour jusqu'à la pointe ;
- *   4. pli à 22,5° : la tige part en diagonale, derrière la tête.
+/** Flèche « ↗ » bicolore : tête en chevron (deux branches à angle droit, pointe
+ *  carrée) dans le violet clair, tige et coin de la pointe dans le violet profond.
+ *  Pliage, le long de la bande :
+ *   1. la bande part du bord de la pointe, traverse le carré de la pointe et longe
+ *      la première branche (face profonde : elle restera dessous) ;
+ *   2. demi-tour au bout : elle revient par-dessus, face claire visible, jusqu'au
+ *      centre de la pointe ;
+ *   3. pli à 45° : seconde branche (dessous), demi-tour, retour par-dessus (face claire) ;
+ *   4. pli à 22,5° au centre de la pointe : la tige part en diagonale, derrière tout.
  *
- *  Tout est symétrique par rapport à l'axe de la tige (vérifié par calcul) : les deux
- *  branches ont la même longueur `arm`, comptée depuis le centre du carré de la pointe.
- *  Dans le repère de la bande la flèche pointe vers le haut à gauche ; la pose la fait
- *  tourner d'un quart de tour (branches horizontale et verticale). */
+ *  Le pli à 45° coupe la couche claire en biseau ; le coin de la pointe laisse donc
+ *  voir la première couche, profonde, comme un revers d'origami. Tout est symétrique
+ *  par rapport à l'axe de la tige (vérifié par calcul). Les demi-tours tombent entre
+ *  deux rangées de tuiles (`arm` entier). Dans le repère de la bande la flèche pointe
+ *  vers le bas à gauche ; la pose la retourne d'un demi-tour. */
 export function shapeArrow(k: number): ShapeDef {
   const mid = (k - 1) / 2;
-  // Demi-entier : le carré de la pointe tombe pile sur la grille des tuiles.
-  const arm = Math.round(1.25 * k) + 0.5;
-  const shaft = 9 * k - 3 * arm - k;
+  const arm = Math.round(1.375 * k);
+  const shaft = 9 * k - mid - 4 * arm;
   const c = Math.cos(Math.PI / 8);
   const s = Math.sin(Math.PI / 8);
   const reach = (shaft + 0.3 * k) * S;
 
   return {
     folds: [
-      // Repli sur le carré de la pointe.
-      { x: mid, y: arm + k / 2, ex: 1, ey: 0, len: 0, angle: -Math.PI, lift: -LIFT },
-      // Angle droit entre les deux branches (caché derrière le carré).
-      { x: 0, y: arm + k / 2 + 0.5, ex: S, ey: S, len: 0, angle: Math.PI, lift: LIFT, breath: 0.004 },
-      // Bout de la seconde branche : demi-tour, la bande repasse derrière elle-même.
-      { x: mid, y: 2 * arm + k, ex: 1, ey: 0, len: 0, angle: -Math.PI, lift: -LIFT },
-      // Retour à la pointe : départ de la tige, derrière la tête.
-      { x: mid, y: 3 * arm + k, ex: c, ey: s, len: 0, angle: Math.PI, lift: LIFT, breath: 0.005 },
+      // Bout de la première branche : retour par-dessus.
+      { x: mid, y: mid + arm, ex: 1, ey: 0, len: 0, angle: Math.PI, lift: LIFT },
+      // Centre de la pointe : angle droit vers la seconde branche, deux couches plus bas.
+      { x: 0, y: 2 * arm, ex: S, ey: S, len: 0, angle: Math.PI, lift: 3 * LIFT, breath: 0.004 },
+      // Bout de la seconde branche : retour par-dessus.
+      { x: mid, y: mid + 3 * arm, ex: 1, ey: 0, len: 0, angle: Math.PI, lift: LIFT },
+      // Retour au centre de la pointe : départ de la tige, tout au fond.
+      { x: mid, y: mid + 4 * arm, ex: c, ey: -s, len: 0, angle: Math.PI, lift: 2 * LIFT, breath: 0.005 },
     ],
     cx: (mid + reach) / 2,
-    cy: (2 * arm + mid - reach) / 2,
-    cz: -2 * LIFT,
+    cy: (mid + reach) / 2,
+    cz: -LIFT,
   };
 }
 
