@@ -1,5 +1,6 @@
 import { buildProgram } from "@/lib/immersive/gl";
 import { isPaused, PAUSE_EVENT, sceneState } from "@/lib/immersive/scene";
+import { PROBE_CONTEXT } from "@/lib/ribbon/detect";
 
 // Fond « aurore en trame de pixels » : un canvas WebGL2 TRÈS basse résolution
 // (un pixel du canvas = 3 à 4 pixels d'écran), agrandi en pixels nets par le CSS.
@@ -108,8 +109,11 @@ function rgb(hex: string): [number, number, number] {
 
 export function createBackdrop(host: HTMLElement): BackdropHandle | null {
   const root = document.documentElement;
-  const canvas = document.createElement("canvas");
-  const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
+  // Le canvas qui a servi au test d'accélération (lib/ribbon/detect.ts) est repris
+  // tel quel : son contexte existe déjà, on n'en crée pas un second.
+  const canvas = window.__ppCanvas ?? document.createElement("canvas");
+  delete window.__ppCanvas;
+  const gl = canvas.getContext("webgl2", PROBE_CONTEXT);
 
   if (!gl) {
     return null;

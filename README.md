@@ -16,7 +16,7 @@ The site has an **immersive layer** — a pixel ribbon (the logo) that follows t
 
 | Part | Where | What it does |
 |---|---|---|
-| Detection | `lib/ribbon/detect.ts` | Inline script run before first paint: sets `<html data-immersive>` when WebGL2 is available, motion is not reduced and data-saver is off. `?immersive=0` forces the fallback. |
+| Detection | `lib/ribbon/detect.ts` | Inline script run before first paint: sets `<html data-immersive>` when **hardware-accelerated** WebGL2 is available (`failIfMajorPerformanceCaveat`), motion is not reduced and data-saver is off. Without a usable GPU (VMs, remote desktops, lab tools such as PageSpeed) WebGL would run on the CPU and block the page for seconds, so those get the CSS version. The result is cached for the session and the probe canvas is reused by the backdrop. `?immersive=0` forces the fallback. |
 | Ribbon | `lib/ribbon/` | One instanced draw call. The ribbon is a strip of tiles; shapes are lists of **folds** applied in the vertex shader (`shapes.ts`, `shaders.ts`). `journey.ts` lists the stops (shape + pose per chapter); `engine.ts` runs the journey. |
 | Backdrop | `lib/backdrop/engine.ts` | Very low-resolution canvas (1 canvas pixel = 3–4 screen pixels), ordered dithering, on every page. |
 | Shared | `lib/immersive/gl.ts`, `lib/immersive/scene.ts` | Non-blocking shader compilation; state shared between ribbon and backdrop. |

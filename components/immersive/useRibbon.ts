@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { rememberNoGl } from "@/lib/ribbon/detect";
 
 // Démarre le ruban WebGL (lib/ribbon) dans `#ribbon-host` (layout) tant que
 // `enabled` est vrai. Le moteur est importé à part, une fois le navigateur
@@ -21,6 +22,7 @@ export function useRibbon(enabled: boolean) {
 
     const fallback = () => {
       delete root.dataset.immersive;
+      rememberNoGl();
     };
 
     const boot = () => {

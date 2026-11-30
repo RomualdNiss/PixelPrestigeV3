@@ -151,6 +151,8 @@ export function createRibbon(host: HTMLElement, onFail?: () => void): RibbonHand
     stencil: false,
     premultipliedAlpha: true,
     powerPreference: "default",
+    // Pas de rendu logiciel : sans carte graphique le ruban bloquerait la page.
+    failIfMajorPerformanceCaveat: true,
   });
 
   if (!gl) {
