@@ -10,7 +10,7 @@ const frPosts: BlogPost[] = [
     slug: "erreurs-site-web-visiteurs",
     title: "7 erreurs qui font fuir les visiteurs de votre site",
     description:
-      "Un site peut être joli et ne rien rapporter. Voici les sept erreurs les plus courantes qui font partir les visiteurs avant qu'ils vous contactent, et comment les corriger.",
+      "Un site peut être joli et ne rien rapporter. Voici sept erreurs courantes qui font partir les visiteurs avant qu'ils vous contactent, et comment les corriger.",
     date: "2026-11-27",
     readingMinutes: 6,
     keywords: [
@@ -107,7 +107,7 @@ const frPosts: BlogPost[] = [
     slug: "preparer-projet-web-agence",
     title: "Projet de site web : que préparer avant de contacter une agence ?",
     description:
-      "Objectifs, contenus, exemples, budget, délais : quelques éléments préparés à l'avance suffisent pour obtenir un devis juste et un projet qui avance sans mauvaise surprise.",
+      "Objectifs, contenus, exemples, budget, délais : quelques éléments préparés à l'avance suffisent pour obtenir un devis juste et un projet sans mauvaise surprise.",
     date: "2026-11-24",
     readingMinutes: 6,
     keywords: [
@@ -620,7 +620,7 @@ const enPosts: BlogPost[] = [
     slug: "preparer-projet-web-agence",
     title: "Website project: what to prepare before contacting an agency",
     description:
-      "Goals, content, examples, budget, deadlines: a few things prepared in advance are enough to get an accurate quote and a project that moves forward without unpleasant surprises.",
+      "Goals, content, examples, budget, deadlines: a few things prepared in advance are enough to get an accurate quote and a project without unpleasant surprises.",
     date: "2026-11-24",
     readingMinutes: 6,
     keywords: [

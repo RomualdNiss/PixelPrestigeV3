@@ -8,7 +8,8 @@ export const dynamic = "force-static";
 const pages = [
   "",
   "/services",
-  "/realisations",
+  // « /realisations » est volontairement absente : la page n'affiche encore que des
+  // études de cas d'exemple, elle est masquée du menu et marquée noindex.
   "/process",
   "/a-propos",
   "/blog",

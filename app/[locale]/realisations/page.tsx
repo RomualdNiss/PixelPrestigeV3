@@ -19,12 +19,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const locale = await resolveLocale(params);
   const { dictionary } = getLocaleContent(locale);
 
-  return buildMetadata({
-    locale,
-    title: dictionary.casesPage.title,
-    description: dictionary.casesPage.lead,
-    path: `/${locale}/realisations`,
-  });
+  return {
+    ...buildMetadata({
+      locale,
+      title: dictionary.casesPage.title,
+      description: dictionary.casesPage.lead,
+      path: `/${locale}/realisations`,
+    }),
+    // Études de cas d'exemple (fictives) : la page est masquée du menu et ne doit pas
+    // être indexée tant que de vraies réalisations ne les remplacent pas.
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function CasesPage({ params }: PageProps) {
