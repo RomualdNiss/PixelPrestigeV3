@@ -172,7 +172,7 @@ export function buildJourney(k: number): Journey {
           ...base,
           x: a.x,
           y: a.y,
-          scale: fit(a, 3.75, 3.75),
+          scale: fit(a, 4.2, 4.2),
           rx: 0.08,
           ry: -0.16,
           // Quart de tour : la tête a une branche horizontale et une verticale, la

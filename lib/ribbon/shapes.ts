@@ -127,36 +127,41 @@ export function shapeBars(k: number): ShapeDef {
   return { folds, cx: mid, cy: (3 * top + 2 * gap) / 2, cz: heights[2] / 2 };
 }
 
-/** Flèche « ↗ » : une tête en chevron (deux branches à angle droit) et une tige
- *  sur la bissectrice. La bande forme la première branche, tourne à la pointe (même
- *  pli à 45° que les angles du P, d'où le pan coupé), forme la seconde branche,
- *  revient sur elle-même jusqu'à la pointe, puis part en tige par un pli à 22,5°.
+/** Flèche « ↗ » : une tête en chevron (deux branches à angle droit, pointe carrée)
+ *  et une tige sur la bissectrice. Pliage, le long de la bande :
+ *   1. première branche, jusqu'au bout du carré de la pointe ;
+ *   2. repli sur ce carré (la pointe reste pleine : un simple pli à 45° la couperait
+ *      en biseau, et le départ de la tige dépasserait du biseau) ;
+ *   3. pli à 45° : seconde branche, puis demi-tour et retour jusqu'à la pointe ;
+ *   4. pli à 22,5° : la tige part en diagonale, derrière la tête.
  *
- *  Tout est symétrique par rapport à l'axe de la tige : les deux branches ont la
- *  même longueur `arm` (mesurée sur l'axe de la bande) et les plis 2 et 3 passent
- *  par cet axe. Dans le repère de la bande la flèche pointe vers le haut à gauche ;
- *  la pose la fait tourner d'un quart de tour (branches horizontale et verticale). */
+ *  Tout est symétrique par rapport à l'axe de la tige (vérifié par calcul) : les deux
+ *  branches ont la même longueur `arm`, comptée depuis le centre du carré de la pointe.
+ *  Dans le repère de la bande la flèche pointe vers le haut à gauche ; la pose la fait
+ *  tourner d'un quart de tour (branches horizontale et verticale). */
 export function shapeArrow(k: number): ShapeDef {
   const mid = (k - 1) / 2;
-  // Demi-entier : le coin tombe pile sur la grille des tuiles.
-  const arm = Math.round(1.75 * k) + 0.5;
-  const shaft = 9 * k - 3 * arm;
+  // Demi-entier : le carré de la pointe tombe pile sur la grille des tuiles.
+  const arm = Math.round(1.25 * k) + 0.5;
+  const shaft = 9 * k - 3 * arm - k;
   const c = Math.cos(Math.PI / 8);
   const s = Math.sin(Math.PI / 8);
-  const reach = (shaft + k / 2) * S;
+  const reach = (shaft + 0.3 * k) * S;
 
   return {
     folds: [
-      // Pointe : angle droit entre les deux branches.
-      { x: 0, y: arm - mid, ex: S, ey: S, len: 0, angle: -Math.PI, lift: -LIFT, breath: 0.004 },
+      // Repli sur le carré de la pointe.
+      { x: mid, y: arm + k / 2, ex: 1, ey: 0, len: 0, angle: -Math.PI, lift: -LIFT },
+      // Angle droit entre les deux branches (caché derrière le carré).
+      { x: 0, y: arm + k / 2 + 0.5, ex: S, ey: S, len: 0, angle: Math.PI, lift: LIFT, breath: 0.004 },
       // Bout de la seconde branche : demi-tour, la bande repasse derrière elle-même.
-      { x: mid, y: 2 * arm, ex: 1, ey: 0, len: 0, angle: Math.PI, lift: LIFT },
+      { x: mid, y: 2 * arm + k, ex: 1, ey: 0, len: 0, angle: -Math.PI, lift: -LIFT },
       // Retour à la pointe : départ de la tige, derrière la tête.
-      { x: mid, y: 3 * arm, ex: c, ey: -s, len: 0, angle: -Math.PI, lift: -LIFT, breath: 0.005 },
+      { x: mid, y: 3 * arm + k, ex: c, ey: s, len: 0, angle: Math.PI, lift: LIFT, breath: 0.005 },
     ],
-    cx: (mid + reach - 0.5) / 2,
-    cy: (arm + k / 2 - 0.5 + arm - reach) / 2,
-    cz: -1.5 * LIFT,
+    cx: (mid + reach) / 2,
+    cy: (2 * arm + mid - reach) / 2,
+    cz: -2 * LIFT,
   };
 }
 
