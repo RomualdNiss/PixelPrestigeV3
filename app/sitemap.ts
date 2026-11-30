@@ -20,7 +20,7 @@ const pages = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = locales.flatMap((locale) =>
     pages.map((page) => ({
-      url: `${siteConfig.url}/${locale}${page}`,
+      url: `${siteConfig.url}/${locale}${page}/`,
       changeFrequency: page === "" || page === "/blog" ? "weekly" : "monthly",
       priority: page === "" ? 1 : 0.7,
       lastModified: new Date(),
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogEntries: MetadataRoute.Sitemap = locales.flatMap((locale) =>
     getBlogPosts(locale).map((post) => ({
-      url: `${siteConfig.url}/${locale}/blog/${post.slug}`,
+      url: `${siteConfig.url}/${locale}/blog/${post.slug}/`,
       changeFrequency: "monthly",
       priority: 0.6,
       lastModified: new Date(`${post.date}T00:00:00Z`),

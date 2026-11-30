@@ -37,6 +37,12 @@ AddType application/manifest+json .webmanifest
 # La racine redirige vers la version française (app/page.tsx reste en secours).
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Forcer HTTPS et le domaine sans www, en une seule redirection.
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://pixelprestige.fr/$1 [R=301,L]
+
   RewriteRule ^$ /fr/ [R=301,L]
 </IfModule>
 
