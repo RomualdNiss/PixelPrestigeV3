@@ -102,7 +102,8 @@ html[data-theme="light"] {
   gap: 0.65rem;
   font-size: 0.66rem;
   letter-spacing: 0.1em;
-  color: var(--brand);
+  /* Violet éclairci : le petit corps doit rester lisible sur les nappes du fond. */
+  color: color-mix(in srgb, var(--brand) 72%, #fff);
 }
 .pp-eyebrow::before {
   content: "";
@@ -115,7 +116,7 @@ html[data-theme="light"] {
   color: #fff;
 }
 html[data-theme="light"] .pp-eyebrow:not(.pp-eyebrow--light) {
-  color: #8c00ff;
+  color: #6a00c9;
 }
 
 .pp-btn-lg {

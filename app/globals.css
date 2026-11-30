@@ -178,18 +178,103 @@ body {
   line-height: 1.6;
 }
 
-/* Ambiance de fond (cf. AmbientBackdrop.tsx) : une seule couche fixe, sans filter.
+/* Ambiance de fond (cf. AmbientBackdrop.tsx), 100 % CSS, statique.
+   C'est le fond de secours de l'aurore WebGL (lib/backdrop/engine.ts) : affiché sans
+   accélération graphique, sous animations réduites, et le temps que l'aurore
+   apparaisse (elle se pose par-dessus en fondu). Même langage : nappes violettes
+   rendues en carrés de 4 px (trame), semis de pixels. Mêmes couleurs que l'aurore.
    z-index -1 dans le wrapper `isolate` du layout : au-dessus du fond de <html>,
-   sous le contenu. */
+   sous le contenu. Aucun filter. */
+:root {
+  --aurora-low: #27104f;
+  --aurora-high: #5a1cc0;
+  --aurora-star: #cfb0ff;
+}
+html[data-theme="light"] {
+  --aurora-low: #eee7fc;
+  --aurora-high: #dfd0fa;
+  /* Plus pâle qu'en sombre : un pixel-étoile sous un texte gris ne doit pas gêner la lecture. */
+  --aurora-star: #c4a3fa;
+}
 .ambient-backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(60rem 40rem at 10% -8%, var(--ambient-a), transparent 62%),
-    radial-gradient(52rem 38rem at 96% 72%, var(--ambient-b), transparent 60%),
-    radial-gradient(var(--ambient-dot) 0.5px, transparent 0.7px) 0 0 / 4px 4px;
+    /* Semis de pixels, positions tirées au hasard une fois pour toutes. */
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 1.0% 91.2% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 21.6% 72.5% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 33.3% 74.7% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 54.2% 68.1% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 81.0% 24.7% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 70.4% 69.4% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 68.0% 46.9% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 80.1% 13.0% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 91.5% 68.5% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 57.6% 90.4% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 37.5% 33.9% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 33.6% 16.0% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 43.0% 29.9% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 55.6% 72.5% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 6.7% 27.8% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 50.9% 42.3% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 90.1% 6.4% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 34.7% 66.1% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 51.5% 17.2% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 28.8% 36.7% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 33.6% 53.1% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 23.9% 89.8% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 85.6% 63.2% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 51.6% 50.5% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 93.1% 39.9% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 25.6% 58.5% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 33.4% 39.4% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 87.0% 11.9% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 8.6% 40.9% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 8.6% 98.6% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 63.0% 15.1% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 59.1% 14.5% / 4px 4px no-repeat,
+    radial-gradient(circle, var(--aurora-star) 0 1.6px, transparent 2px) 87.7% 88.3% / 4px 4px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--aurora-star) 45%, transparent) 0 1.6px, transparent 2px) 90.0% 75.6% / 4px 4px no-repeat,
+    /* Lueur douce sous les nappes. */
+    radial-gradient(60rem 42rem at 80% 16%, color-mix(in srgb, var(--aurora-low) 70%, transparent), transparent 70%),
+    radial-gradient(52rem 38rem at 6% 86%, color-mix(in srgb, var(--aurora-low) 55%, transparent), transparent 70%);
+}
+.ambient-backdrop::before,
+.ambient-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* Nappes : damier de carrés de 4 px, qui s'estompe vers les bords de chaque nappe.
+   Plusieurs ellipses superposées donnent des contours irréguliers. La nappe du bas à
+   gauche reste discrète : le texte, aligné à gauche, passe dessus en défilant. */
+.ambient-backdrop::before {
+  background: repeating-conic-gradient(var(--aurora-low) 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+  -webkit-mask-image:
+    radial-gradient(34rem 24rem at 78% 16%, #000 15%, transparent 72%),
+    radial-gradient(24rem 17rem at 94% 42%, rgba(0, 0, 0, 0.7) 5%, transparent 70%),
+    radial-gradient(22rem 14rem at 60% 6%, rgba(0, 0, 0, 0.55) 0, transparent 70%),
+    radial-gradient(30rem 21rem at 4% 92%, rgba(0, 0, 0, 0.5) 0, transparent 72%),
+    radial-gradient(20rem 13rem at 30% 100%, rgba(0, 0, 0, 0.35) 0, transparent 70%);
+  mask-image:
+    radial-gradient(34rem 24rem at 78% 16%, #000 15%, transparent 72%),
+    radial-gradient(24rem 17rem at 94% 42%, rgba(0, 0, 0, 0.7) 5%, transparent 70%),
+    radial-gradient(22rem 14rem at 60% 6%, rgba(0, 0, 0, 0.55) 0, transparent 70%),
+    radial-gradient(30rem 21rem at 4% 92%, rgba(0, 0, 0, 0.5) 0, transparent 72%),
+    radial-gradient(20rem 13rem at 30% 100%, rgba(0, 0, 0, 0.35) 0, transparent 70%);
+}
+/* Cœur des nappes : un carré sur quatre plus clair, dans les cases laissées libres. */
+.ambient-backdrop::after {
+  background: conic-gradient(var(--aurora-high) 0 25%, transparent 0) 4px 0 / 8px 8px;
+  -webkit-mask-image:
+    radial-gradient(17rem 11rem at 80% 14%, #000 5%, transparent 70%),
+    radial-gradient(11rem 8rem at 90% 34%, rgba(0, 0, 0, 0.6) 0, transparent 70%);
+  mask-image:
+    radial-gradient(17rem 11rem at 80% 14%, #000 5%, transparent 70%),
+    radial-gradient(11rem 8rem at 90% 34%, rgba(0, 0, 0, 0.6) 0, transparent 70%);
 }
 
 h1,

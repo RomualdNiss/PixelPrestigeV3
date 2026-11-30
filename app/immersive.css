@@ -51,13 +51,14 @@ html[data-immersive] .pp-footer {
 
 /* ---------- Hero : plus de fond propre, l'aurore et le ruban font le décor ---------- */
 
-html[data-immersive] .pp-hero__field {
+/* Dans tous les modes : le fond (aurore WebGL, ou trame CSS de secours) fait le décor. */
+.pp-hero__field {
   background: none;
   border-bottom-color: transparent;
 }
-html[data-immersive] .pp-hero__field > .pp-grid,
-html[data-immersive] .pp-hero__field > .pp-halo,
-html[data-immersive] .pp-hero__dither {
+.pp-hero__field > .pp-grid,
+.pp-hero__field > .pp-halo,
+.pp-hero__dither {
   display: none;
 }
 /* Le ruban WebGL remplace le P voxel CSS (les libellés HUD restent). */
@@ -518,13 +519,13 @@ html[data-immersive] .pp-final__stage {
 html[data-immersive] .pp-final__icon {
   display: none;
 }
-html[data-immersive] .pp-final__card {
+.pp-final__card {
   overflow: visible;
   border-color: transparent;
   background: none;
 }
-html[data-immersive] .pp-final__card > .pp-grid,
-html[data-immersive] .pp-final__card > .pp-halo {
+.pp-final__card > .pp-grid,
+.pp-final__card > .pp-halo {
   display: none;
 }
 /* Le P « tamponne » : le bouton s'enfonce puis remonte (data-press posé par le moteur). */
