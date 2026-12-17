@@ -24,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteConfig.url}/${locale}${page}/`,
       changeFrequency: page === "" || page === "/blog" ? "weekly" : "monthly",
       priority: page === "" ? 1 : 0.7,
-      lastModified: new Date(),
     })),
   );
 

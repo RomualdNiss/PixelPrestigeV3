@@ -39,6 +39,8 @@ Layering: backdrop (`z-index: -1`) < ribbon (`1`) < content (`main`, `10`) < hea
 - CSS animations: only `transform` / `opacity`, no `filter: blur()`, a single `backdrop-filter` (the header); looping animations pause offscreen.
 - Raster sources live in `assets/img-src/` and are converted to WebP into `public/` by `scripts/optimize-images.mjs` at build time.
 - `public/.htaccess` sets compression, cache headers and MIME types on Hostinger.
+- `public/.htaccess` also redirects legacy unprefixed page URLs to their French equivalents.
+- [SEO_BASELINE.md](SEO_BASELINE.md) records the Search Console baseline and the next checks.
 
 ## Local setup
 
