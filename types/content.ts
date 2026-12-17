@@ -68,6 +68,7 @@ export type ArticleBlock =
   | { type: "heading"; text: string } // rendu en <h2>
   | { type: "subheading"; text: string } // rendu en <h3>
   | { type: "list"; items: string[] }
+  | { type: "link"; text: string; href: string }
   | { type: "quote"; text: string };
 
 export type BlogPost = {

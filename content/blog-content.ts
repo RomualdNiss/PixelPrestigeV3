@@ -7,6 +7,169 @@ import type { BlogPost } from "@/types/content";
 
 const frPosts: BlogPost[] = [
   {
+    slug: "application-web-pwa-ou-application-mobile",
+    title: "Application web, PWA ou application mobile : que choisir ?",
+    description:
+      "Application web, PWA ou application sur l'App Store et Google Play : comparez leurs usages, leurs limites et leurs coûts de suivi pour choisir selon votre projet.",
+    date: "2026-12-17",
+    readingMinutes: 7,
+    keywords: [
+      "application web ou application mobile",
+      "PWA ou application native",
+      "différence PWA application mobile",
+      "créer une application pour son entreprise",
+    ],
+    body: [
+      {
+        type: "paragraph",
+        text: "Vous voulez créer un espace client, un outil métier ou un nouveau service sur téléphone. Faut-il une application web, une PWA que l'on ajoute à l'écran d'accueil, ou une application disponible sur l'App Store et Google Play ? La réponse dépend surtout de la manière dont vos utilisateurs découvriront et utiliseront le service. Voici les différences utiles pour décider, sans choisir une technologie avant d'avoir défini le besoin.",
+      },
+      {
+        type: "heading",
+        text: "La réponse courte : partez des usages, pas du format",
+      },
+      {
+        type: "list",
+        items: [
+          "Application web : adaptée à un outil accessible par lien, utilisé dans un navigateur sur ordinateur et mobile, comme un tableau de bord ou un espace client.",
+          "PWA : une application web conçue pour être installable et offrir, si le projet le prévoit, certaines fonctions comme un usage hors ligne ou des notifications.",
+          "Application distribuée sur les stores : pertinente si la présence dans les boutiques ou une intégration poussée au téléphone est essentielle, par exemple des widgets, des raccourcis Siri ou certaines fonctions en arrière-plan.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Ces catégories ne sont pas totalement séparées. Une PWA reste une application web et peut, dans certains cas, être empaquetée pour un store. Une application présente sur un store peut être développée en natif, avec un outil multiplateforme ou avec une partie web. Le bon choix porte donc sur l'expérience attendue et les contraintes de distribution, puis sur la solution technique.",
+      },
+      {
+        type: "heading",
+        text: "Application web : simple à ouvrir, sur mobile comme sur ordinateur",
+      },
+      {
+        type: "paragraph",
+        text: "Une application web se consulte à une adresse, sans passage obligé par un store. On partage un lien, on se connecte et on retrouve ses données. C'est souvent le point de départ naturel pour un extranet, un outil interne, une plateforme de réservation ou un portail client dont les utilisateurs travaillent aussi sur ordinateur.",
+      },
+      {
+        type: "paragraph",
+        text: "Sa qualité sur téléphone dépend de sa conception : une interface responsive ne suffit pas si les formulaires, la navigation et les actions fréquentes restent pénibles au pouce. Elle nécessite généralement une connexion pour accéder aux données récentes, sauf si un fonctionnement hors ligne a été prévu.",
+      },
+      {
+        type: "heading",
+        text: "PWA : l'application web que l'on peut installer",
+      },
+      {
+        type: "paragraph",
+        text: "Une progressive web app, ou PWA, ajoute à l'application web une expérience plus proche d'une application installée : icône sur l'écran d'accueil, ouverture dans une fenêtre dédiée et, selon les fonctions développées et la plateforme, consultation hors ligne ou notifications. Ce n'est pas une garantie automatique : ces capacités se conçoivent, se testent et varient selon les navigateurs et les appareils.",
+      },
+      {
+        type: "paragraph",
+        text: "La PWA convient bien quand les utilisateurs connaissent déjà le service et y reviennent souvent : espace client, outil terrain, suivi de commandes ou application métier. Elle conserve l'accès par URL. En revanche, si votre acquisition dépend d'abord des recherches dans les boutiques d'applications, une simple installation depuis le navigateur ne répond pas à cet objectif.",
+      },
+      {
+        type: "heading",
+        text: "Application sur les stores : utile quand la distribution mobile est centrale",
+      },
+      {
+        type: "paragraph",
+        text: "Être sur l'App Store ou Google Play peut être important pour un produit destiné au grand public, quand vos utilisateurs s'attendent à le chercher et à l'installer depuis une boutique. Ce choix ajoute un travail de publication, de validation et de suivi des versions, en plus du développement du produit. Il ne rend pas à lui seul une application meilleure ni plus visible.",
+      },
+      {
+        type: "paragraph",
+        text: "Une application mobile développée spécifiquement pour iOS et Android peut être justifiée si le produit repose sur une intégration poussée au téléphone : widgets sur l'écran d'accueil, raccourcis Siri, accès étendu à l'appareil ou tâches en arrière-plan. La présence sur un store ne donne pas ces fonctions à elle seule : elles dépendent de la façon dont l'application est développée. Les notifications ne suffisent pas non plus à imposer une application sur les stores : certaines PWA peuvent aussi en envoyer, selon la plateforme et les conditions d'installation. Mieux vaut lister les fonctions indispensables et tester un parcours clé sur les appareils visés.",
+      },
+      {
+        type: "heading",
+        text: "Les cinq questions qui font vraiment la différence",
+      },
+      {
+        type: "list",
+        items: [
+          "Vos utilisateurs viennent-ils d'un lien, d'un moteur de recherche, d'un accès professionnel ou d'une recherche dans un store ?",
+          "Utiliseront-ils le service surtout sur téléphone, aussi sur ordinateur, ou sur les deux ?",
+          "Quelles actions doivent fonctionner sans réseau, et quelles données doivent rester disponibles hors ligne ?",
+          "Quelles fonctions du téléphone sont indispensables, sur quels appareils et à quelle fréquence ?",
+          "Qui assurera les mises à jour, les tests, le support et les évolutions après le lancement ?",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Le budget initial ne raconte qu'une partie de l'histoire. Il faut aussi compter la conception, les tests sur les appareils ciblés, l'hébergement, la sécurité, la maintenance et, si vous passez par les stores, la gestion des publications. Une PWA n'est pas toujours moins chère ; une application native n'est pas toujours nécessaire.",
+      },
+      {
+        type: "heading",
+        text: "Trois exemples pour se projeter",
+      },
+      {
+        type: "subheading",
+        text: "Un outil interne pour une équipe",
+      },
+      {
+        type: "paragraph",
+        text: "Une équipe doit consulter des dossiers, saisir des comptes rendus et suivre ses tâches au bureau et en déplacement. Une application web adaptée au mobile est souvent une première réponse cohérente. Si la connexion est irrégulière sur le terrain, on étudie ensuite précisément les données à rendre disponibles hors ligne dans une PWA.",
+      },
+      {
+        type: "subheading",
+        text: "Un espace client",
+      },
+      {
+        type: "paragraph",
+        text: "Des clients veulent retrouver leurs documents, suivre une demande et recevoir une information ponctuelle. L'accès par lien et navigateur évite de leur imposer une installation pour un usage occasionnel. Une PWA devient intéressante si les retours sont fréquents et que l'installation apporte un confort réel.",
+      },
+      {
+        type: "subheading",
+        text: "Un service mobile destiné au grand public",
+      },
+      {
+        type: "paragraph",
+        text: "Si les utilisateurs découvrent le produit dans les stores, l'ouvrent chaque jour et attendent une intégration poussée au téléphone, la distribution sur les boutiques mérite d'être étudiée dès le cadrage. Le choix entre développement natif, multiplateforme ou PWA empaquetée vient après l'analyse des fonctions et de l'expérience attendue.",
+      },
+      {
+        type: "heading",
+        text: "Et pour la visibilité sur Google ?",
+      },
+      {
+        type: "paragraph",
+        text: "Une application publiée sur un store ne remplace pas des pages web utiles pour expliquer votre offre. Une application web ou une PWA peut avoir des pages publiques accessibles aux moteurs de recherche, mais les écrans privés derrière une connexion ne sont pas des pages de contenu à référencer. Si la découverte sur Google compte pour votre projet, prévoyez des pages publiques claires en parallèle de l'outil, quel que soit le format choisi.",
+      },
+      {
+        type: "heading",
+        text: "Notre conseil : cadrer un parcours avant de chiffrer une application",
+      },
+      {
+        type: "paragraph",
+        text: "Décrivez d'abord un utilisateur, la tâche qu'il veut accomplir et les appareils sur lesquels il la réalise. Identifiez ensuite ce qui exige une installation, un fonctionnement hors ligne ou une présence sur les stores. Ce petit cadrage évite de payer pour des fonctions inutiles et permet de comparer des solutions sur le même besoin.",
+      },
+      {
+        type: "link",
+        text: "Découvrir notre accompagnement en applications web et outils métier",
+        href: "/services/#webapp",
+      },
+      {
+        type: "link",
+        text: "Préparer votre projet avant de contacter une agence",
+        href: "/blog/preparer-projet-web-agence",
+      },
+      {
+        type: "subheading",
+        text: "Sources pour aller plus loin",
+      },
+      {
+        type: "link",
+        text: "MDN — Installer une progressive web app",
+        href: "https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable",
+      },
+      {
+        type: "link",
+        text: "Apple Developer — Notifications web dans les applications installées",
+        href: "https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers",
+      },
+      {
+        type: "link",
+        text: "Apple Developer — Widgets et intégration à Siri",
+        href: "https://developer.apple.com/documentation/appintents",
+      },
+    ],
+  },
+  {
     slug: "erreurs-site-web-visiteurs",
     title: "7 erreurs qui font fuir les visiteurs de votre site",
     description:
@@ -519,6 +682,169 @@ const frPosts: BlogPost[] = [
 ];
 
 const enPosts: BlogPost[] = [
+  {
+    slug: "application-web-pwa-ou-application-mobile",
+    title: "Web app, PWA or mobile app: which should you choose?",
+    description:
+      "Web app, installable PWA or app on the App Store and Google Play? Compare how people use them, their limits and ongoing work before choosing for your project.",
+    date: "2026-12-17",
+    readingMinutes: 7,
+    keywords: [
+      "web app vs mobile app",
+      "PWA vs native app",
+      "progressive web app or mobile app",
+      "business app development",
+    ],
+    body: [
+      {
+        type: "paragraph",
+        text: "You want to build a customer portal, an internal tool or a new mobile service. Do you need a web app, a PWA people can add to their home screen, or an app on the App Store and Google Play? The answer depends mainly on how people will discover and use the service. Start with that need before choosing a technology.",
+      },
+      {
+        type: "heading",
+        text: "The short answer: start with use, not format",
+      },
+      {
+        type: "list",
+        items: [
+          "Web app: a good fit for a service reached by link and used in a browser on desktop and mobile, such as a dashboard or customer portal.",
+          "PWA: a web app designed to be installable, with features such as offline use or notifications if the project calls for them.",
+          "App distributed through stores: worth considering when store discovery or deeper phone integration is essential, such as home-screen widgets, Siri shortcuts or certain background features.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "These are not three separate boxes. A PWA is still a web app and can sometimes be packaged for a store. A store app can be built natively, with cross-platform tools or partly with web technology. Decide on the experience and distribution first; choose the implementation second.",
+      },
+      {
+        type: "heading",
+        text: "Web app: easy to open on phone and desktop",
+      },
+      {
+        type: "paragraph",
+        text: "A web app lives at a URL, without requiring a store visit. Share a link, sign in and access your data. This often makes sense for an extranet, internal tool, booking platform or customer portal whose users also work at a desk. Mobile quality still requires careful design: a responsive layout alone will not make long forms or frequent actions easy to use with a thumb.",
+      },
+      {
+        type: "paragraph",
+        text: "Current data usually requires a connection unless offline behavior has been designed. That requirement should be identified early, especially for teams working in areas with unreliable coverage.",
+      },
+      {
+        type: "heading",
+        text: "PWA: an installable web app",
+      },
+      {
+        type: "paragraph",
+        text: "A progressive web app can add a home-screen icon and open in a dedicated window. Depending on the features built and the platform, it can also support offline access or notifications. None of this is automatic: capabilities must be designed and tested, and they differ between browsers and devices.",
+      },
+      {
+        type: "paragraph",
+        text: "A PWA can work well when people already know the service and return to it often, for example a field tool, order tracker or customer portal. It remains accessible by URL. If discovery inside app stores is the main acquisition channel, browser installation alone will not meet that goal.",
+      },
+      {
+        type: "heading",
+        text: "Store app: useful when mobile distribution is central",
+      },
+      {
+        type: "paragraph",
+        text: "Being present on the App Store or Google Play may matter for a consumer product whose users expect to find and install it there. Store distribution also brings publication, review and version-management work on top of product development. A store listing does not, by itself, make an app better or more visible.",
+      },
+      {
+        type: "paragraph",
+        text: "A mobile app built specifically for iOS and Android may be justified when the product depends on deeper phone integration: home-screen widgets, Siri shortcuts, broader device access or background tasks. A store listing does not grant these capabilities by itself; they depend on how the app is built. Notifications alone do not require a store app either: some PWAs can send them too, depending on the platform and installation conditions. List the essential capabilities and test a real user journey on the target devices.",
+      },
+      {
+        type: "heading",
+        text: "Five questions that clarify the choice",
+      },
+      {
+        type: "list",
+        items: [
+          "Will users arrive from a link, search engine, company account or app-store search?",
+          "Will they use the service mainly on a phone, on a desktop, or both?",
+          "Which actions and data must remain available without a connection?",
+          "Which phone capabilities are essential, on which devices and how often?",
+          "Who will handle updates, testing, support and changes after launch?",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "The initial quote is only part of the cost. Include design, testing on target devices, hosting, security and maintenance. Store distribution adds release management. A PWA is not always cheaper, and a native app is not always necessary.",
+      },
+      {
+        type: "heading",
+        text: "Three practical examples",
+      },
+      {
+        type: "subheading",
+        text: "An internal team tool",
+      },
+      {
+        type: "paragraph",
+        text: "A team reviews cases, files reports and tracks tasks at the office and on the move. A mobile-friendly web app is often a sensible starting point. If connectivity is unreliable in the field, identify precisely what data needs offline access and assess a PWA.",
+      },
+      {
+        type: "subheading",
+        text: "A customer portal",
+      },
+      {
+        type: "paragraph",
+        text: "Customers want documents, request tracking and occasional updates. A browser link avoids asking them to install something for infrequent use. A PWA becomes more compelling if they return regularly and installation makes that experience better.",
+      },
+      {
+        type: "subheading",
+        text: "A consumer mobile service",
+      },
+      {
+        type: "paragraph",
+        text: "If people discover the product in stores, use it daily and expect deep phone integration, plan for store distribution from the start. The choice between native, cross-platform and packaged PWA follows an analysis of the features and experience required.",
+      },
+      {
+        type: "heading",
+        text: "What about visibility on Google?",
+      },
+      {
+        type: "paragraph",
+        text: "A store listing does not replace helpful web pages that explain your offer. A web app or PWA can include public pages accessible to search engines, but private screens behind sign-in are not content pages to rank. If Google discovery matters, plan clear public pages alongside the tool, whichever format you choose.",
+      },
+      {
+        type: "heading",
+        text: "Our advice: define one user journey before requesting a quote",
+      },
+      {
+        type: "paragraph",
+        text: "Describe one user, the task they need to complete and the devices they use. Then identify what truly requires installation, offline access or a store presence. This short exercise helps avoid paying for unnecessary features and lets you compare solutions against the same need.",
+      },
+      {
+        type: "link",
+        text: "Explore our web app and business tool services",
+        href: "/services/#webapp",
+      },
+      {
+        type: "link",
+        text: "How to prepare your project before contacting an agency",
+        href: "/blog/preparer-projet-web-agence",
+      },
+      {
+        type: "subheading",
+        text: "Further reading",
+      },
+      {
+        type: "link",
+        text: "MDN — Making PWAs installable",
+        href: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable",
+      },
+      {
+        type: "link",
+        text: "Apple Developer — Web push notifications in web apps",
+        href: "https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers",
+      },
+      {
+        type: "link",
+        text: "Apple Developer — Widgets and Siri integration",
+        href: "https://developer.apple.com/documentation/appintents",
+      },
+    ],
+  },
   {
     slug: "erreurs-site-web-visiteurs",
     title: "7 mistakes that drive visitors away from your website",

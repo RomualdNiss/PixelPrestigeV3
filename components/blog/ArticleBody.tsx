@@ -1,10 +1,13 @@
+import Link from "next/link";
+import { localizedPath, type Locale } from "@/lib/i18n";
 import type { ArticleBlock } from "@/types/content";
 
 type ArticleBodyProps = {
   blocks: ArticleBlock[];
+  locale: Locale;
 };
 
-export function ArticleBody({ blocks }: ArticleBodyProps) {
+export function ArticleBody({ blocks, locale }: ArticleBodyProps) {
   return (
     <div className="space-y-6">
       {blocks.map((block, index) => {
@@ -39,6 +42,20 @@ export function ArticleBody({ blocks }: ArticleBodyProps) {
               >
                 {block.text}
               </blockquote>
+            );
+          case "link":
+            return block.href.startsWith("/") ? (
+              <p key={index}>
+                <Link href={localizedPath(locale, block.href)} className="font-medium text-brand underline underline-offset-4">
+                  {block.text}
+                </Link>
+              </p>
+            ) : (
+              <p key={index}>
+                <a href={block.href} className="font-medium text-brand underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                  {block.text}
+                </a>
+              </p>
             );
           case "paragraph":
           default:

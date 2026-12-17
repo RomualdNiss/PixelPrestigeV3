@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </header>
 
           <div className="mt-10">
-            <ArticleBody blocks={post.body} />
+            <ArticleBody blocks={post.body} locale={typedLocale} />
           </div>
 
           <aside className="mt-14 glass-panel rounded-3xl p-8">
